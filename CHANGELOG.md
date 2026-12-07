@@ -40,7 +40,7 @@ Breaking: install location, workspace paths, image provider defaults and output 
 
 ### Examples
 - `ridge-wallet-preview` rebuilt from a dated ridge.com capture; unsupported numbers removed.
-- `stealads-preview` rebuilt as a demo from a dated brief, with no testimonials or prices.
+- `stealads-preview` rebuilt as a demo from a dated brief and a dated Firecrawl capture of stealads.ai; its testimonials are the ones published there, sourced in `brand/testimonials.json`. No prices.
 
 ## 1.0.0
 - Initial release.

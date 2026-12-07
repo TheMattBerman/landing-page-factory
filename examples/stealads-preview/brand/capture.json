@@ -1,0 +1,17 @@
+{
+  "schema": "landing-page-factory/capture@1",
+  "url": "https://stealads.ai",
+  "final_url": "https://stealads.ai/",
+  "fetched_at": "2026-12-07T18:27:40Z",
+  "method": "Firecrawl scrape (POST https://api.firecrawl.dev/v1/scrape, formats markdown + html, onlyMainContent false; one call)",
+  "credits_used": 1,
+  "http_status": 200,
+  "content_type": "text/html; charset=utf-8",
+  "markdown_bytes": 21519,
+  "markdown_sha256": "5bc811749407a5ac94fdbd5cfb469b3116079167206f164b93ab3dd89434cebc",
+  "html_bytes": 80652,
+  "html_sha256": "fc7126831c55e5c08bd83892d0c6283083257af4da98e71000ce5f2e878d0b2d",
+  "raw_html_committed": false,
+  "corpus_file": "3549745e.md",
+  "note": "The Firecrawl HTML is not committed. corpus/3549745e.md is the Firecrawl markdown as returned (trailing whitespace trimmed); it and brand/testimonials.json are the sources the proof guard accepts for scraped claims. The three testimonials on stealads.ai were checked against the HTML blockquotes in the same response. Prices, rival counts and the Monday drop numbers on stealads.ai were live on the capture date and will drift."
+}

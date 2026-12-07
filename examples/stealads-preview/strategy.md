@@ -1,6 +1,6 @@
 # Strategy: stealads-preview
 
-Built: 2026-12-07 from `brand/corpus/brief.md` (manual brief, dated 2026-12-07). **Demo.**
+Built: 2026-12-07 from `brand/corpus/brief.md` (manual brief, dated 2026-12-07) and a Firecrawl capture of https://stealads.ai taken 2026-12-07T18:27:40Z (`brand/capture.json`, `brand/corpus/3549745e.md`). **Demo.**
 
 - **Page type:** saas_app
 - **Angle:** start from ads that are already winning in your category
@@ -8,9 +8,12 @@ Built: 2026-12-07 from `brand/corpus/brief.md` (manual brief, dated 2026-12-07).
 - **Mechanism:** search public Meta ads, find long-running winners, adapt an image ad for your brand; cost preview before any spend
 
 ## Proof
-None that can ship. A manual brief can't verify proof, so the page has no testimonials, prices, plan tiers, customer counts or results. The v1 example's unattributed quotes, "Early Access" CTA and plan prices were removed.
+- **Testimonials:** the three published on stealads.ai on the capture date, copied verbatim into `brand/testimonials.json` (quote, attribution as shown, `source_url`, `captured_at`) and cross-checked against the HTML blockquotes in the same Firecrawl response. Two ship: Christian Wiens (Founder) and Chris L. (GM, fitness brand). Tom's ("Early access user") is captured but withheld, because that attribution would put the forbidden "Early Access" claim on the page and a first name alone is weak attribution.
+- **Prices:** the Growth, Scale and Agency plan prices were live on the capture date and are recorded in `proof_inventory` (`pricing-live`), but withheld because they will drift.
+- No customer counts or results. The weekly rival numbers on stealads.ai are a product demo, not proof.
 
-## Adding real testimonials later
-1. Add each one to `brand/testimonials.json`: `quote` (exact), `attribution` (as published), `source_url` (https page where it is published), `captured_at` (YYYY-MM-DD).
-2. Add a `proof_inventory` item: `class: testimonial`, `provenance: verified_source`, `exact_quote`, `attribution`, `source_ref: {url, corpus_file: "testimonials.json", snippet}`, `shippable: true`.
-3. `python3 scripts/build-examples.py stealads-preview`, then `python3 scripts/proof-guard.py --page-dir examples/stealads-preview`.
+## Refreshing the proof
+1. Re-capture stealads.ai (Firecrawl scrape, markdown + html), replace `brand/corpus/<sha8>.md` and `brand/capture.json`.
+2. Update `brand/testimonials.json` to exactly what the page shows: `quote` (exact), `attribution` (as published), `source_url`, `captured_at` (YYYY-MM-DD). Drop any quote no longer on the site.
+3. Keep one `proof_inventory` item per quote: `class: testimonial`, `provenance: verified_source`, `exact_quote`, `attribution`, `source_ref: {url, corpus_file: "testimonials.json", snippet}`, `shippable`.
+4. `python3 scripts/build-examples.py stealads-preview`, then `python3 scripts/proof-guard.py --page-dir examples/stealads-preview`.

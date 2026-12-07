@@ -37,6 +37,11 @@ What it does
 - Track rivals and save inspiration
 - Adapt an image ad for your brand
 
+## PROOF
+### Heading
+They expected generic AI ads. They got ads worth running.
+Quoted exactly as published on stealads.ai.
+
 ## OBJECTIONS / FAQ
 Q: Does it run my ad account?
 A: No. StealAds works from public Meta ads and makes ads for you to run; it doesn't manage your own ad account.
@@ -56,4 +61,4 @@ Friction reducer: Cost preview before anything is spent.
 
 ## PAGE METADATA
 SEO title: StealAds demo page | Landing Page Factory
-Meta description: Demo landing page for StealAds, built from a dated brief: search public Meta ads, find long-running winners, adapt an image ad for your brand.
+Meta description: Demo landing page for StealAds, built from a dated brief and capture: search public Meta ads, find long-running winners, adapt an image ad for your brand.

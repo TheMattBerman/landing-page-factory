@@ -179,7 +179,7 @@ Offline, no keys: mocked Firecrawl, OpenAI, Gemini and Bloom on localhost; any o
 ## Examples
 
 - `examples/ridge-wallet-preview/`: built from a dated public capture of ridge.com; only claims that capture supports. Not affiliated with Ridge.
-- `examples/stealads-preview/`: a demo built from a dated brief; no testimonials, prices or results.
+- `examples/stealads-preview/`: a demo built from a dated brief and a dated capture of stealads.ai; testimonials quoted as published there, with source URL and capture date. No prices or results.
 
 See `examples/README.md`.
 

@@ -18,7 +18,7 @@ Generated: 2026-12-07 (builder scaffold; the page-qa stage writes the final verd
 - None
 
 ## Unresolved review flags
-- [flag-no-proof] No verifiable proof: the only source is a manual brief. Add sourced testimonials via brand/testimonials.json or scrape the live site before launch.
+- [flag-live-testimonials] Testimonials are from the 2026-12-07 Firecrawl capture of stealads.ai; re-capture before publishing and drop any that are no longer on the site.
 - [flag-illustrations] Both images are generated illustrations, not StealAds screenshots.
 
 ## Automated build checks

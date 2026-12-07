@@ -6,12 +6,15 @@
   "page_type": "saas_app",
   "locale": "en-US",
   "built": "2026-12-07",
-  "confidence": "low",
+  "confidence": "medium",
   "angle": "Start from ads that are already winning in your category",
-  "demo_notice": "Demo page built by Landing Page Factory from a dated manual brief. It carries no testimonials, prices or results because the brief can't verify any.",
+  "demo_notice": "Demo page built by Landing Page Factory from a dated manual brief and a dated Firecrawl capture of stealads.ai (brand/capture.json). Testimonials are quoted exactly as published on stealads.ai; the page shows no prices or results.",
   "core": {
     "product": "StealAds",
-    "audience": ["Founders running their own ads", "Growth and creative leads"],
+    "audience": [
+      "Founders running their own ads",
+      "Growth and creative leads"
+    ],
     "awareness_stage": "problem aware",
     "cta_action": "Get my first ad free",
     "cta_destination": "https://app.stealads.ai/signup",
@@ -37,23 +40,73 @@
   },
   "proof_inventory": [
     {
-      "id": "testimonials-pending",
+      "id": "quote-christian-wiens",
       "class": "testimonial",
-      "provenance": "missing",
-      "text": "No sourced testimonials yet; add them to brand/testimonials.json with a source URL and capture date",
-      "shippable": false
+      "provenance": "verified_source",
+      "exact_quote": "I've tried this with other people and tools. They're always sh*t. But these are actually really good. I was genuinely surprised.",
+      "attribution": "Christian Wiens, Founder",
+      "source_ref": {
+        "url": "https://stealads.ai",
+        "corpus_file": "testimonials.json",
+        "snippet": "I've tried this with other people and tools. They're always sh*t. But these are actually really good. I was genuinely surprised."
+      },
+      "captured_at": "2026-12-07",
+      "shippable": true
     },
     {
-      "id": "pricing-unverified",
+      "id": "quote-chris-l",
+      "class": "testimonial",
+      "provenance": "verified_source",
+      "exact_quote": "It's better than anything I've seen. It's really f$&!ing good.",
+      "attribution": "Chris L., GM, fitness brand",
+      "source_ref": {
+        "url": "https://stealads.ai",
+        "corpus_file": "testimonials.json",
+        "snippet": "It's better than anything I've seen. It's really f$&!ing good."
+      },
+      "captured_at": "2026-12-07",
+      "shippable": true
+    },
+    {
+      "id": "quote-tom",
+      "class": "testimonial",
+      "provenance": "verified_source",
+      "exact_quote": "This is insanity. This is going to be a hugely popular tool.",
+      "attribution": "Tom, Early access user",
+      "source_ref": {
+        "url": "https://stealads.ai",
+        "corpus_file": "testimonials.json",
+        "snippet": "This is insanity. This is going to be a hugely popular tool."
+      },
+      "captured_at": "2026-12-07",
+      "shippable": false,
+      "note": "Real and captured, but withheld: its published attribution 'Early access user' would put the forbidden claim 'Early Access' on the page, and a first name alone is weak attribution."
+    },
+    {
+      "id": "pricing-live",
       "class": "pricing",
-      "provenance": "missing",
-      "text": "Plan prices are not in the brief",
+      "provenance": "verified_source",
+      "text": "Growth $149/mo, Scale $299/mo, Agency $599/mo",
+      "source_ref": {
+        "url": "https://stealads.ai",
+        "corpus_file": "3549745e.md",
+        "snippet": "$149/mo"
+      },
+      "note": "Plan prices live on stealads.ai on 2026-12-07; withheld from the demo because they will drift.",
       "shippable": false
     }
   ],
   "cta_inventory": [
-    {"text": "Get my first ad free", "role": "primary", "destination": "https://app.stealads.ai/signup"},
-    {"text": "See how it works", "role": "secondary", "destination": "#how-it-works"}
+    {
+      "text": "Get my first ad free",
+      "role": "primary",
+      "destination": "https://app.stealads.ai/signup"
+    },
+    {
+      "text": "See how it works",
+      "role": "secondary",
+      "destination": "#how-it-works"
+    }
   ],
   "features": [
     "Search public Meta ads by advertiser or keyword",
@@ -61,11 +114,33 @@
     "Track rivals and save inspiration",
     "Adapt an image ad for your brand"
   ],
-  "preservation": {"product_fidelity": "No real product screenshots; both images are illustrations."},
-  "page_routing": {"required_sections": ["problem", "mechanism", "features", "faq"]},
-  "visual_requirements": {"real_ui_screenshots": "needed before a real launch"},
+  "preservation": {
+    "product_fidelity": "No real product screenshots; both images are illustrations."
+  },
+  "page_routing": {
+    "required_sections": [
+      "problem",
+      "mechanism",
+      "features",
+      "proof",
+      "faq"
+    ]
+  },
+  "visual_requirements": {
+    "real_ui_screenshots": "needed before a real launch"
+  },
   "review_flags": [
-    {"id": "flag-no-proof", "text": "No verifiable proof: the only source is a manual brief. Add sourced testimonials via brand/testimonials.json or scrape the live site before launch.", "resolved": false, "resolved_by": null},
-    {"id": "flag-illustrations", "text": "Both images are generated illustrations, not StealAds screenshots.", "resolved": false, "resolved_by": null}
+    {
+      "id": "flag-live-testimonials",
+      "text": "Testimonials are from the 2026-12-07 Firecrawl capture of stealads.ai; re-capture before publishing and drop any that are no longer on the site.",
+      "resolved": false,
+      "resolved_by": null
+    },
+    {
+      "id": "flag-illustrations",
+      "text": "Both images are generated illustrations, not StealAds screenshots.",
+      "resolved": false,
+      "resolved_by": null
+    }
   ]
 }

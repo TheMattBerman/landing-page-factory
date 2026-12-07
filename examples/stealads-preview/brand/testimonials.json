@@ -1,5 +1,24 @@
 {
   "schema": "landing-page-factory/testimonials@1",
-  "note": "Drop-in slot for real StealAds testimonials. Each entry needs the exact quote, the attribution as published, an https source_url where the quote is published, and the captured_at date. The proof guard adds complete entries to the corpus as testimonials.json; incomplete ones are ignored with a warning. Then add a proof_inventory item: class testimonial, provenance verified_source, exact_quote, attribution, source_ref {url, corpus_file: \"testimonials.json\", snippet}, shippable true, and rebuild with scripts/build-examples.py.",
-  "testimonials": []
+  "note": "Testimonials exactly as published on https://stealads.ai, from the Firecrawl capture of 2026-12-07 (brand/capture.json, corpus/3549745e.md). Quotes are verbatim, including the site's own censoring; attribution is the name and role shown under each quote. Don't edit, merge or add entries without a new dated capture.",
+  "testimonials": [
+    {
+      "quote": "I've tried this with other people and tools. They're always sh*t. But these are actually really good. I was genuinely surprised.",
+      "attribution": "Christian Wiens, Founder",
+      "source_url": "https://stealads.ai",
+      "captured_at": "2026-12-07"
+    },
+    {
+      "quote": "It's better than anything I've seen. It's really f$&!ing good.",
+      "attribution": "Chris L., GM, fitness brand",
+      "source_url": "https://stealads.ai",
+      "captured_at": "2026-12-07"
+    },
+    {
+      "quote": "This is insanity. This is going to be a hugely popular tool.",
+      "attribution": "Tom, Early access user",
+      "source_url": "https://stealads.ai",
+      "captured_at": "2026-12-07"
+    }
+  ]
 }

@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import base64
 import hashlib
+import html as html_mod
 import json
 import os
 import re
@@ -679,9 +680,16 @@ def c11(ctx: Ctx):
     for f in (ROOT / "examples").rglob("*"):
         if f.is_file() and f.suffix in (".html", ".json", ".md"):
             ctx.check(not bad.search(f.read_text(encoding="utf-8")), f"A7: {f.relative_to(ROOT)}")
-    stealads = (ROOT / "examples/stealads-preview/index.html").read_text()
-    ctx.check("<blockquote" not in stealads and "$" not in re.sub(r"<style.*?</style>", "", stealads, flags=re.S),
-              "stealads example: no testimonials or prices")
+    stealads_dir = ROOT / "examples/stealads-preview"
+    stealads = re.sub(r"<style.*?</style>", "", (stealads_dir / "index.html").read_text(), flags=re.S)
+    sourced = json.loads((stealads_dir / "brand/testimonials.json").read_text())["testimonials"]
+    capture = json.loads((stealads_dir / "brand/capture.json").read_text())
+    ctx.check(sourced and all(t["source_url"] == capture["url"] and t["captured_at"] == capture["fetched_at"][:10]
+                              for t in sourced), "stealads example: testimonials carry the capture's URL and date")
+    shown = re.findall(r"<blockquote><p>(.*?)</p></blockquote>", stealads, flags=re.S)
+    quotes = {html_mod.unescape(b) for b in shown}
+    ctx.check(shown and quotes <= {t["quote"] for t in sourced}, "stealads example: every rendered quote is a sourced testimonial")
+    ctx.check(not re.search(r"\$\d", stealads), "stealads example: no prices")
 
 
 # --------------------------------------------------------------------------- 12 StealAds

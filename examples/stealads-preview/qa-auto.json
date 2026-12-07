@@ -96,7 +96,7 @@
   ],
   "proof_guard": "pass",
   "unresolved_flags": [
-    "flag-no-proof",
+    "flag-live-testimonials",
     "flag-illustrations"
   ]
 }

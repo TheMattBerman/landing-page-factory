@@ -11,7 +11,7 @@
   "headline": "Turn your competitors' winning ads into yours.",
   "subheadline": "StealAds searches public Meta ads, finds the ones that keep running in your category, and adapts an image ad for your brand.",
   "seo_title": "StealAds demo page | Landing Page Factory",
-  "meta_description": "Demo landing page for StealAds, built from a dated brief: search public Meta ads, find long-running winners, adapt an image ad for your brand.",
+  "meta_description": "Demo landing page for StealAds, built from a dated brief and capture: search public Meta ads, find long-running winners, adapt an image ad for your brand.",
   "cta": {
     "text": "Get my first ad free",
     "destination": "https://app.stealads.ai/signup"
@@ -26,6 +26,7 @@
     "problem",
     "mechanism",
     "features",
+    "proof",
     "faq",
     "cta_close"
   ],
@@ -63,21 +64,32 @@
     "lifestyle": null
   },
   "visual_manifest_present": true,
-  "proof_items_rendered": [],
-  "proof_items_withheld": [
+  "proof_items_rendered": [
     {
-      "id": "testimonials-pending",
-      "provenance": "missing"
+      "id": "quote-christian-wiens",
+      "class": "testimonial",
+      "provenance": "verified_source"
     },
     {
-      "id": "pricing-unverified",
-      "provenance": "missing"
+      "id": "quote-chris-l",
+      "class": "testimonial",
+      "provenance": "verified_source"
+    }
+  ],
+  "proof_items_withheld": [
+    {
+      "id": "quote-tom",
+      "provenance": "verified_source"
+    },
+    {
+      "id": "pricing-live",
+      "provenance": "verified_source"
     }
   ],
   "review_flags": [
     {
-      "id": "flag-no-proof",
-      "text": "No verifiable proof: the only source is a manual brief. Add sourced testimonials via brand/testimonials.json or scrape the live site before launch.",
+      "id": "flag-live-testimonials",
+      "text": "Testimonials are from the 2026-12-07 Firecrawl capture of stealads.ai; re-capture before publishing and drop any that are no longer on the site.",
       "resolved": false,
       "resolved_by": null
     },
