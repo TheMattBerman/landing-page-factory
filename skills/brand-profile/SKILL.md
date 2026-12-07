@@ -1,12 +1,6 @@
 ---
 name: brand-profile
-description: "Build an evidence-backed brand profile from site extract and page strategy. Separates observed facts from synthesis so downstream skills preserve the brand instead of rewriting it."
-metadata:
-  openclaw:
-    emoji: "🎨"
-    user-invocable: true
-    requires:
-      env: []
+description: "Build an evidence-backed brand profile (profile.md) and normalized palette.json from the brand extract, separating observed facts from synthesis so copy, visuals and build preserve the brand instead of rewriting it. Use after page-strategy when the brand has no profile yet, or when the source extract changed."
 ---
 
 # Brand Profile

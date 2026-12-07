@@ -53,12 +53,6 @@ if [[ -z "${FIRECRAWL_API_KEY:-}" ]]; then
 fi
 
 if [[ -z "${FIRECRAWL_API_KEY:-}" ]]; then
-  if [[ -f ~/.openclaw/credentials/firecrawl.env ]]; then
-    source ~/.openclaw/credentials/firecrawl.env
-  fi
-fi
-
-if [[ -z "${FIRECRAWL_API_KEY:-}" ]]; then
   echo "Error: FIRECRAWL_API_KEY not set"
   echo "Get a free key at https://firecrawl.dev and set it:"
   echo "  export FIRECRAWL_API_KEY=fc-your-key-here"

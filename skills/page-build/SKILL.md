@@ -1,12 +1,6 @@
 ---
 name: page-build
-description: "Build a deployable landing page from strategy, copy, visuals, and brand profile using category-aware routing, preservation hierarchy, and explicit QA. Single-file HTML output."
-metadata:
-  openclaw:
-    emoji: "🏗️"
-    user-invocable: true
-    requires:
-      env: []
+description: "Assemble the single-file landing page (index.html) from strategy, copy, brand palette and visuals with the deterministic builder, then run the proof guard and write a QA scaffold whose verdict is never better than needs-review. Use after page-visuals, or whenever strategy, copy or visuals changed and the page must be rebuilt."
 ---
 
 # Page Build

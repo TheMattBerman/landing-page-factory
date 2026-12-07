@@ -1,13 +1,6 @@
 ---
 name: site-extract
-description: "Extract operator-grade source facts from a website or manual brief: claims, proof, CTAs, mechanism language, trust cues, visual patterns, and page structure with provenance. First stage of Page Factory."
-metadata:
-  openclaw:
-    emoji: "🔍"
-    user-invocable: true
-    requires:
-      env:
-        - FIRECRAWL_API_KEY
+description: "First stage of Landing Page Factory. Turns a website URL (Firecrawl v2, or the stdlib basic fetcher as a flagged downgrade) or a dated manual brief into workspace/brands/<slug>/: extract.json, extract.md, palette.json and the proof corpus the proof guard checks every claim against. Use when the user gives a URL or brief to build a landing page from, says 'extract the brand', 'scrape this site', or when a page needs source evidence refreshed."
 ---
 
 # Site Extract

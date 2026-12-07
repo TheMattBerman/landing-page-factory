@@ -1,12 +1,6 @@
 ---
 name: page-strategy
-description: "Normalize raw extract or manual brief into a page strategy artifact: mechanism, offer, audience, proof provenance, CTA, preservation plan, and review flags. Mandatory before copy or build."
-metadata:
-  openclaw:
-    emoji: "🧭"
-    user-invocable: true
-    requires:
-      env: []
+description: "Decide what a landing page may say before anyone writes it: mechanism, offer, audience, CTA, allowed and forbidden claims, and a proof inventory where every item carries provenance and a source_ref into the corpus. Writes strategy.md + strategy.json. Mandatory before copy, visuals or build. Use after site-extract, for every new page or variant, or when the user changes angle, audience or offer."
 ---
 
 # Page Strategy

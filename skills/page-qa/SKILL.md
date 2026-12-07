@@ -1,12 +1,6 @@
 ---
 name: page-qa
-description: "Final landing-page QA pass against strategy, proof provenance, mechanism clarity, trust preservation, accessibility, and anti-slop. Gates whether a page is shippable or draft-only."
-metadata:
-  openclaw:
-    emoji: "✅"
-    user-invocable: true
-    requires:
-      env: []
+description: "Final gate for a built landing page. Runs the proof guard, scores mechanism, proof, trust, copy, visuals, build quality and anti-slop, and decides shippable, needs-review or blocked. Only this stage may write shippable, and only when the proof guard passed, every dimension passed and no review flag is unresolved. Use after page-build or when the user asks whether a page can ship."
 ---
 
 # Page QA

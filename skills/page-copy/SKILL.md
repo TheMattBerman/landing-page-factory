@@ -1,12 +1,6 @@
 ---
 name: page-copy
-description: "Write mechanism-preserving, proof-disciplined landing page copy from strategy, brand profile, and extract language bank. Includes mandatory sharpness audit and claim control."
-metadata:
-  openclaw:
-    emoji: "✍️"
-    user-invocable: true
-    requires:
-      env: []
+description: "Write mechanism-preserving, proof-disciplined landing page copy (copy.md) from strategy.json, the brand profile and the extract's language bank. Copy may cite proof only by strategy proof id. Includes a sharpness audit and a mandatory reduction pass. Use after page-strategy and brand-profile, or when the user asks to write or rewrite page copy."
 ---
 
 # Page Copy

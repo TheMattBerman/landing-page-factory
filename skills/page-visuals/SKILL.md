@@ -1,12 +1,6 @@
 ---
 name: page-visuals
-description: "Plan and generate visuals by preservation class: exact product, branded environment, or concept support. Uses strategy-driven shot selection and visual QA instead of generic vibe prompting."
-metadata:
-  openclaw:
-    emoji: "📸"
-    user-invocable: true
-    requires:
-      env: []
+description: "Plan and generate landing page images by preservation class (exact product, branded environment, concept support) with the image provider (OpenAI GPT Image by default, Gemini or Bloom optional, or operator assets) and record every shot in visuals/manifest.json. Use after page-copy, or when the user asks for page images, a new hero, or a different image tier."
 ---
 
 # Page Visuals
