@@ -1,0 +1,120 @@
+{
+  "schema": "landing-page-factory/strategy@2",
+  "page": "ridge-wallet-preview",
+  "brand": "Ridge",
+  "brand_slug": "ridge-com",
+  "page_type": "product_led",
+  "locale": "en-US",
+  "built": "2026-12-07",
+  "confidence": "medium",
+  "angle": "Carry less, keep what you need",
+  "demo_notice": "Example page built by Landing Page Factory from a dated public capture of ridge.com (brand/capture.json). Not affiliated with or endorsed by Ridge.",
+  "core": {
+    "product": "The Ridge Wallet (aluminum, gunmetal)",
+    "audience": "People carrying a bulky traditional wallet",
+    "awareness_stage": "solution aware",
+    "cta_action": "Shop the Ridge Wallet",
+    "cta_destination": "https://ridge.com/products/aluminum-gunmetal",
+    "conversion_goal": "purchase"
+  },
+  "mechanism": {
+    "unique_mechanism": "A patented dual-track design holds 1-12 cards between two RFID-blocking plates, with a swappable cash strap or money clip."
+  },
+  "claims": {
+    "allowed": [
+      {"text": "Holds 1-12 cards", "proof_ids": ["fact-capacity"]},
+      "RFID-blocking plates",
+      "Swappable cash strap or money clip",
+      {"text": "6061-T6 aluminum, anodized", "proof_ids": ["fact-material"]},
+      "Built for Life Warranty",
+      {"text": "99-Day Risk-Free Trial", "proof_ids": ["guarantee-trial"]}
+    ],
+    "forbidden": [
+      "50,000+ five-star reviews",
+      "Two million wallets sold",
+      "Since 2013",
+      "Holds 1-12 cards in 6mm"
+    ]
+  },
+  "proof_inventory": [
+    {
+      "id": "fact-capacity",
+      "class": "stat",
+      "provenance": "verified_source",
+      "text": "Holds 1-12 cards",
+      "source_ref": {"url": "https://ridge.com/products/aluminum-gunmetal", "corpus_file": "a6774cbf.md", "snippet": "Patented dual-track design holds 1-12 cards while staying ultra-slim."},
+      "shippable": true
+    },
+    {
+      "id": "fact-material",
+      "class": "other",
+      "provenance": "verified_source",
+      "text": "6061-T6 aluminum, anodized",
+      "source_ref": {"url": "https://ridge.com/products/aluminum-gunmetal", "corpus_file": "a6774cbf.md", "snippet": "Premium Materials: 6061-T6 aluminum | Anodized"},
+      "shippable": true
+    },
+    {
+      "id": "guarantee-trial",
+      "class": "guarantee",
+      "provenance": "verified_source",
+      "text": "99-Day Risk-Free Trial",
+      "source_ref": {"url": "https://ridge.com/products/aluminum-gunmetal", "corpus_file": "a6774cbf.md", "snippet": "99-Day Risk-Free Trial: Try it out, love it—or send it back hassle-free"},
+      "shippable": true
+    },
+    {
+      "id": "guarantee-warranty",
+      "class": "guarantee",
+      "provenance": "verified_source",
+      "text": "Built for Life Warranty",
+      "source_ref": {"url": "https://ridge.com/products/aluminum-gunmetal", "corpus_file": "a6774cbf.md", "snippet": "Warranty: Built For Life Warranty"},
+      "shippable": true
+    },
+    {
+      "id": "reviews-rating",
+      "class": "review_count",
+      "provenance": "verified_source",
+      "text": "Rated 4.8 out of 5 stars, based on 53,314 reviews",
+      "source_ref": {"url": "https://ridge.com/products/aluminum-gunmetal", "corpus_file": "a6774cbf.md", "snippet": "Rated 4.8 out of 5 stars Based on 53,314 reviews"},
+      "note": "Live count on 2026-12-07; re-capture before publishing.",
+      "shippable": true
+    },
+    {
+      "id": "quote-jacob",
+      "class": "testimonial",
+      "provenance": "verified_source",
+      "exact_quote": "I bought my wallet in 2022 and I’ve been enjoying it ever since!",
+      "attribution": "Jacob L., Verified Buyer",
+      "source_ref": {"url": "https://ridge.com/products/aluminum-gunmetal", "corpus_file": "a6774cbf.md", "snippet": "I bought my wallet in 2022 and I’ve been enjoying it ever since!"},
+      "shippable": true
+    },
+    {
+      "id": "price-sale",
+      "class": "pricing",
+      "provenance": "verified_source",
+      "text": "Original price $95, sale price $76",
+      "source_ref": {"url": "https://ridge.com/products/aluminum-gunmetal", "corpus_file": "a6774cbf.md", "snippet": "Original price $95Sale price$76"},
+      "note": "Cyber Week sale on the capture date; withheld from the page because it will not hold.",
+      "shippable": false
+    }
+  ],
+  "cta_inventory": [
+    {"text": "Shop the Ridge Wallet", "role": "primary", "destination": "https://ridge.com/products/aluminum-gunmetal"},
+    {"text": "See how it works", "role": "secondary", "destination": "#how-it-works"}
+  ],
+  "features": [
+    "RFID-blocking plates",
+    "Swappable cash strap or money clip",
+    "Replaceable elastic and screws",
+    "Scratch-resistant exterior"
+  ],
+  "preservation": {
+    "trust_cues": ["Built for Life Warranty", "99-Day Risk-Free Trial", "review rating"],
+    "product_fidelity": "The two images are illustrations, not Ridge product photos; real product photography is needed before any production use."
+  },
+  "page_routing": {"required_sections": ["problem", "mechanism", "features", "proof", "faq"]},
+  "visual_requirements": {"real_product_photos": "needed; the example ships two illustrations"},
+  "review_flags": [
+    {"id": "flag-illustrations", "text": "Images are generated illustrations of a generic metal wallet, not the Ridge Wallet. Replace with real product photography before use.", "resolved": false, "resolved_by": null},
+    {"id": "flag-live-numbers", "text": "Review rating and count are from the 2026-12-07 capture; re-capture before publishing.", "resolved": false, "resolved_by": null}
+  ]
+}

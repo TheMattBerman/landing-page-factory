@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ridge Wallet example page | Landing Page Factory</title>
+<meta name="description" content="Example landing page for the Ridge Wallet, built only from claims in a ridge.com capture: holds 1-12 cards, RFID-blocking, Built for Life Warranty." />
+<meta property="og:title" content="Carry less. Keep what you need." />
+<meta property="og:description" content="Example landing page for the Ridge Wallet, built only from claims in a ridge.com capture: holds 1-12 cards, RFID-blocking, Built for Life Warranty." />
+<meta property="og:type" content="website" />
+<meta name="generator" content="landing-page-factory/2.0.0" />
+<style>:root{--bg:#ffffff;--ink:#111111;--muted:#545454;--surface:#f5f5f5;--line:#d9d9d9;--accent:#070a09;--accent-ink:#ffffff;--link:#070a09;--font-heading:ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;--font-body:ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif}*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);line-height:1.55;font-size:1.0625rem}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--link);text-underline-offset:.18em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.skip-link{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--bg);padding:.6rem 1rem;z-index:10}
+.skip-link:focus{left:1rem;top:1rem}
+.container{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+.demo-notice{margin:0;padding:.55rem 1rem;text-align:center;font-size:.875rem;background:var(--surface);color:var(--ink);border-bottom:1px solid var(--line)}
+.site-header{border-bottom:1px solid var(--line);background:var(--bg)}
+.site-header .container{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.9rem;flex-wrap:wrap}
+.brand{font-family:var(--font-heading);font-weight:700;font-size:1.125rem;color:var(--ink);text-decoration:none}
+.site-nav{display:flex;gap:1.1rem;flex-wrap:wrap}
+.site-nav a{color:var(--muted);text-decoration:none;font-size:.95rem}
+.site-nav a:hover{color:var(--ink);text-decoration:underline}
+h1,h2,h3{font-family:var(--font-heading);line-height:1.1;letter-spacing:-.02em;margin:0 0 .6em}
+h1{font-size:clamp(2.3rem,5.5vw,4.2rem);max-width:16ch}
+h2{font-size:clamp(1.7rem,3.4vw,2.6rem)}
+section{padding-block:clamp(3rem,7vw,5.5rem)}
+section:nth-of-type(even){background:var(--surface)}
+.hero .container{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+.hero .sub{font-size:1.2rem;color:var(--muted);max-width:54ch}
+.trust{color:var(--muted);font-size:.95rem;margin-top:1rem}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
+.button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.7rem 1.35rem;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--accent)}
+.button.primary{background:var(--accent);color:var(--accent-ink)}
+.button.secondary{background:transparent;color:var(--ink);border-color:var(--line)}
+.media{margin:0}
+.media img{border-radius:18px;width:100%;object-fit:cover}
+.media.framed{padding:.6rem;border:1px solid var(--line);border-radius:24px;background:var(--surface)}
+.media-note{font-size:.8rem;color:var(--muted);margin-top:.5rem}
+.section-head{max-width:62ch;margin-bottom:1.75rem}
+.section-head p{color:var(--muted)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+.ticks{padding-left:1.2rem;display:grid;gap:.5rem;max-width:62ch}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:.9rem;counter-reset:none}
+.step{display:grid;grid-template-columns:auto 1fr;gap:.9rem;align-items:start;padding:1rem;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.step-num{display:grid;place-items:center;width:2rem;height:2rem;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-weight:700}
+.feature-grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.feature-grid li{padding:1.1rem 1.2rem;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.proof-stats{list-style:none;padding:0;margin:0 0 1.5rem;display:flex;flex-wrap:wrap;gap:.75rem}
+.proof-stats li{padding:.7rem 1rem;border:1px solid var(--line);border-radius:999px;font-weight:600}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.quote{margin:0;padding:1.4rem;border:1px solid var(--line);border-radius:16px;background:var(--bg)}
+.quote blockquote{margin:0 0 .8rem;font-size:1.15rem}
+.quote figcaption{color:var(--muted);font-size:.95rem}
+.prices{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.price{padding:1.3rem;border:1px solid var(--line);border-radius:16px;font-weight:600}
+.faq{display:grid;gap:.75rem;max-width:72ch}
+.faq details{border:1px solid var(--line);border-radius:12px;padding:1rem 1.2rem;background:var(--bg)}
+.faq summary{cursor:pointer;font-weight:700}
+.site-footer{border-top:1px solid var(--line);padding-block:2rem;color:var(--muted);font-size:.9rem}
+.site-footer p{margin:.25rem 0}
+@media (max-width:860px){.hero .container,.split{grid-template-columns:1fr}h1{max-width:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<p class="demo-notice" role="note">Example page built by Landing Page Factory from a dated public capture of ridge.com (brand/capture.json). Not affiliated with or endorsed by Ridge.</p>
+<header class="site-header"><div class="container"><a class="brand" href="#top">Ridge</a><nav class="site-nav" aria-label="Page sections"><a href="#problem">Problem</a><a href="#how-it-works">How it works</a><a href="#features">Features</a><a href="#proof">Proof</a><a href="#faq">FAQ</a></nav><a class="button primary" href="https://ridge.com/products/aluminum-gunmetal">Shop the Ridge Wallet</a></div></header>
+<main id="main">
+<section class="hero" id="top"><div class="container"><div><h1>Carry less. Keep what you need.</h1><p class="sub">The Ridge Wallet holds 1-12 cards between two RFID-blocking aluminum plates, with a swappable cash strap or money clip.</p><div class="actions"><a class="button primary" href="https://ridge.com/products/aluminum-gunmetal">Shop the Ridge Wallet</a><a class="button secondary" href="#how-it-works">See how it works</a></div><p class="trust">Built for Life Warranty. 99-Day Risk-Free Trial.</p></div><figure class="media"><img src="visuals/hero-1.jpg" alt="Illustration of a slim brushed-metal card wallet on a dark surface" width="1376" height="768" data-preservation-class="concept_support" data-illustrative="true" loading="eager" fetchpriority="high" /><figcaption class="media-note">Illustration</figcaption></figure></div></section>
+<section id="problem" aria-labelledby="problem-title"><div class="container"><div class="section-head"><h2 id="problem-title">A traditional wallet keeps growing</h2><p>Folded leather, stuffed pockets, cards you never use. It ends up the bulkiest thing you carry.</p></div><ul class="ticks"><li>It stretches to fit whatever you put in it</li><li>It wears out at the folds</li><li>It stops fitting a front pocket</li></ul></div></section>
+<section id="how-it-works" aria-labelledby="how-it-works-title"><div class="container"><div class="split"><div><div class="section-head"><h2 id="how-it-works-title">How it works</h2><p>A patented dual-track design holds your cards without stretching.</p></div><ol class="steps"><li class="step"><span class="step-num">1</span><span>Stack 1-12 cards between the two plates.</span></li><li class="step"><span class="step-num">2</span><span>Fan them out to find the one you need.</span></li><li class="step"><span class="step-num">3</span><span>Carry cash in the swappable cash strap, or switch to the money clip.</span></li></ol></div><figure class="media"><img src="visuals/product-1.jpg" alt="Illustration of a metal card holder with cards fanned out beside keys and a phone" width="1024" height="1024" data-preservation-class="concept_support" data-illustrative="true" loading="lazy" decoding="async" /><figcaption class="media-note">Illustration</figcaption></figure></div></div></section>
+<section id="features" aria-labelledby="features-title"><div class="container"><div class="section-head"><h2 id="features-title">What you get</h2></div><ul class="feature-grid"><li>RFID-blocking plates</li><li>Swappable cash strap or money clip</li><li>Replaceable elastic and screws</li><li>Scratch-resistant exterior</li><li>6061-T6 aluminum, anodized</li></ul></div></section>
+<section id="proof" aria-labelledby="proof-title"><div class="container"><div class="section-head"><h2 id="proof-title">What owners say</h2></div><ul class="proof-stats"><li>Holds 1-12 cards</li><li>6061-T6 aluminum, anodized</li><li>99-Day Risk-Free Trial</li><li>Built for Life Warranty</li><li>Rated 4.8 out of 5 stars, based on 53,314 reviews</li></ul><div class="quotes"><figure class="quote"><blockquote><p>I bought my wallet in 2022 and I’ve been enjoying it ever since!</p></blockquote><figcaption>Jacob L., Verified Buyer</figcaption></figure></div></div></section>
+<section id="faq" aria-labelledby="faq-title"><div class="container"><div class="section-head"><h2 id="faq-title">Questions</h2></div><div class="faq"><details><summary>What if it doesn&#x27;t suit me?</summary><p>The 99-Day Risk-Free Trial lets you send it back hassle-free.</p></details><details><summary>What happens if it breaks?</summary><p>The Built for Life Warranty covers free parts and full gear replacements at a fraction of the cost.</p></details><details><summary>Will it protect my cards from skimming?</summary><p>The RFID-blocking plates protect against wireless theft and digital skimming.</p></details></div></div></section>
+<section id="get-started" aria-labelledby="get-started-title"><div class="container"><div class="close"><div class="section-head"><h2 id="get-started-title">Try it for 99 days</h2><p>If it isn&#x27;t for you, send it back.</p><p>Built for Life Warranty.</p></div><div class="actions"><a class="button primary" href="https://ridge.com/products/aluminum-gunmetal">Shop the Ridge Wallet</a><a class="button secondary" href="#how-it-works">See how it works</a></div></div></div></section>
+</main>
+<footer class="site-footer"><div class="container"><p>© Ridge</p><p>Example page built by Landing Page Factory from a dated public capture of ridge.com (brand/capture.json). Not affiliated with or endorsed by Ridge.</p></div></footer>
+</body>
+</html>

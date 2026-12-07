@@ -1,0 +1,149 @@
+{
+  "schema": "landing-page-factory/meta@2",
+  "generator": "landing-page-factory/2.0.0",
+  "page": "ridge-wallet-preview",
+  "brand": "Ridge",
+  "brand_slug": "ridge-com",
+  "page_type": "product_led",
+  "locale": "en-US",
+  "angle": "Carry less, keep what you need",
+  "message_match": null,
+  "headline": "Carry less. Keep what you need.",
+  "subheadline": "The Ridge Wallet holds 1-12 cards between two RFID-blocking aluminum plates, with a swappable cash strap or money clip.",
+  "seo_title": "Ridge Wallet example page | Landing Page Factory",
+  "meta_description": "Example landing page for the Ridge Wallet, built only from claims in a ridge.com capture: holds 1-12 cards, RFID-blocking, Built for Life Warranty.",
+  "cta": {
+    "text": "Shop the Ridge Wallet",
+    "destination": "https://ridge.com/products/aluminum-gunmetal"
+  },
+  "secondary_cta": {
+    "text": "See how it works",
+    "destination": "#how-it-works"
+  },
+  "cta_destination": "https://ridge.com/products/aluminum-gunmetal",
+  "sections_present": [
+    "hero",
+    "problem",
+    "mechanism",
+    "features",
+    "proof",
+    "faq",
+    "cta_close"
+  ],
+  "images_used": [
+    {
+      "shot_id": "hero-1",
+      "section": "hero",
+      "preservation_class": "concept_support",
+      "path": "visuals/hero-1.jpg",
+      "width": 1376,
+      "height": 768,
+      "illustrative": true,
+      "provider": null,
+      "model": null,
+      "model_tier": null,
+      "fallback_attempted": false
+    },
+    {
+      "shot_id": "product-1",
+      "section": "mechanism",
+      "preservation_class": "concept_support",
+      "path": "visuals/product-1.jpg",
+      "width": 1024,
+      "height": 1024,
+      "illustrative": true,
+      "provider": null,
+      "model": null,
+      "model_tier": null,
+      "fallback_attempted": false
+    }
+  ],
+  "image_slots": {
+    "hero": "hero-1",
+    "mechanism": "product-1",
+    "lifestyle": null
+  },
+  "visual_manifest_present": true,
+  "proof_items_rendered": [
+    {
+      "id": "fact-capacity",
+      "class": "stat",
+      "provenance": "verified_source"
+    },
+    {
+      "id": "fact-material",
+      "class": "other",
+      "provenance": "verified_source"
+    },
+    {
+      "id": "guarantee-trial",
+      "class": "guarantee",
+      "provenance": "verified_source"
+    },
+    {
+      "id": "guarantee-warranty",
+      "class": "guarantee",
+      "provenance": "verified_source"
+    },
+    {
+      "id": "reviews-rating",
+      "class": "review_count",
+      "provenance": "verified_source"
+    },
+    {
+      "id": "quote-jacob",
+      "class": "testimonial",
+      "provenance": "verified_source"
+    }
+  ],
+  "proof_items_withheld": [
+    {
+      "id": "price-sale",
+      "provenance": "verified_source"
+    }
+  ],
+  "review_flags": [
+    {
+      "id": "flag-illustrations",
+      "text": "Images are generated illustrations of a generic metal wallet, not the Ridge Wallet. Replace with real product photography before use.",
+      "resolved": false,
+      "resolved_by": null
+    },
+    {
+      "id": "flag-live-numbers",
+      "text": "Review rating and count are from the 2026-12-07 capture; re-capture before publishing.",
+      "resolved": false,
+      "resolved_by": null
+    },
+    {
+      "id": "flag-db44feff",
+      "text": "Brand font 'area-normal' is not on the Google Fonts allowlist; the page uses a system font stack. Self-host it if you have a license.",
+      "resolved": false,
+      "resolved_by": null
+    },
+    {
+      "id": "flag-ae3d2e39",
+      "text": "Brand font 'norwester' is not on the Google Fonts allowlist; the page uses a system font stack. Self-host it if you have a license.",
+      "resolved": false,
+      "resolved_by": null
+    }
+  ],
+  "palette_applied": {
+    "bg": "#ffffff",
+    "ink": "#111111",
+    "muted": "#545454",
+    "surface": "#f5f5f5",
+    "line": "#d9d9d9",
+    "accent": "#070a09",
+    "accent_ink": "#ffffff",
+    "link": "#070a09"
+  },
+  "fonts": {
+    "heading": "area-normal",
+    "body": "norwester",
+    "loaded": []
+  },
+  "build_date": "2026-12-07",
+  "proof_guard": "pass",
+  "verdict": "needs-review"
+}
