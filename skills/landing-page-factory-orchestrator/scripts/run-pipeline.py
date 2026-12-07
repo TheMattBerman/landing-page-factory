@@ -1,14 +1,30 @@
 #!/usr/bin/env python3
+"""Landing Page Factory pipeline runner.
+
+Runs the scripted stages (extract, build + proof guard) and pauses with exact
+handoff instructions at each stage an agent must author (strategy, brand
+profile, copy, visuals, final QA).
+
+Exit codes:
+  0  the requested stage finished
+  2  paused: an authored stage (or a missing key) needs attention
+  3  the QA verdict is blocked (proof guard failed or a hard fail)
+  1  error
+"""
+
+from __future__ import annotations
+
 import argparse
 import json
-import os
-import re
 import subprocess
 import sys
-from datetime import datetime
 from pathlib import Path
-from urllib.parse import urlparse
 
+REPO_ROOT = Path(__file__).resolve().parents[3]
+sys.path.insert(0, str(REPO_ROOT / "scripts" / "lib"))
+
+import lpf_paths  # noqa: E402
+from verdict import read_qa_verdict  # noqa: E402
 
 STAGES = [
     "site-extract",
@@ -20,628 +36,384 @@ STAGES = [
     "page-qa",
 ]
 
+EXIT_OK, EXIT_ERROR, EXIT_PAUSED, EXIT_BLOCKED = 0, 1, 2, 3
 
 MANUAL_STAGE_GUIDANCE = {
     "site-extract": {
-        "artifacts": [
-            "workspace/brand/extract.md",
-            "workspace/brand/extract.json",
-        ],
-        "why": "Brand extract artifacts are missing and no source URL was provided for automated extraction.",
+        "artifacts": ["workspace/brands/[brand]/extract.json", "workspace/brands/[brand]/extract.md", "workspace/brands/[brand]/corpus/"],
+        "why": "No brand extract exists and no --url was given. Pass --url, or write a dated manual brief (see skills/site-extract/SKILL.md).",
     },
     "firecrawl-setup": {
-        "artifacts": [
-            "FIRECRAWL_API_KEY configured in the environment or local .env",
-        ],
-        "why": "Firecrawl is not configured. For public-release-quality runs, extraction should pause until FIRECRAWL_API_KEY is available.",
+        "artifacts": ["FIRECRAWL_API_KEY in the environment or .env"],
+        "why": "Firecrawl is not configured. Add FIRECRAWL_API_KEY, or rerun with --allow-basic-extract to accept the low-confidence basic extractor.",
     },
     "page-strategy": {
-        "artifacts": [
-            "workspace/pages/[page-name]/strategy.md",
-            "workspace/pages/[page-name]/strategy.json",
-        ],
-        "why": "No strategy artifact exists yet. The pipeline cannot safely continue without mechanism, CTA, proof, and routing decisions.",
+        "artifacts": ["workspace/pages/[page]/strategy.md", "workspace/pages/[page]/strategy.json"],
+        "why": "No strategy yet. Copy and build need mechanism, CTA, claims and a proof inventory with source_refs.",
     },
     "brand-profile": {
-        "artifacts": [
-            "workspace/brand/profile.md",
-            "workspace/brand/palette.json",
-        ],
-        "why": "Brand profile artifacts are missing. Copy, visuals, and build need the normalized voice and visual system.",
+        "artifacts": ["workspace/brands/[brand]/profile.md", "workspace/brands/[brand]/palette.json"],
+        "why": "The brand profile is missing, or it was written for an older extract (its 'Source extract:' id doesn't match extract.json).",
     },
     "page-copy": {
-        "artifacts": [
-            "workspace/pages/[page-name]/copy.md",
-        ],
-        "why": "Copy is still an authored stage. The builder should not fabricate page sections from thin metadata.",
+        "artifacts": ["workspace/pages/[page]/copy.md"],
+        "why": "Copy is an authored stage. The builder never writes copy from thin metadata.",
     },
     "page-visuals": {
-        "artifacts": [
-            "workspace/pages/[page-name]/visuals/",
-            "workspace/pages/[page-name]/visuals/manifest.json (recommended)",
-        ],
-        "why": "No visual package is available yet. The build stage needs either generated visuals or operator-supplied assets.",
+        "artifacts": ["workspace/pages/[page]/visuals/manifest.json", "workspace/pages/[page]/visuals/*.png|jpg"],
+        "why": "No visual package yet. Generate visuals or add operator assets with a manifest.",
     },
     "page-qa": {
-        "artifacts": [
-            "workspace/pages/[page-name]/qa.md",
-        ],
-        "why": "A final page-qa pass is still recommended even though the builder emits a QA scaffold.",
+        "artifacts": ["workspace/pages/[page]/qa.md (final verdict)"],
+        "why": "The builder wrote a QA scaffold (needs-review at best). Run page-qa for the final verdict.",
     },
 }
 
 
-def project_root() -> Path:
-    env_root = os.environ.get("LPF_ROOT")
-    if env_root:
-        candidate = Path(env_root).expanduser().resolve()
-        if (candidate / "AGENTS.md").exists() and (candidate / "workspace").exists():
-            return candidate
-
-    for candidate in [Path.cwd(), *Path.cwd().parents]:
-        if (candidate / "AGENTS.md").exists() and (candidate / "workspace").exists():
-            return candidate
-
-    raise SystemExit("Could not locate project root")
-
-
-def load_local_env(root: Path) -> dict[str, str]:
-    env = os.environ.copy()
-    env.setdefault("LPF_ROOT", str(root))
-
-    env_path = root / ".env"
-    if not env_path.exists():
-        return env
-
-    for raw_line in env_path.read_text(encoding="utf-8").splitlines():
-        line = raw_line.strip()
-        if not line or line.startswith("#"):
-            continue
-        if line.startswith("export "):
-            line = line[7:].strip()
-        if "=" not in line:
-            continue
-        key, value = line.split("=", 1)
-        key = key.strip()
-        value = value.strip()
-        if not key:
-            continue
-        if value and ((value[0] == value[-1]) and value[0] in {"'", '"'}):
-            value = value[1:-1]
-        env.setdefault(key, value)
-    return env
-
-
-def slugify(value: str) -> str:
-    value = value.strip().lower()
-    value = re.sub(r"[^a-z0-9]+", "-", value)
-    value = re.sub(r"-{2,}", "-", value).strip("-")
-    return value
-
-
-def unique_page_name(base: str, pages_dir: Path) -> str:
-    candidate = base
-    counter = 2
-    while (pages_dir / candidate).exists():
+def unique_page_name(base: str, pages: Path) -> str:
+    candidate, counter = base, 2
+    while (pages / candidate).exists():
         candidate = f"{base}-{counter}"
         counter += 1
     return candidate
 
 
-def default_page_name(url: str | None, brand: str | None, audience: str | None, angle: str | None, pages_dir: Path) -> str:
-    parts: list[str] = []
-    if brand:
-        parts.append(slugify(brand))
-    elif url:
-        hostname = urlparse(url).netloc.lower().replace("www.", "")
-        parts.append(slugify(hostname.split(".")[0]))
+def default_page_name(args: argparse.Namespace, pages: Path) -> str:
+    parts = []
+    if args.brand:
+        parts.append(lpf_paths.slugify(args.brand))
+    elif args.url:
+        parts.append(lpf_paths.slugify(lpf_paths.hostname(args.url).split(".")[0]))
     else:
         parts.append("landing-page")
-
-    if audience:
-        parts.append(slugify(audience))
-    if angle:
-        parts.append(slugify(angle))
-    if not audience and not angle:
+    if args.audience:
+        parts.append(lpf_paths.slugify(args.audience))
+    if args.angle:
+        parts.append(lpf_paths.slugify(args.angle))
+    if not args.audience and not args.angle:
         parts.append("run")
-    return unique_page_name("-".join(part for part in parts if part), pages_dir)
+    return unique_page_name("-".join(p for p in parts if p)[:80], pages)
 
 
 def stage_index(stage: str) -> int:
     return STAGES.index(stage)
 
 
-def load_json(path: Path):
-    if not path.exists():
-        return None
-    with path.open(encoding="utf-8") as fh:
-        return json.load(fh)
-
-
-def extract_matches_url(extract_json: Path, url: str | None) -> bool:
-    if not url or not extract_json.exists():
-        return bool(extract_json.exists())
-    payload = load_json(extract_json) or {}
-    source = (payload.get("source") or "").strip().lower().rstrip("/")
-    target = url.strip().lower().rstrip("/")
-    return bool(source) and source == target
-
-
-def page_artifacts(root: Path, page_name: str) -> dict[str, Path]:
-    page_dir = root / "workspace" / "pages" / page_name
+def page_artifacts(page: Path, brand: Path | None) -> dict[str, Path | None]:
+    b = brand
     return {
-        "page_dir": page_dir,
-        "extract_md": root / "workspace" / "brand" / "extract.md",
-        "extract_json": root / "workspace" / "brand" / "extract.json",
-        "profile_md": root / "workspace" / "brand" / "profile.md",
-        "palette_json": root / "workspace" / "brand" / "palette.json",
-        "strategy_md": page_dir / "strategy.md",
-        "strategy_json": page_dir / "strategy.json",
-        "copy_md": page_dir / "copy.md",
-        "visuals_dir": page_dir / "visuals",
-        "visual_manifest": page_dir / "visuals" / "manifest.json",
-        "resolved_visuals": page_dir / "resolved-visuals.json",
-        "image_slots": page_dir / "image-slots.json",
-        "meta_json": page_dir / "meta.json",
-        "html_image_context": page_dir / "html-image-context.json",
-        "index_html": page_dir / "index.html",
-        "qa_md": page_dir / "qa.md",
+        "page_dir": page,
+        "brand_dir": b,
+        "extract_json": b / "extract.json" if b else None,
+        "extract_md": b / "extract.md" if b else None,
+        "corpus_index": b / "corpus" / "index.json" if b else None,
+        "profile_md": b / "profile.md" if b else None,
+        "palette_json": b / "palette.json" if b else None,
+        "strategy_json": page / "strategy.json",
+        "copy_md": page / "copy.md",
+        "visuals_dir": page / "visuals",
+        "visual_manifest": page / "visuals" / "manifest.json",
+        "meta_json": page / "meta.json",
+        "index_html": page / "index.html",
+        "qa_md": page / "qa.md",
+        "proof_guard": page / "proof-guard.json",
     }
 
 
-def visual_package_present(paths: dict[str, Path]) -> bool:
-    if paths["visual_manifest"].exists():
+def exists(path: Path | None) -> bool:
+    return bool(path) and path.exists()
+
+
+def visual_package_present(paths: dict) -> bool:
+    if exists(paths["visual_manifest"]):
         return True
-    visuals_dir = paths["visuals_dir"]
-    if not visuals_dir.exists():
+    vd = paths["visuals_dir"]
+    return vd.exists() and any(
+        p.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif"} for p in vd.iterdir() if p.is_file()
+    )
+
+
+def extract_id(paths: dict) -> str | None:
+    data = lpf_paths.load_json(paths["extract_json"], {}) if exists(paths["extract_json"]) else {}
+    return data.get("extract_id")
+
+
+def profile_stale(paths: dict) -> bool:
+    """profile.md must name the extract it was written from ('Source extract: <id>')."""
+    if not exists(paths["profile_md"]) or not exists(paths["palette_json"]):
+        return True
+    current = extract_id(paths)
+    if not current:
         return False
-    for path in visuals_dir.iterdir():
-        if path.is_file() and path.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif"}:
-            return True
-    return False
+    return current not in paths["profile_md"].read_text(encoding="utf-8")
 
 
-def latest_visual_mtime(visuals_dir: Path) -> float:
+def extract_matches_url(paths: dict, url: str | None) -> bool:
+    if not exists(paths["extract_json"]):
+        return False
+    if not url:
+        return True
+    payload = lpf_paths.load_json(paths["extract_json"], {}) or {}
+    source = (payload.get("source") or "").strip().lower().rstrip("/")
+    return bool(source) and source == url.strip().lower().rstrip("/")
+
+
+def newest_mtime(paths: list[Path | None]) -> float:
     latest = 0.0
-    if not visuals_dir.exists():
-        return latest
-    for path in visuals_dir.rglob("*"):
-        if path.is_file():
-            latest = max(latest, path.stat().st_mtime)
+    for p in paths:
+        if not p or not p.exists():
+            continue
+        if p.is_dir():
+            for child in p.rglob("*"):
+                if child.is_file():
+                    latest = max(latest, child.stat().st_mtime)
+        else:
+            latest = max(latest, p.stat().st_mtime)
     return latest
 
 
-def build_outputs_stale(paths: dict[str, Path]) -> bool:
-    output_paths = [
-        paths["resolved_visuals"],
-        paths["meta_json"],
-        paths["html_image_context"],
-        paths["index_html"],
-        paths["qa_md"],
-    ]
-    if any(not path.exists() for path in output_paths):
+def build_outputs_stale(paths: dict) -> bool:
+    outputs = [paths["meta_json"], paths["index_html"], paths["qa_md"], paths["proof_guard"]]
+    if any(not p.exists() for p in outputs):
         return True
-
-    newest_input = max(
-        paths["strategy_json"].stat().st_mtime if paths["strategy_json"].exists() else 0.0,
-        paths["copy_md"].stat().st_mtime if paths["copy_md"].exists() else 0.0,
-        paths["profile_md"].stat().st_mtime if paths["profile_md"].exists() else 0.0,
-        paths["palette_json"].stat().st_mtime if paths["palette_json"].exists() else 0.0,
-        paths["visual_manifest"].stat().st_mtime if paths["visual_manifest"].exists() else 0.0,
-        latest_visual_mtime(paths["visuals_dir"]),
-    )
-    oldest_output = min(path.stat().st_mtime for path in output_paths)
-    return newest_input > oldest_output
+    inputs = [
+        paths["strategy_json"], paths["copy_md"], paths["profile_md"], paths["palette_json"],
+        paths["extract_json"], paths["corpus_index"], paths["visuals_dir"],
+    ]
+    return newest_mtime(inputs) > min(p.stat().st_mtime for p in outputs)
 
 
-def summarize_completed(output: str) -> str | None:
+def summarize(output: str) -> str | None:
     lines = [line.strip() for line in output.splitlines() if line.strip()]
     return lines[-1] if lines else None
 
 
-def run_command(stage: str, cmd: list[str], *, cwd: Path, env: dict[str, str]) -> dict:
-    completed = subprocess.run(cmd, cwd=cwd, env=env, capture_output=True, text=True)
-    result = {
+def run_command(stage: str, cmd: list[str], env: dict[str, str]) -> dict:
+    completed = subprocess.run(cmd, env=env, capture_output=True, text=True)
+    return {
         "stage": stage,
         "status": "completed" if completed.returncode == 0 else "failed",
         "command": " ".join(cmd),
         "returncode": completed.returncode,
-        "stdout": completed.stdout.strip(),
-        "stderr": completed.stderr.strip(),
-        "summary": summarize_completed(completed.stdout) or summarize_completed(completed.stderr),
+        "stdout": completed.stdout.strip()[-4000:],
+        "stderr": completed.stderr.strip()[-4000:],
+        "summary": summarize(completed.stderr) if completed.returncode else summarize(completed.stdout),
     }
-    return result
 
 
-def handoff(stage: str, page_name: str, url: str | None) -> dict:
+def handoff(stage: str, page_name: str, brand_slug: str | None, url: str | None) -> dict:
     guidance = MANUAL_STAGE_GUIDANCE[stage]
-    prompt_parts = [f"Run `{stage}` for `{page_name}`."]
-    if url and stage in ("page-strategy", "firecrawl-setup"):
-        prompt_parts.append(f"Source URL: {url}")
-    prompt_parts.append(guidance["why"])
-    prompt_parts.append("Write:")
-    prompt_parts.extend(f"- {item.replace('[page-name]', page_name)}" for item in guidance["artifacts"])
-
+    artifacts = [a.replace("[page]", page_name).replace("[brand]", brand_slug or "<brand-slug>") for a in guidance["artifacts"]]
+    prompt = [f"Run `{stage}` for `{page_name}`."]
+    if url and stage in ("page-strategy", "firecrawl-setup", "site-extract"):
+        prompt.append(f"Source URL: {url}")
+    prompt.append(guidance["why"])
+    prompt.append("Write:")
+    prompt.extend(f"- {a}" for a in artifacts)
     return {
         "stage": stage,
         "status": "needs-skill",
         "skill": stage if stage in STAGES else None,
         "why": guidance["why"],
-        "artifacts": [item.replace("[page-name]", page_name) for item in guidance["artifacts"]],
-        "prompt": "\n".join(prompt_parts),
+        "artifacts": artifacts,
+        "prompt": "\n".join(prompt),
     }
 
 
-def build_chain_required(paths: dict[str, Path]) -> tuple[bool, str | None]:
+def run_extract(args, paths: dict, brand_slug: str, env: dict[str, str]) -> dict:
+    scripts = REPO_ROOT / "skills" / "site-extract" / "scripts"
+    use_firecrawl = bool(env.get("FIRECRAWL_API_KEY") or env.get("LPF_FIRECRAWL_FIXTURE_DIR"))
+    if not use_firecrawl and not args.allow_basic_extract:
+        pause = handoff("firecrawl-setup", args.page_name, brand_slug, args.url)
+        pause["summary"] = MANUAL_STAGE_GUIDANCE["firecrawl-setup"]["why"]
+        return pause
+    script = "firecrawl_extract.py" if use_firecrawl else "basic_extract.py"
+    cmd = [sys.executable, str(scripts / script), "--url", args.url, "--output", str(paths["brand_dir"])]
+    if args.deep:
+        cmd.append("--deep")
+    result = run_command("site-extract", cmd, env)
+    if not use_firecrawl and result["status"] == "completed":
+        result["summary"] = "Used the basic extractor (low confidence) because Firecrawl is not configured."
+    return result
+
+
+def run_pipeline(args: argparse.Namespace) -> dict:
+    env = lpf_paths.load_env()
+    pages = lpf_paths.pages_dir()
+    pages.mkdir(parents=True, exist_ok=True)
+    args.page_name = args.page_name or default_page_name(args, pages)
+    lpf_paths.check_safe_name(args.page_name, "page name")
+    page = pages / args.page_name
+    page.mkdir(parents=True, exist_ok=True)
+
+    strategy = lpf_paths.load_json(page / "strategy.json", {}) or {}
+    brand_slug = strategy.get("brand_slug") or (lpf_paths.brand_slug_from_url(args.url) if args.url else None)
+    if args.brand_dir:
+        brand = Path(args.brand_dir).resolve()
+    elif brand_slug:
+        brand = lpf_paths.brand_dir(brand_slug)
+    else:
+        brand = lpf_paths.resolve_brand_dir(page, strategy)
+    paths = page_artifacts(page, brand)
+    target = stage_index(args.through)
+    results: list[dict] = []
+
+    def done() -> dict:
+        return finalize(args, paths, brand_slug, results)
+
+    # 1. site-extract
+    need_extract = args.force_extract or not exists(paths["extract_json"]) or not extract_matches_url(paths, args.url)
+    if need_extract:
+        if not args.url or not brand:
+            results.append(handoff("site-extract", args.page_name, brand_slug, args.url))
+            return done()
+        result = run_extract(args, paths, brand_slug, env)
+        results.append(result)
+        if result["status"] != "completed":
+            return done()
+    else:
+        results.append({"stage": "site-extract", "status": "completed", "summary": "Brand extract already present and matches the source."})
+    if target == stage_index("site-extract"):
+        return done()
+
+    # 2..5 authored stages
     if not paths["strategy_json"].exists():
-        return False, "page-strategy"
-    if not paths["profile_md"].exists() or not paths["palette_json"].exists():
-        return False, "brand-profile"
+        results.append(handoff("page-strategy", args.page_name, brand_slug, args.url))
+        return done()
+    if target == stage_index("page-strategy"):
+        return done()
+    if profile_stale(paths):
+        results.append(handoff("brand-profile", args.page_name, brand_slug, args.url))
+        return done()
+    if target == stage_index("brand-profile"):
+        return done()
     if not paths["copy_md"].exists():
-        return False, "page-copy"
+        results.append(handoff("page-copy", args.page_name, brand_slug, args.url))
+        return done()
+    if target == stage_index("page-copy"):
+        return done()
     if not visual_package_present(paths):
-        return False, "page-visuals"
-    return True, None
+        results.append(handoff("page-visuals", args.page_name, brand_slug, args.url))
+        return done()
+    if target == stage_index("page-visuals"):
+        return done()
 
-
-def qa_verdict(path: Path) -> str | None:
-    if not path.exists():
-        return None
-    match = re.search(r"^## Verdict\s*\n- ([^\n]+)", path.read_text(encoding="utf-8"), re.M)
-    return match.group(1).strip() if match else None
-
-
-def run_build_chain(root: Path, page_name: str, env: dict[str, str]) -> list[dict]:
-    paths = page_artifacts(root, page_name)
-    page_dir = paths["page_dir"]
-    results = []
-
-    results.append(
-        run_command(
-            "page-build",
-            [
-                sys.executable,
-                str(root / "skills" / "page-build" / "scripts" / "resolve-visual-assets.py"),
-                "--page-name",
-                page_name,
-                "--output",
-                str(paths["resolved_visuals"]),
-            ],
-            cwd=root,
-            env=env,
-        )
-    )
-    if results[-1]["status"] != "completed":
-        return results
-
-    results.append(
-        run_command(
-            "page-build",
-            [
-                sys.executable,
-                str(root / "skills" / "page-build" / "scripts" / "prepare-build-meta.py"),
-                "--page-name",
-                page_name,
-                "--resolved-assets",
-                str(paths["resolved_visuals"]),
-                "--output",
-                str(paths["meta_json"]),
-            ],
-            cwd=root,
-            env=env,
-        )
-    )
-    if results[-1]["status"] != "completed":
-        return results
-
-    results.append(
-        run_command(
-            "page-build",
-            [
-                sys.executable,
-                str(root / "skills" / "page-build" / "scripts" / "select-build-images.py"),
-                "--meta",
-                str(paths["meta_json"]),
-                "--output",
-                str(paths["image_slots"]),
-            ],
-            cwd=root,
-            env=env,
-        )
-    )
-    if results[-1]["status"] != "completed":
-        return results
-
-    results.append(
-        run_command(
-            "page-build",
-            [
-                sys.executable,
-                str(root / "skills" / "page-build" / "scripts" / "html-image-context.py"),
-                "--meta",
-                str(paths["meta_json"]),
-                "--output",
-                str(paths["html_image_context"]),
-            ],
-            cwd=root,
-            env=env,
-        )
-    )
-    if results[-1]["status"] != "completed":
-        return results
-
-    results.append(
-        run_command(
-            "page-build",
-            [
-                sys.executable,
-                str(root / "skills" / "page-build" / "scripts" / "build-page.py"),
-                "--page-name",
-                page_name,
-            ],
-            cwd=root,
-            env=env,
-        )
-    )
-    if results[-1]["status"] != "completed":
-        return results
-
-    results.append(
-        {
-            "stage": "page-qa",
-            "status": "completed" if paths["qa_md"].exists() else "needs-skill",
-            "summary": "Builder QA scaffold written." if paths["qa_md"].exists() else "Run page-qa for a final review.",
-        }
-    )
-    return results
-
-
-def maybe_log_memory(root: Path, env: dict[str, str], *, enabled: bool, page_name: str, title: str, stages: list[dict], verdict: str | None) -> None:
-    if not enabled:
-        return
-    completed_stages = ", ".join(stage["stage"] for stage in stages if stage.get("status") == "completed")
-    subprocess.run(
-        [
+    # 6. build (+ proof guard inside the builder)
+    if args.force_build or build_outputs_stale(paths):
+        cmd = [
             sys.executable,
-            str(root / "skills" / "landing-page-factory-orchestrator" / "scripts" / "page-admin.py"),
-            "log-memory",
-            "--title",
-            title,
-            "--page-name",
-            page_name,
-            "--stages",
-            completed_stages or "none",
-            "--verdict",
-            verdict or "in-progress",
-        ],
-        cwd=root,
-        env=env,
-        capture_output=True,
-        text=True,
-    )
+            str(REPO_ROOT / "skills" / "page-build" / "scripts" / "build-page.py"),
+            "--page-dir", str(page),
+            "--brand-dir", str(brand),
+        ]
+        result = run_command("page-build", cmd, env)
+        results.append(result)
+        if result["status"] != "completed":
+            return done()
+    else:
+        results.append({"stage": "page-build", "status": "completed", "summary": "Build artifacts are current."})
+    if target == stage_index("page-build"):
+        return done()
+
+    # 7. QA: the builder only writes a scaffold
+    verdict = read_qa_verdict(paths["qa_md"])
+    results.append({
+        "stage": "page-qa",
+        "status": "completed",
+        "summary": f"QA verdict: {verdict}. Run the page-qa skill for the final review." if verdict else "Run page-qa.",
+    })
+    return done()
+
+
+def finalize(args, paths: dict, brand_slug: str | None, results: list[dict]) -> dict:
+    failing = next((r for r in results if r.get("status") == "failed"), None)
+    needs = next((r for r in results if r.get("status") == "needs-skill"), None)
+    verdict = read_qa_verdict(paths["qa_md"])
+    guard = lpf_paths.load_json(paths["proof_guard"], {}) if paths["proof_guard"].exists() else {}
+
+    if failing:
+        status, next_stage, code = "failed", failing["stage"], EXIT_ERROR
+    elif needs:
+        status, next_stage, code = "paused_for_skill", needs["stage"], EXIT_PAUSED
+    elif stage_index(args.through) >= stage_index("page-build") and (
+        verdict == "blocked" or guard.get("status") == "fail"
+    ):
+        status, next_stage, code = "blocked", "page-qa", EXIT_BLOCKED
+    elif stage_index(args.through) >= stage_index("page-build"):
+        status, next_stage, code = "ready_for_review", "page-qa", EXIT_OK
+    else:
+        status, next_stage, code = "requested_stage_complete", "complete", EXIT_OK
+
+    payload = {
+        "page_name": args.page_name,
+        "page_dir": str(paths["page_dir"]),
+        "brand_slug": brand_slug,
+        "brand_dir": str(paths["brand_dir"]) if paths["brand_dir"] else None,
+        "source_url": args.url,
+        "status": status,
+        "next_stage": next_stage,
+        "qa_verdict": verdict,
+        "proof_guard": guard.get("status"),
+        "exit_code": code,
+        "stages": results,
+    }
+    if args.log_memory:
+        subprocess.run(
+            [
+                sys.executable,
+                str(Path(__file__).resolve().parent / "page-admin.py"),
+                "log-memory",
+                "--title", args.memory_title or f"Pipeline run: {args.page_name}",
+                "--page-name", args.page_name,
+                "--stages", ", ".join(r["stage"] for r in results if r.get("status") == "completed") or "none",
+                "--verdict", verdict or status,
+            ],
+            capture_output=True,
+            text=True,
+        )
+    return payload
 
 
 def format_markdown(payload: dict) -> str:
     lines = [
-        f"# Orchestrator Run: {payload['page_name']}",
+        f"# Pipeline run: {payload['page_name']}",
         "",
-        f"- Status: `{payload['status']}`",
+        f"- Status: `{payload['status']}` (exit {payload['exit_code']})",
         f"- Next stage: `{payload['next_stage']}`",
         f"- Page dir: `{payload['page_dir']}`",
     ]
+    if payload.get("brand_dir"):
+        lines.append(f"- Brand dir: `{payload['brand_dir']}`")
     if payload.get("source_url"):
         lines.append(f"- Source URL: `{payload['source_url']}`")
+    if payload.get("proof_guard"):
+        lines.append(f"- Proof guard: `{payload['proof_guard']}`")
     if payload.get("qa_verdict"):
         lines.append(f"- QA verdict: `{payload['qa_verdict']}`")
-
-    lines.extend(["", "## Stage Results"])
+    lines.extend(["", "## Stages"])
     for item in payload["stages"]:
-        summary = item.get("summary") or item.get("why") or ""
-        lines.append(f"- `{item['stage']}` — `{item['status']}`")
+        lines.append(f"- `{item['stage']}`: `{item['status']}`")
+        summary = item.get("summary") or item.get("why")
         if summary:
             lines.append(f"  {summary}")
-        if item.get("command"):
-            lines.append(f"  Command: `{item['command']}`")
-        if item.get("artifacts"):
-            lines.append("  Expected artifacts:")
-            lines.extend(f"  - `{artifact}`" for artifact in item["artifacts"])
-
+        for artifact in item.get("artifacts") or []:
+            lines.append(f"  - `{artifact}`")
     return "\n".join(lines)
 
 
-def run_pipeline(args: argparse.Namespace) -> dict:
-    root = project_root()
-    env = load_local_env(root)
-    pages_dir = root / "workspace" / "pages"
-    pages_dir.mkdir(parents=True, exist_ok=True)
-
-    page_name = args.page_name or default_page_name(args.url, args.brand, args.audience, args.angle, pages_dir)
-    paths = page_artifacts(root, page_name)
-    paths["page_dir"].mkdir(parents=True, exist_ok=True)
-
-    results: list[dict] = []
-    target_index = stage_index(args.through)
-
-    if target_index >= stage_index("site-extract"):
-        extract_missing = not paths["extract_md"].exists() or not paths["extract_json"].exists()
-        extract_mismatch = not extract_matches_url(paths["extract_json"], args.url)
-        if extract_missing or args.force_extract:
-            if not args.url:
-                results.append(handoff("site-extract", page_name, args.url))
-                return finalize(root, page_name, args.url, results, env, args)
-            if not env.get("FIRECRAWL_API_KEY") and not args.allow_basic_extract:
-                pause = handoff("firecrawl-setup", page_name, args.url)
-                pause["summary"] = "Firecrawl is not configured. Add FIRECRAWL_API_KEY, then rerun. Use --allow-basic-extract only if you explicitly accept reduced extraction quality."
-                results.append(pause)
-                return finalize(root, page_name, args.url, results, env, args)
-
-            extract_script = "firecrawl-extract.sh" if env.get("FIRECRAWL_API_KEY") else "basic-extract.sh"
-            cmd = [
-                "bash",
-                str(root / "skills" / "site-extract" / "scripts" / extract_script),
-                "--url",
-                args.url,
-                "--output",
-                "workspace/brand",
-            ]
-            if extract_script == "basic-extract.sh" and args.deep:
-                cmd.append("--deep")
-            extract_result = run_command("site-extract", cmd, cwd=root, env=env)
-            if extract_script == "basic-extract.sh" and extract_result["status"] == "completed":
-                extract_result["summary"] = "Used basic extraction because FIRECRAWL_API_KEY is not configured. Recommend adding Firecrawl before public-release runs."
-            results.append(extract_result)
-            if extract_result["status"] != "completed":
-                return finalize(root, page_name, args.url, results, env, args)
-        elif args.url and extract_mismatch:
-            if not env.get("FIRECRAWL_API_KEY") and not args.allow_basic_extract:
-                pause = handoff("firecrawl-setup", page_name, args.url)
-                pause["summary"] = "Existing extract does not match the requested URL, and Firecrawl is not configured. Add FIRECRAWL_API_KEY, then rerun. Use --allow-basic-extract only if you explicitly accept reduced extraction quality."
-                results.append(pause)
-                return finalize(root, page_name, args.url, results, env, args)
-            extract_script = "firecrawl-extract.sh" if env.get("FIRECRAWL_API_KEY") else "basic-extract.sh"
-            cmd = [
-                "bash",
-                str(root / "skills" / "site-extract" / "scripts" / extract_script),
-                "--url",
-                args.url,
-                "--output",
-                "workspace/brand",
-            ]
-            if extract_script == "basic-extract.sh" and args.deep:
-                cmd.append("--deep")
-            extract_result = run_command("site-extract", cmd, cwd=root, env=env)
-            if extract_script == "basic-extract.sh" and extract_result["status"] == "completed":
-                extract_result["summary"] = "Existing extract source did not match the requested URL, so extraction was refreshed with the basic extractor because FIRECRAWL_API_KEY is not configured."
-            else:
-                extract_result["summary"] = "Existing brand extract source did not match the requested URL, so extraction was refreshed."
-            results.append(extract_result)
-            if extract_result["status"] != "completed":
-                return finalize(root, page_name, args.url, results, env, args)
-        else:
-            results.append(
-                {
-                    "stage": "site-extract",
-                    "status": "completed",
-                    "summary": "Brand extract artifacts already present.",
-                }
-            )
-        if target_index == stage_index("site-extract"):
-            return finalize(root, page_name, args.url, results, env, args)
-
-    paths = page_artifacts(root, page_name)
-
-    if target_index >= stage_index("page-strategy") and not paths["strategy_json"].exists():
-        results.append(handoff("page-strategy", page_name, args.url))
-        return finalize(root, page_name, args.url, results, env, args)
-
-    if target_index >= stage_index("brand-profile") and (
-        not paths["profile_md"].exists() or not paths["palette_json"].exists()
-    ):
-        results.append(handoff("brand-profile", page_name, args.url))
-        return finalize(root, page_name, args.url, results, env, args)
-
-    if target_index >= stage_index("page-copy") and not paths["copy_md"].exists():
-        results.append(handoff("page-copy", page_name, args.url))
-        return finalize(root, page_name, args.url, results, env, args)
-
-    if target_index >= stage_index("page-visuals") and not visual_package_present(paths):
-        results.append(handoff("page-visuals", page_name, args.url))
-        return finalize(root, page_name, args.url, results, env, args)
-
-    if target_index >= stage_index("page-build"):
-        build_ready, blocking_stage = build_chain_required(paths)
-        if not build_ready and blocking_stage:
-            results.append(handoff(blocking_stage, page_name, args.url))
-            return finalize(root, page_name, args.url, results, env, args)
-
-        if args.force_build or build_outputs_stale(paths):
-            results.extend(run_build_chain(root, page_name, env))
-            if results[-1]["status"] == "failed":
-                return finalize(root, page_name, args.url, results, env, args)
-        else:
-            results.append(
-                {
-                    "stage": "page-build",
-                    "status": "completed",
-                    "summary": "Build artifacts already present.",
-                }
-            )
-            if target_index >= stage_index("page-qa"):
-                results.append(
-                    {
-                        "stage": "page-qa",
-                        "status": "completed" if paths["qa_md"].exists() else "needs-skill",
-                        "summary": "QA scaffold already present." if paths["qa_md"].exists() else "Run page-qa for a final review.",
-                    }
-                )
-
-    return finalize(root, page_name, args.url, results, env, args)
-
-
-def finalize(root: Path, page_name: str, source_url: str | None, results: list[dict], env: dict[str, str], args: argparse.Namespace) -> dict:
-    paths = page_artifacts(root, page_name)
-    failing = next((item for item in results if item.get("status") == "failed"), None)
-    needs_skill = next((item for item in results if item.get("status") == "needs-skill"), None)
-
-    if failing:
-        status = "failed"
-        next_stage = failing["stage"]
-    elif needs_skill:
-        status = "paused_for_skill"
-        next_stage = needs_skill["stage"]
-    elif paths["qa_md"].exists():
-        status = "ready_for_review"
-        next_stage = "complete"
-    elif stage_index(args.through) < stage_index("page-build"):
-        status = "requested_stage_complete"
-        next_stage = "complete"
-    else:
-        status = "in_progress"
-        next_stage = "page-build"
-
-    verdict = qa_verdict(paths["qa_md"])
-    payload = {
-        "page_name": page_name,
-        "page_dir": str(paths["page_dir"]),
-        "source_url": source_url,
-        "status": status,
-        "next_stage": next_stage,
-        "qa_verdict": verdict,
-        "generated_at": datetime.now().isoformat(),
-        "stages": results,
-    }
-
-    maybe_log_memory(
-        root,
-        env,
-        enabled=args.log_memory,
-        page_name=page_name,
-        title=args.memory_title or f"Pipeline run: {page_name}",
-        stages=results,
-        verdict=verdict or status,
-    )
-    return payload
-
-
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(
-        description="Run the Landing Page Factory orchestrator pipeline until the next skill-authored stage or until build artifacts are complete."
-    )
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--page-name")
     parser.add_argument("--url")
     parser.add_argument("--brand")
+    parser.add_argument("--brand-dir", help="Use this brand directory instead of workspace/brands/<slug>")
     parser.add_argument("--audience")
     parser.add_argument("--angle")
-    parser.add_argument(
-        "--through",
-        choices=STAGES,
-        default="page-qa",
-        help="Highest stage to target in this run.",
-    )
-    parser.add_argument("--deep", action="store_true", help="Use deep mode when basic extraction is selected.")
+    parser.add_argument("--through", choices=STAGES, default="page-qa", help="Highest stage to run")
+    parser.add_argument("--deep", action="store_true", help="Firecrawl deep mode: map the site and scrape proof-heavy pages")
     parser.add_argument("--force-extract", action="store_true")
     parser.add_argument("--force-build", action="store_true")
-    parser.add_argument("--allow-basic-extract", action="store_true", help="Allow fallback to the basic extractor when Firecrawl is not configured.")
+    parser.add_argument("--allow-basic-extract", action="store_true", help="Accept the low-confidence basic extractor when Firecrawl isn't configured")
     parser.add_argument("--log-memory", action="store_true")
     parser.add_argument("--memory-title")
     parser.add_argument("--format", choices=("json", "markdown"), default="json")
@@ -651,17 +423,19 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> int:
     args = parse_args()
-    payload = run_pipeline(args)
+    try:
+        payload = run_pipeline(args)
+    except ValueError as exc:
+        print(json.dumps({"status": "failed", "error": str(exc)}), file=sys.stderr)
+        return EXIT_ERROR
     rendered = json.dumps(payload, indent=2) if args.format == "json" else format_markdown(payload)
-
     if args.output:
         out = Path(args.output)
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(rendered + ("\n" if not rendered.endswith("\n") else ""), encoding="utf-8")
+        out.write_text(rendered.rstrip("\n") + "\n", encoding="utf-8")
     else:
         print(rendered)
-
-    return 0 if payload["status"] != "failed" else 1
+    return payload["exit_code"]
 
 
 if __name__ == "__main__":
