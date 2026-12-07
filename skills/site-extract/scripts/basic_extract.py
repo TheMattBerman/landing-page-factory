@@ -40,6 +40,7 @@ class PageParser(HTMLParser):
         self.buf: list[str] = []
         self.title = ""
         self.in_title = False
+        self.in_svg = 0
         self.meta: dict[str, str] = {}
         self.links: list[dict] = []
         self.current_link: dict | None = None
@@ -57,8 +58,11 @@ class PageParser(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         a = {k: (v or "") for k, v in attrs}
-        if tag == "title":
+        if tag == "title" and not self.title and not self.in_svg:
+            # Only the document title; inline <svg><title> elements are icon labels.
             self.in_title = True
+        if tag == "svg":
+            self.in_svg += 1
         if tag == "style":
             self.in_style = True
         if tag == "meta":
@@ -82,6 +86,8 @@ class PageParser(HTMLParser):
     def handle_endtag(self, tag):
         if tag == "title":
             self.in_title = False
+        if tag == "svg" and self.in_svg:
+            self.in_svg -= 1
         if tag == "style":
             self.in_style = False
         if tag in SKIP_TAGS:

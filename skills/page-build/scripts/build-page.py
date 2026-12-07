@@ -195,8 +195,11 @@ def parse_copy(text: str) -> dict:
 
     def part(*names):
         head, blocks = sub_blocks(section_for(s, *names))
-        heading = first_line(blocks.get("heading", ""))
-        body = "\n\n".join([head] + [v for k, v in blocks.items() if k != "heading"]).strip()
+        heading_block = blocks.get("heading", "").strip()
+        heading = first_line(heading_block)
+        # Text under "### Heading" after its first line belongs to the section body.
+        rest = heading_block.split("\n", 1)[1].strip() if "\n" in heading_block else ""
+        body = "\n\n".join([head, rest] + [v for k, v in blocks.items() if k != "heading"]).strip()
         return heading, body
 
     problem_h, problem = part("problem")
