@@ -5,194 +5,56 @@ description: "Assemble the single-file landing page (index.html) from strategy, 
 
 # Page Build
 
-Build quality comes after strategic fidelity, not before it.
-
-This stage assembles the page while preserving what matters for trust and conversion.
+Build quality comes after strategic fidelity, not before it. This stage is scripted: the builder is deterministic and never writes copy, CTAs or proof of its own.
 
 ## Required inputs
 
-1. `workspace/pages/[page-name]/strategy.json`
-2. `workspace/brand/profile.md`
-3. `workspace/brand/palette.json`
-4. `workspace/pages/[page-name]/copy.md`
-5. `workspace/pages/[page-name]/visuals/`
-6. `references/anti-slop.md` (bundled with this skill)
+1. `workspace/pages/<page>/strategy.json` (validated against `schemas/strategy.schema.json`)
+2. `workspace/pages/<page>/copy.md`
+3. `workspace/brands/<slug>/palette.json` and `workspace/brands/<slug>/corpus/`
+4. `workspace/pages/<page>/visuals/` with `manifest.json` (images without a manifest are treated as illustrative)
+5. `skills/page-build/references/anti-slop.md`
 
-If strategy is missing, stop.
+If strategy or copy is missing, stop and route back.
 
-If `workspace/pages/[page-name]/visuals/manifest.json` exists, use it as the canonical machine-readable visual source.
-Do not ignore provider metadata when it affects trust, fidelity, or fallback history.
+## Run it
 
-## Preservation hierarchy
+```bash
+python3 skills/page-build/scripts/build-page.py --page-dir workspace/pages/<page> [--brand-dir DIR] [--build-date YYYY-MM-DD] [--public-base-url https://...]
+```
 
-Apply in this order:
-1. preserve trust-critical category conventions
-2. preserve mechanism communication needs
-3. preserve brand visual identity
-4. improve layout rhythm and interaction quality
-5. apply anti-slop taste improvements only where they do not distort 1-4
+It writes `index.html`, `meta.json`, `proof-guard.json`, `qa-auto.json` and a `qa.md` scaffold, and prints the verdict.
 
-Anti-slop is a quality filter, not a redesign license.
+What the builder does:
 
-## Pre-build checklist
+- **One shared template for every page type.** Sections render only when they have content. Order comes from `strategy.page_routing.required_sections`; a required section without content is skipped and becomes a review flag. Product-led and SaaS differ only in the hero media treatment (SaaS gets a framed device bezel).
+- **Brand styling** from `palette.json`: `colors.primary` (or `accent`), `background`, `textPrimary`. Text and button colors are checked for WCAG AA and corrected (with a review flag) if they fail. Fonts load from Google Fonts only when the family is in `skills/page-build/references/google-fonts.txt`; otherwise a system stack plus a review flag.
+- **`<html lang>`** from `strategy.locale` (default `en`). One `<h1>`, skip link, `<header>`/`<main>`/`<footer>`, `:focus-visible` styles, nav links only to sections that rendered.
+- **Images** get `width`/`height`, the hero gets `fetchpriority="high"`, alt text comes from the manifest's `alt`. `concept_support` images carry `data-illustrative="true"` and a visible "Illustration" caption. `og:image` is written only with an absolute `--public-base-url`.
+- **CTAs** come only from `strategy.cta_inventory` (button text may come from copy). No CTA or an unsafe scheme (anything but https, http, mailto, tel, #anchor) is a hard fail. The secondary CTA renders only with its own destination.
+- **Proof** renders only when the item may ship (`verified_source`, attested `operator_supplied`, non-numeric `derived_source`). `[proof:<id>]` markers in copy are stripped.
+- **Review flags** go to `qa.md` and `meta.json`, never onto the page.
+- **Proof guard** (`scripts/proof-guard.py` rules) runs on the written HTML.
 
-Before generating HTML, confirm:
-- page type confirmed
-- conversion mechanism confirmed
-- proof inventory loaded
-- trust cues selected
-- visual manifest resolved into build-ready image paths
-- required category conventions preserved
-- CTA destination known
-- layout choice justified in one line
+## Verdict rules
 
-If any are false, stop or downgrade.
+The scaffold verdict is `blocked` when there is a hard fail, the proof guard failed, or an automated dimension (mechanism, proof discipline, build quality) failed. Otherwise it is `needs-review`. **The builder never writes shippable.** Only `skills/page-qa/SKILL.md` can.
 
-## Routing logic
+## Preservation hierarchy (for the agent choosing inputs)
 
-### Physical product route
-Use when strategy page type is product-led.
+1. trust-critical category conventions
+2. mechanism communication
+3. brand visual identity
+4. layout rhythm
+5. anti-slop taste, only where it doesn't distort 1-4
 
-Above fold must include:
-- clear product or mechanism visual
-- offer headline
-- CTA
-- trust cue
-
-### SaaS / app route
-Above fold must include:
-- preserved screenshot or UI treatment if required
-- outcome headline
-- trust cue
-- CTA
-
-### Lead capture route
-Above fold must include either:
-- form + friction reducer
-or
-- clear CTA into a known destination
-
-### Authority / service route
-Must include:
-- authority cue above fold
-- proof section early
-- objection handling around trust and fit
-
-### Regulated route
-Must include:
-- downgraded certainty when proof is partial
-- compliance review flag in metadata
-
-## Design rules
-
-- single HTML file
-- responsive at minimum 768px and 1024px breakpoints
-- semantic HTML
-- visible focus states
-- alt text on all images
-- no builder attribution unless explicitly requested
-- no imported taste pattern that overrides source trust cues
-
-## Anti-slop usage
-
-Load `references/anti-slop.md` and apply it after the preservation hierarchy, not before.
-
-## Post-build QA table
-
-Write this into `workspace/pages/[page-name]/qa.md` and summarize in `meta.json`:
-
-| Check | Pass? | Notes |
-|---|---|---|
-| mechanism visible above fold | | |
-| primary proof visible above fold | | |
-| CTA above fold | | |
-| trust cue above fold | | |
-| no invented proof | | |
-| no banned slop patterns | | |
-| mobile collapse checked | | |
-| contrast checked | | |
-| alt text present | | |
-| category convention preserved | | |
-
-## Metadata contract
-
-`meta.json` must include:
-- brand
-- page
-- page_type
-- mechanism_type
-- template_route
-- CTA_destination
-- proof_items with provenance summary
-- risk_reversal_present
-- compliance_flags
-- review_flags
-- preserved_elements
-- deviations_from_source
-- images_used
-- sections_present
-- build_confidence
-
-When a visual manifest exists, also include:
-- `hero_image`
-- `image_provider_policy`
-- `images_used` as structured objects, not only bare filenames
-- provider and fallback context when relevant to review or QA
-
-## Build helper
-
-Use `scripts/resolve-visual-assets.py --page-name [page-name]` to convert `visuals/manifest.json`
-into build-ready image metadata for HTML and `meta.json`.
-
-Then use `scripts/prepare-build-meta.py --page-name [page-name] --resolved-assets [file]`
-to merge those resolved assets into `meta.json` with deterministic selection fields:
-- `hero_image`
-- `mechanism_image`
-- `lifestyle_image`
-- `og_image`
-- `image_slots.hero`
-- `image_slots.mechanism`
-- `image_slots.lifestyle`
-- `image_slots.og`
-
-Then use `skills/page-build/scripts/html-image-context.py --meta workspace/pages/[page-name]/meta.json`
-to emit literal HTML-ready values such as:
-- `hero_img_src`
-- `hero_img_alt`
-- `mechanism_img_src`
-- `mechanism_img_alt`
-- `lifestyle_img_src`
-- `lifestyle_img_alt`
-- `og_image_path`
-
-Minimal executable builder:
-- `skills/page-build/scripts/build-page.py --page-name [page-name]`
-  This consumes `strategy.json`, `meta.json`, and `html-image-context.json` and writes a real `index.html` scaffold.
-
-Use the skill-local scripts as the primary interface for Cowork or any agent runtime that only uploads the skill folder.
-The repo-root `/scripts` copies are local development conveniences, not a packaging requirement.
-
-## Eval Reference
-
-For scoring criteria and pass thresholds, see `skills/page-qa/references/eval-rubric.md`.
-For anti-slop patterns, see `references/anti-slop.md` (bundled with this skill).
-
-## Stop / continue logic
-
-Stop if:
-- CTA destination is unknown for a lead action page
-- page depends on proof that is missing
-- required trust cues cannot be supported
-
-Continue with downgrade if:
-- visual assets are partial but neutral support layout still works
-- proof is light but the page is reframed to softer claims
+Load `skills/page-build/references/anti-slop.md` when reviewing the result.
 
 ## Output
 
-Write:
-- `workspace/pages/[page-name]/index.html`
-- `workspace/pages/[page-name]/meta.json`
-- `workspace/pages/[page-name]/qa.md`
+- `workspace/pages/<page>/index.html`
+- `workspace/pages/<page>/meta.json` (schema `schemas/meta.schema.json`)
+- `workspace/pages/<page>/proof-guard.json` (schema `schemas/proof-guard.schema.json`)
+- `workspace/pages/<page>/qa-auto.json` and `qa.md`
 
-A build without QA output is incomplete.
+Then run page-qa. A build without QA is incomplete.

@@ -11,14 +11,14 @@ If the extract is weak, say the profile is low-confidence. Do not fake certainty
 
 ## Required inputs
 
-- `workspace/brand/extract.md`
-- `workspace/pages/[page-name]/strategy.json` when available
+- `workspace/brands/<slug>/extract.md`, `extract.json` and `corpus/`
+- `workspace/pages/<page>/strategy.json` when available
 
 ## Outputs
 
 Write:
-- `workspace/brand/profile.md`
-- `workspace/brand/palette.json`
+- `workspace/brands/<slug>/profile.md`. Its header must include `Source extract: <extract_id>` copied from `extract.json`. When the extract changes, the runner treats the profile as stale and pauses here.
+- `workspace/brands/<slug>/palette.json` (the extractor writes a first version; refine it, keep `extract_id`)
 
 ## Required profile format
 
@@ -26,6 +26,7 @@ Write:
 # Brand Profile: [Brand]
 Built:
 Source confidence:
+Source extract: [extract_id from extract.json]
 
 ## Layer 1: Observed source evidence
 
@@ -97,12 +98,12 @@ Source confidence:
 
 ## Palette contract
 
-`palette.json` must include:
-- colors with exact hex values
-- font families and fallback stacks
-- default radius range
-- background / surface treatment
+`palette.json` must include (the builder reads exactly these keys):
+- `colors.primary` (button / accent), `colors.background`, `colors.textPrimary`, as `#rrggbb`
+- `fonts`: a list of `{"family": "...", "role": "heading" | "body"}`
 - confidence notes if values were inferred
+
+The builder checks text and button colors for WCAG AA and replaces failing pairs (with a review flag). Fonts load from Google Fonts only when listed in `skills/page-build/references/google-fonts.txt`.
 
 ## Rules
 

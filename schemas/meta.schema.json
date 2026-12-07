@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "landing-page-factory/meta@2",
+  "title": "Build metadata written by page-build (workspace/pages/<page>/meta.json)",
+  "type": "object",
+  "required": [
+    "schema",
+    "page",
+    "brand",
+    "page_type",
+    "locale",
+    "headline",
+    "cta",
+    "sections_present",
+    "images_used",
+    "proof_items_rendered",
+    "review_flags",
+    "palette_applied",
+    "build_date",
+    "proof_guard"
+  ],
+  "properties": {
+    "schema": {
+      "const": "landing-page-factory/meta@2"
+    },
+    "page": {
+      "type": "string"
+    },
+    "brand": {
+      "type": "string"
+    },
+    "brand_slug": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "page_type": {
+      "type": "string"
+    },
+    "locale": {
+      "type": "string"
+    },
+    "headline": {
+      "type": "string"
+    },
+    "cta": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "sections_present": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "images_used": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "shot_id",
+          "path",
+          "preservation_class"
+        ]
+      }
+    },
+    "proof_items_rendered": {
+      "type": "array"
+    },
+    "review_flags": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "text",
+          "resolved"
+        ]
+      }
+    },
+    "palette_applied": {
+      "type": "object",
+      "required": [
+        "bg",
+        "ink",
+        "accent",
+        "accent_ink"
+      ]
+    },
+    "build_date": {
+      "type": "string"
+    },
+    "proof_guard": {
+      "enum": [
+        "pass",
+        "fail"
+      ]
+    }
+  }
+}

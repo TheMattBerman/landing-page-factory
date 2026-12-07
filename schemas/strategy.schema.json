@@ -1,0 +1,398 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "landing-page-factory/strategy@2",
+  "title": "Page strategy (workspace/pages/<page>/strategy.json)",
+  "type": "object",
+  "required": [
+    "page",
+    "brand",
+    "brand_slug",
+    "page_type",
+    "core",
+    "mechanism",
+    "claims",
+    "proof_inventory",
+    "cta_inventory"
+  ],
+  "properties": {
+    "schema": {
+      "const": "landing-page-factory/strategy@2"
+    },
+    "page": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,80}$"
+    },
+    "brand": {
+      "type": "string",
+      "minLength": 1
+    },
+    "brand_slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{0,80}$"
+    },
+    "page_type": {
+      "enum": [
+        "product_led",
+        "saas_app",
+        "lead_gen",
+        "authority_service",
+        "regulated"
+      ]
+    },
+    "locale": {
+      "type": "string",
+      "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$"
+    },
+    "built": {
+      "type": "string"
+    },
+    "confidence": {
+      "type": "string"
+    },
+    "angle": {
+      "type": "string"
+    },
+    "demo_notice": {
+      "type": "string"
+    },
+    "core": {
+      "type": "object",
+      "required": [
+        "cta_destination"
+      ],
+      "properties": {
+        "product": {
+          "type": "string"
+        },
+        "offer": {
+          "type": "string"
+        },
+        "audience": {
+          "type": [
+            "string",
+            "array"
+          ]
+        },
+        "awareness_stage": {
+          "type": "string"
+        },
+        "cta_action": {
+          "type": "string"
+        },
+        "cta_destination": {
+          "type": "string"
+        },
+        "conversion_goal": {
+          "type": "string"
+        }
+      }
+    },
+    "mechanism": {
+      "type": "object",
+      "required": [
+        "unique_mechanism"
+      ],
+      "properties": {
+        "unique_mechanism": {
+          "type": "string"
+        },
+        "buyer_job": {
+          "type": "string"
+        },
+        "primary_pain": {
+          "type": "string"
+        },
+        "failed_alternatives": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "claims": {
+      "type": "object",
+      "required": [
+        "allowed",
+        "forbidden"
+      ],
+      "properties": {
+        "allowed": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object",
+                "required": [
+                  "text"
+                ],
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "proof_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "forbidden": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "requires_proof_nearby": {
+          "type": "array"
+        }
+      }
+    },
+    "proof_inventory": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/proof_item"
+      }
+    },
+    "cta_inventory": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "role": {
+            "enum": [
+              "primary",
+              "secondary",
+              "close"
+            ]
+          },
+          "destination": {
+            "type": "string"
+          },
+          "above_fold": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "preservation": {
+      "type": "object"
+    },
+    "page_routing": {
+      "type": "object",
+      "properties": {
+        "required_sections": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "hero",
+              "problem",
+              "mechanism",
+              "features",
+              "proof",
+              "pricing",
+              "faq",
+              "cta_close"
+            ]
+          }
+        },
+        "optional_sections": {
+          "type": "array"
+        }
+      }
+    },
+    "visual_requirements": {
+      "type": "object"
+    },
+    "review_flags": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "type": "object",
+            "required": [
+              "text"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1
+              },
+              "resolved": {
+                "type": "boolean"
+              },
+              "resolved_by": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "proof_guard": {
+      "type": "object",
+      "properties": {
+        "allow": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "text",
+              "reason"
+            ],
+            "properties": {
+              "text": {
+                "type": "string",
+                "minLength": 1
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 3
+              }
+            }
+          }
+        }
+      }
+    },
+    "message_match": {
+      "type": "object",
+      "required": [
+        "ad_ref"
+      ],
+      "properties": {
+        "ad_ref": {
+          "type": "string"
+        },
+        "headline_echo": {
+          "type": "string"
+        }
+      }
+    },
+    "publish": {
+      "type": "object",
+      "properties": {
+        "base_url": {
+          "type": "string",
+          "pattern": "^https://"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "proof_item": {
+      "type": "object",
+      "required": [
+        "id",
+        "class",
+        "provenance",
+        "shippable"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.-]+$"
+        },
+        "class": {
+          "enum": [
+            "testimonial",
+            "stat",
+            "pricing",
+            "guarantee",
+            "logo",
+            "award",
+            "review_count",
+            "other"
+          ]
+        },
+        "provenance": {
+          "enum": [
+            "verified_source",
+            "derived_source",
+            "operator_supplied",
+            "placeholder_draft",
+            "missing",
+            "rival_ad_evidence",
+            "observed"
+          ]
+        },
+        "text": {
+          "type": "string"
+        },
+        "exact_quote": {
+          "type": "string"
+        },
+        "attribution": {
+          "type": "string"
+        },
+        "source_ref": {
+          "type": "object",
+          "properties": {
+            "url": {
+              "type": "string"
+            },
+            "corpus_file": {
+              "type": "string"
+            },
+            "snippet": {
+              "type": "string"
+            }
+          }
+        },
+        "shippable": {
+          "type": "boolean"
+        },
+        "derived_from": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "operator_attested": {
+          "type": "boolean"
+        },
+        "attested_by": {
+          "type": "string"
+        },
+        "attested_at": {
+          "type": "string"
+        },
+        "where": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

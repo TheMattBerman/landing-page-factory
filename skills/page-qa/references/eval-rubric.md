@@ -2,7 +2,7 @@
 
 Central quality scoring system. Referenced by `page-copy`, `page-visuals`, `page-build`, and `page-qa`.
 
-Every generated page is scored against these dimensions. Scores determine whether a page is shippable, draft-only, or blocked.
+Every generated page is scored against these dimensions. Scores determine whether a page is shippable, needs-review, or blocked.
 
 ---
 
@@ -85,17 +85,21 @@ Scored during `page-qa`. This is the aggregate assessment across all stages.
 ## Verdict Logic
 
 ### Shippable
-All hard thresholds pass. All proof is `verified_source` or `derived_source`. No review flags unresolved.
+Written only by the page-qa stage, never by a script. Requires all of:
+- `scripts/proof-guard.py` passes (every number, quote and proof item traces to the corpus)
+- every dimension passes its threshold (any `fail` blocks shippable; no `manual` left)
+- no unresolved review flag (`resolved: true` + `resolved_by` set by a person)
 
-### Draft Only
-Structure is good but gaps remain:
-- Some proof items are `placeholder_draft`
-- Visual assets are partial or placeholder
-- Compliance review still required
-- Some QA dimensions below threshold but fixable
+### Needs review
+Structure is good but gaps remain (this is the best the builder ever writes):
+- manual dimensions not yet scored
+- visual assets partial
+- compliance review still required
+- unresolved review flags
 
 ### Blocked
 Critical failures that prevent shipping:
+- The proof guard failed
 - Proof is invented or untraceable in a way that affects conversion claims
 - Mechanism is unclear or was weakened by design
 - CTA path is broken or destination unknown
@@ -128,21 +132,4 @@ Use this ranking to:
 
 ## Eval Output Format
 
-Every page package includes scores in `meta.json` and human-readable detail in `qa.md`.
-
-### meta.json eval block
-```json
-{
-  "eval": {
-    "copy_composite": 8.3,
-    "visual_composite": 8.5,
-    "build_pass": true,
-    "qa_composite": 8.4,
-    "overall": 8.4,
-    "verdict": "shippable"
-  }
-}
-```
-
-### qa.md format
-Full dimension-by-dimension scoring with notes, hard fails, required fixes, and verdict.
+`qa.md` holds the dimension table, the proof-guard status, hard fails, unresolved flags and the verdict. `qa-auto.json` holds the builder's automated checks and `proof-guard.json` the guard result. Compare variants with `python3 scripts/page-admin.py compare-variants --prefix <brand> --format markdown`.

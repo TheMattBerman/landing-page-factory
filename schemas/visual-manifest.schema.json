@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "landing-page-factory/visual-manifest@2",
+  "title": "Visual manifest (workspace/pages/<page>/visuals/manifest.json)",
+  "type": "object",
+  "required": [
+    "shots"
+  ],
+  "properties": {
+    "page_name": {
+      "type": "string"
+    },
+    "image_provider_policy": {
+      "type": "object"
+    },
+    "shots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "shot_id",
+          "preservation_class",
+          "status"
+        ],
+        "properties": {
+          "shot_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]{0,80}$"
+          },
+          "section": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "preservation_class": {
+            "enum": [
+              "exact_product",
+              "branded_environment",
+              "concept_support"
+            ]
+          },
+          "status": {
+            "enum": [
+              "completed",
+              "failed",
+              "operator_supplied"
+            ]
+          },
+          "local_path": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "alt": {
+            "type": "string"
+          },
+          "provider": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "model": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "model_tier": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "quality": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "image_sha256": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "fallback": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  }
+}
