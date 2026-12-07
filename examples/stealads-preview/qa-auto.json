@@ -1,0 +1,102 @@
+{
+  "schema": "landing-page-factory/qa-auto@1",
+  "page": "stealads-preview",
+  "build_date": "2026-12-07",
+  "verdict": "needs-review",
+  "hard_fails": [],
+  "dimensions": [
+    {
+      "name": "mechanism preservation",
+      "threshold": 8,
+      "result": "pass",
+      "notes": "Mechanism section rendered from copy."
+    },
+    {
+      "name": "proof discipline",
+      "threshold": 9,
+      "result": "pass",
+      "notes": "Proof guard pass (0 errors)."
+    },
+    {
+      "name": "trust cue preservation",
+      "threshold": 8,
+      "result": "manual",
+      "notes": "Check against strategy.preservation.trust_cues."
+    },
+    {
+      "name": "copy sharpness",
+      "threshold": 8,
+      "result": "manual",
+      "notes": "Agent review against the rubric."
+    },
+    {
+      "name": "visual fidelity",
+      "threshold": 8,
+      "result": "manual",
+      "notes": "Check each image against its preservation class."
+    },
+    {
+      "name": "build quality",
+      "threshold": 8,
+      "result": "pass",
+      "notes": "All automated build checks passed."
+    },
+    {
+      "name": "anti-slop compliance",
+      "threshold": 8,
+      "result": "manual",
+      "notes": "Review against skills/page-build/references/anti-slop.md."
+    }
+  ],
+  "build_checks": [
+    {
+      "check": "exactly one h1",
+      "pass": true
+    },
+    {
+      "check": "html lang set",
+      "pass": true
+    },
+    {
+      "check": "header, main and footer present",
+      "pass": true
+    },
+    {
+      "check": ":focus-visible style present",
+      "pass": true
+    },
+    {
+      "check": "every img has alt, width and height",
+      "pass": true
+    },
+    {
+      "check": "no dead in-page anchors",
+      "pass": true
+    },
+    {
+      "check": "primary CTA present with a safe destination",
+      "pass": true
+    },
+    {
+      "check": "text/background contrast >= 4.5",
+      "pass": true
+    },
+    {
+      "check": "muted text contrast >= 4.5",
+      "pass": true
+    },
+    {
+      "check": "button text contrast >= 4.5",
+      "pass": true
+    },
+    {
+      "check": "no absolute local paths",
+      "pass": true
+    }
+  ],
+  "proof_guard": "pass",
+  "unresolved_flags": [
+    "flag-live-testimonials",
+    "flag-illustrations"
+  ]
+}

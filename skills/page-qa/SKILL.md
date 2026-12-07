@@ -1,12 +1,6 @@
 ---
 name: page-qa
-description: "Final landing-page QA pass against strategy, proof provenance, mechanism clarity, trust preservation, accessibility, and anti-slop. Gates whether a page is shippable or draft-only."
-metadata:
-  openclaw:
-    emoji: "✅"
-    user-invocable: true
-    requires:
-      env: []
+description: "Final gate for a built landing page. Runs the proof guard, scores mechanism, proof, trust, copy, visuals, build quality and anti-slop, and decides shippable, needs-review or blocked. Only this stage may write shippable, and only when the proof guard passed, every dimension passed and no review flag is unresolved. Use after page-build or when the user asks whether a page can ship."
 ---
 
 # Page QA
@@ -15,13 +9,18 @@ This is the final gate. It exists because good-looking pages can still be strate
 
 ## Required inputs
 
-- `workspace/pages/[page-name]/strategy.json`
-- `workspace/pages/[page-name]/copy.md`
-- `workspace/pages/[page-name]/index.html`
-- `workspace/pages/[page-name]/meta.json`
-- `workspace/pages/[page-name]/visuals/index.md`
-- `workspace/pages/[page-name]/visuals/manifest.json` when present
-- `references/anti-slop.md`
+- `workspace/pages/<page>/strategy.json`, `copy.md`, `index.html`, `meta.json`
+- `workspace/pages/<page>/proof-guard.json`, `qa-auto.json` and the `qa.md` scaffold from page-build
+- `workspace/pages/<page>/visuals/manifest.json` when present
+- `skills/page-build/references/anti-slop.md` and `skills/page-qa/references/eval-rubric.md`
+
+## Step 1: run the proof guard yourself
+
+```bash
+python3 scripts/proof-guard.py --page-dir workspace/pages/<page> --json workspace/pages/<page>/proof-guard.json
+```
+
+Paste its status line into `qa.md` under `## Proof guard`. If it fails, the verdict is `blocked`. Fix the strategy or copy (never the corpus) and rebuild.
 
 ## QA dimensions
 
@@ -65,54 +64,40 @@ Score each 1-10 unless pass/fail is more appropriate.
 
 ## Output format
 
-Write `workspace/pages/[page-name]/qa.md`:
+Edit the `qa.md` scaffold the builder wrote. Keep its table and sections; fill in scores (1-10) for the manual dimensions and change `manual` to `pass` or `fail`:
 
 ```markdown
-# QA Report: [page-name]
-Generated:
-
 | Dimension | Score | Threshold | Result | Notes |
 |---|---:|---:|---|---|
-| mechanism preservation | | 8 | pass/fail | |
-| proof discipline | | 9 | pass/fail | |
+| mechanism preservation | 9 | 8 | pass | |
+| proof discipline | 10 | 9 | pass | proof guard pass |
 | trust cue preservation | | 8 | pass/fail | |
 | copy sharpness | | 8 | pass/fail | |
 | visual fidelity | | 8 | pass/fail | |
 | build quality | | 8 | pass/fail | |
 | anti-slop compliance | | 8 | pass/fail | |
 
-## Hard fails
-- 
-
-## Draft-only flags
-- 
-
-## Required fixes before ship
-1. 
-2. 
-3. 
+## Proof guard
+- status: pass
 
 ## Verdict
-- shippable
-- draft only
-- blocked
+- shippable | needs-review | blocked
 ```
 
-## Eval Reference
-
-For the full scoring criteria, pass thresholds, ranking weights, and verdict logic, see `references/eval-rubric.md` (bundled with this skill).
+For the full criteria and thresholds see `skills/page-qa/references/eval-rubric.md`.
 
 ## Verdict logic
 
-Blocked if:
-- proof is invented or untraceable in a way that affects conversion claims
-- mechanism is unclear
-- CTA path is broken
-- critical accessibility or rendering issues exist
+**blocked** if any of:
+- the proof guard failed (invented, untraceable or leaked proof)
+- a hard fail in `qa-auto.json` (no CTA, unsafe CTA, no mechanism, no headline, invalid strategy)
+- mechanism unclear, CTA path broken, or critical accessibility/rendering issues
 
-Draft only if:
-- structure is good but proof or asset gaps remain
-- some visuals are placeholders
-- compliance review is still required
+**needs-review** if the page is structurally sound but anything below is missing.
 
-Shippable only if all hard thresholds pass.
+**shippable** only if all of these hold:
+- `proof-guard.json` status is `pass` (run it yourself, don't trust a stale file)
+- every dimension is `pass` (no `fail`, no `manual` left)
+- no unresolved review flag: every flag in `meta.json` has `resolved: true` and `resolved_by` (a person, set in `strategy.json`, then rebuild)
+
+Any automated check that disagrees with your verdict wins: `scripts/lib/verdict.py` (used by page-admin and the StealAds handoff) downgrades a `shippable` that fails these rules. Never write shippable to get past a gate.

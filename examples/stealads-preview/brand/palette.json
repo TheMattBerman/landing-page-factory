@@ -1,31 +1,24 @@
 {
-  "brand": "StealAds",
+  "source": "https://stealads.ai",
+  "extract_id": null,
+  "method": "manual_brief",
+  "colorScheme": "light",
   "colors": {
-    "background": "#f5f0e8",
-    "background_alt": "#ece4d8",
-    "surface_light": "#fffaf3",
-    "surface_dark": "#111111",
-    "off_black": "#0a0a0a",
+    "primary": "#0a0a0a",
     "accent": "#FF5733",
-    "accent_deep": "#d94828",
-    "text": "#1a1a1a",
-    "text_muted": "#5f5a52",
-    "border": "#d8cec1"
+    "background": "#f5f0e8",
+    "textPrimary": "#1a1a1a",
+    "secondary": "#ece4d8"
   },
-  "fonts": {
-    "headline": "Satoshi, Inter, Arial, sans-serif",
-    "body": "DM Sans, Inter, Arial, sans-serif"
-  },
-  "radius": {
-    "small": "12px",
-    "medium": "18px",
-    "large": "28px",
-    "pill": "999px"
-  },
-  "surface_treatment": {
-    "page_background": "warm bone solid with subtle radial wash",
-    "cards": "bone/light cards with thin dark outlines and selective dark cards",
-    "shadows": "tinted low-blur shadows, no neon glow"
-  },
-  "confidence_notes": "Accent color and original palette are source-provided. Warm bone background, off-black substitution, and font system are intentional anti-slop improvements that preserve brand aggression while avoiding generic AI aesthetics."
+  "fonts": [
+    {
+      "family": "DM Sans",
+      "role": "body"
+    },
+    {
+      "family": "DM Sans",
+      "role": "heading"
+    }
+  ],
+  "note": "Accent carried over from the v1 example's palette; the rest are hand-picked neutrals. Not extracted from the live site."
 }

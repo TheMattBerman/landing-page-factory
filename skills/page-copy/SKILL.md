@@ -1,12 +1,6 @@
 ---
 name: page-copy
-description: "Write mechanism-preserving, proof-disciplined landing page copy from strategy, brand profile, and extract language bank. Includes mandatory sharpness audit and claim control."
-metadata:
-  openclaw:
-    emoji: "✍️"
-    user-invocable: true
-    requires:
-      env: []
+description: "Write mechanism-preserving, proof-disciplined landing page copy (copy.md) from strategy.json, the brand profile and the extract's language bank. Copy may cite proof only by strategy proof id. Includes a sharpness audit and a mandatory reduction pass. Use after page-strategy and brand-profile, or when the user asks to write or rewrite page copy."
 ---
 
 # Page Copy
@@ -17,9 +11,9 @@ If strategy is missing, stop.
 
 ## Required inputs
 
-1. `workspace/pages/[page-name]/strategy.json`
-2. `workspace/brand/profile.md`
-3. `workspace/brand/extract.md`
+1. `workspace/pages/<page>/strategy.json`
+2. `workspace/brands/<slug>/profile.md`
+3. `workspace/brands/<slug>/extract.md` and `workspace/brands/<slug>/corpus/` (the language bank)
 
 ## Pre-write control block
 
@@ -104,26 +98,41 @@ Reason:
 ### Above-fold trust cue
 
 ## PROBLEM / FAILED ALTERNATIVE
+### Heading
+(optional section heading)
+
+Paragraphs separated by blank lines.
+
+- bullet points render as a list
 
 ## MECHANISM / SOLUTION
-- explain why this works
-- tie benefits directly to failed alternatives
+### Heading
+
+Why it works, tied to the failed alternatives.
+
+1. numbered lines render as steps
+
+## FEATURES
+(optional; otherwise strategy.features render)
+- feature
 
 ## PROOF
-| Element | Copy | Provenance | Shippable? |
-|---|---|---|---|
+### Heading
+(optional intro; the proof items themselves come from strategy.proof_inventory)
 
 ## OBJECTIONS
 Q:
 A:
 
 ## FINAL CTA
+### Heading
+Closing line.
+
+Friction reducer:
 
 ## PAGE METADATA
-- SEO title
-- Meta description
-- OG title
-- OG description
+SEO title:
+Meta description:
 
 ## SHARPNESS AUDIT
 | Dimension | Score /10 | Pass threshold | Notes |
@@ -151,13 +160,12 @@ If the copy is already extremely lean, say so and skip with justification.
 
 ## Proof discipline
 
-In the PROOF section, every item must show provenance:
-- `verified_source`
-- `derived_source`
-- `placeholder_draft`
-- `missing`
+Copy may only cite proof that exists in `strategy.json`. Mark every sentence that leans on a proof item with its id, `[proof:p3]`. The builder strips the marker; reviewers and the proof guard use it to map sentences back to evidence.
 
-Anything not verified or derived must be flagged as non-shippable.
+- Every number you write (prices, counts, ratings, durations, percentages, "two million") must be the text of a shippable proof item or an allowed claim, and must be in the source corpus. Otherwise the proof guard blocks the page.
+- Quote testimonials exactly. Never paraphrase inside quotation marks.
+- `placeholder_draft`, `missing`, `rival_ad_evidence` and unattested `operator_supplied` items never appear in copy.
+- The builder reads the sections above by name. The `STRATEGY SNAPSHOT` and `SHARPNESS AUDIT` sections are for review and never render.
 
 ## Section guidance
 
@@ -200,4 +208,4 @@ For scoring criteria and pass thresholds, see `skills/page-qa/references/eval-ru
 
 ## Hand-off
 
-After copy, run `page-visuals` and `page-build`.
+After copy, run the `page-visuals` skill, then `page-build`.

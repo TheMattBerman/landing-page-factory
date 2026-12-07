@@ -1,42 +1,43 @@
 # QA Report: stealads-preview
-Generated: 2026-03-30
+Generated: 2026-12-07 (builder scaffold; the page-qa stage writes the final verdict)
 
 | Dimension | Score | Threshold | Result | Notes |
 |---|---:|---:|---|---|
-| mechanism preservation | 9 | 8 | pass | Decode → generate loop is explicit above fold and in mechanism section |
-| proof discipline | 9 | 9 | pass | All testimonials and pricing are provenance-safe; concept UI is flagged as placeholder/draft |
-| trust cue preservation | 8 | 8 | pass | Testimonials, pricing ladder, dark SaaS visual cues, and early-access framing preserved |
-| copy sharpness | 8 | 8 | pass | Clear angle, low fluff, objections handled, CTA language direct |
-| visual fidelity | 7 | 8 | fail | Generated UI images are strong concept-support assets but not verified product screenshots |
-| build quality | 9 | 8 | pass | Responsive layout, semantic sections, focus states, alt text, clear CTA structure |
-| anti-slop compliance | 9 | 8 | pass | No generic AI gradients, no pure black, no centered-everything hero, no equal-card defaulting |
+| mechanism preservation | - | 8 | pass | Mechanism section rendered from copy. |
+| proof discipline | - | 9 | pass | Proof guard pass (0 errors). |
+| trust cue preservation | - | 8 | manual | Check against strategy.preservation.trust_cues. |
+| copy sharpness | - | 8 | manual | Agent review against the rubric. |
+| visual fidelity | - | 8 | manual | Check each image against its preservation class. |
+| build quality | - | 8 | pass | All automated build checks passed. |
+| anti-slop compliance | - | 8 | manual | Review against skills/page-build/references/anti-slop.md. |
+
+## Proof guard
+- status: pass
 
 ## Hard fails
-- None that block internal review of the page direction.
+- None
 
-## Draft-only flags
-- Product visuals are mockups, not verified screenshots.
-- Exact CTA destination flow is not confirmed beyond the root domain.
-- Early Access status should be verified before public deployment.
+## Unresolved review flags
+- [flag-live-testimonials] Testimonials are from the 2026-12-07 Firecrawl capture of stealads.ai; re-capture before publishing and drop any that are no longer on the site.
+- [flag-illustrations] Both images are generated illustrations, not StealAds screenshots.
 
-## Required fixes before ship
-1. Replace concept UI images with real StealAds screenshots or explicitly mark visuals as illustrative.
-2. Confirm final CTA URLs for "Get Early Access," "See It In Action," and "Steal an Ad Now."
-3. Confirm whether the page should say "Early Access" or use live-product conversion language.
+## Automated build checks
+- pass: exactly one h1
+- pass: html lang set
+- pass: header, main and footer present
+- pass: :focus-visible style present
+- pass: every img has alt, width and height
+- pass: no dead in-page anchors
+- pass: primary CTA present with a safe destination
+- pass: text/background contrast >= 4.5
+- pass: muted text contrast >= 4.5
+- pass: button text contrast >= 4.5
+- pass: no absolute local paths
 
-## Post-build QA table
-| Check | Pass? | Notes |
-|---|---|---|
-| mechanism visible above fold | yes | Hero + floating proof card make decode-vs-copy distinction clear |
-| primary proof visible above fold | yes | Inline trust cue references named proof; full proof section appears early |
-| CTA above fold | yes | Dual CTA in hero plus nav CTA |
-| trust cue above fold | yes | Trust inline strip and pricing cue in hero |
-| no invented proof | yes | No fake stats or logos added |
-| no banned slop patterns | yes | Avoided generic premium-tech sludge and pure-black/purple gradient defaults |
-| mobile collapse checked | yes | CSS includes 768px and 1024px responsive breakpoints |
-| contrast checked | yes | High contrast on dark hero and accessible dark-on-light body sections |
-| alt text present | yes | All images include alt text |
-| category convention preserved | yes | Screenshot-led SaaS route, pricing grid, social proof, FAQ structure |
+## Required before ship
+1. Run the page-qa skill: score the manual dimensions against skills/page-qa/references/eval-rubric.md.
+2. Resolve or accept every review flag (set resolved: true and resolved_by in strategy.json).
+3. Only page-qa may change the verdict below, and only to shippable when the proof guard passed and every dimension passed.
 
 ## Verdict
-- draft only
+- needs-review

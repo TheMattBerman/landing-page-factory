@@ -1,0 +1,28 @@
+{
+  "schema": "landing-page-factory/strategy@2",
+  "page": "needs-review",
+  "brand": "Fixture Kettle Co.",
+  "brand_slug": "kettle-test",
+  "page_type": "product_led",
+  "locale": "en-GB",
+  "built": "2026-12-07",
+  "core": {"product": "The Fixture Kettle", "audience": "Tea drinkers in a hurry", "cta_destination": "https://kettle.test/buy"},
+  "mechanism": {"unique_mechanism": "A concealed element boils a full litre in 3 minutes."},
+  "claims": {
+    "allowed": [{"text": "Boils a full litre in 3 minutes", "proof_ids": ["stat-boil"]}, "Auto shut-off", {"text": "Keep-warm for 30 minutes", "proof_ids": ["stat-warm"]}],
+    "forbidden": ["Best kettle in the world"]
+  },
+  "proof_inventory": [
+    {"id": "stat-boil", "class": "stat", "provenance": "verified_source", "text": "Boils a full litre in 3 minutes", "source_ref": {"corpus_file": "kettle01.md", "snippet": "Boils a full litre in 3 minutes."}, "shippable": true},
+    {"id": "stat-warm", "class": "other", "provenance": "verified_source", "text": "Keep-warm for 30 minutes", "source_ref": {"corpus_file": "kettle01.md", "snippet": "Keep-warm for 30 minutes"}, "shippable": true},
+    {"id": "reviews", "class": "review_count", "provenance": "verified_source", "text": "Rated 4.8 stars from 1,200 reviews", "source_ref": {"corpus_file": "kettle01.md", "snippet": "Rated 4.8 stars from 1,200 reviews."}, "shippable": true},
+    {"id": "quote-sam", "class": "testimonial", "provenance": "verified_source", "exact_quote": "This kettle changed my mornings completely.", "attribution": "Sam Kerr, verified buyer", "source_ref": {"corpus_file": "kettle01.md", "snippet": "This kettle changed my mornings completely."}, "shippable": true},
+    {"id": "price", "class": "pricing", "provenance": "verified_source", "text": "The Fixture Kettle: $49", "source_ref": {"corpus_file": "kettle01.md", "snippet": "Buy now for $49."}, "shippable": true},
+    {"id": "returns", "class": "guarantee", "provenance": "verified_source", "text": "Free returns within 30 days", "source_ref": {"corpus_file": "kettle01.md", "snippet": "Free returns within 30 days."}, "shippable": true},
+    {"id": "customers-draft", "class": "stat", "provenance": "placeholder_draft", "text": "Loved by 50,000+ tea drinkers", "shippable": false}
+  ],
+  "cta_inventory": [{"text": "Buy the kettle", "role": "primary", "destination": "https://kettle.test/buy"}, {"text": "How it works", "role": "secondary", "destination": "#how-it-works"}],
+  "features": ["Auto shut-off", "Stainless steel body"],
+  "page_routing": {"required_sections": ["problem", "mechanism", "features", "proof", "pricing", "faq"]},
+  "review_flags": ["Confirm the keep-warm duration with the manufacturer"]
+}

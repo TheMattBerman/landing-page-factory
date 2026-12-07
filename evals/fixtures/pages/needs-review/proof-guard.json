@@ -1,0 +1,20 @@
+{
+  "schema": "landing-page-factory/proof-guard@1",
+  "status": "pass",
+  "checked_at": "2026-12-07",
+  "page": "needs-review",
+  "corpus_files": [
+    "kettle01.md"
+  ],
+  "corpus_methods": {
+    "kettle01.md": "firecrawl"
+  },
+  "counts": {
+    "proof_items": 7,
+    "proof_items_rendered": 6,
+    "numbers_checked": 16,
+    "quotes_checked": 1,
+    "errors": 0
+  },
+  "findings": []
+}

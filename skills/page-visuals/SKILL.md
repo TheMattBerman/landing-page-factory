@@ -1,12 +1,6 @@
 ---
 name: page-visuals
-description: "Plan and generate visuals by preservation class: exact product, branded environment, or concept support. Uses strategy-driven shot selection and visual QA instead of generic vibe prompting."
-metadata:
-  openclaw:
-    emoji: "📸"
-    user-invocable: true
-    requires:
-      env: []
+description: "Plan and generate landing page images by preservation class (exact product, branded environment, concept support) with the image provider (OpenAI GPT Image by default, Gemini or Bloom optional, or operator assets) and record every shot in visuals/manifest.json. Use after page-copy, or when the user asks for page images, a new hero, or a different image tier."
 ---
 
 # Page Visuals
@@ -17,72 +11,52 @@ If the product, packaging, UI, or materials need precision, route accordingly.
 
 ## Required inputs
 
-1. `workspace/pages/[page-name]/strategy.json`
-2. `workspace/brand/profile.md`
-3. `workspace/brand/palette.json`
-4. `workspace/pages/[page-name]/copy.md`
-5. any operator-provided product refs, packaging refs, screenshots, or image assets
+1. `$LPF_WORKSPACE/pages/<page>/strategy.json` and `copy.md`
+2. The brand folder for the page (`<page>/brand/` or `$LPF_WORKSPACE/brands/<brand_slug>/`): `profile.md`, `palette.json`, `extract.md`
+3. Any operator product refs, packaging refs, screenshots or image assets
 
-## Provider policy
+## Providers
 
-Use Page Factory brand artifacts as the source of truth.
+The extracted brand files are the source of truth. A provider's own brand onboarding is support context, never a substitute.
 
-- `workspace/brand/extract.md` and `workspace/brand/profile.md` define the canonical brand understanding
-- provider-side brand onboarding is support context for image generation, not a substitute for extraction or profiling
-- preferred provider order: Bloom first pass, Nano Banana fallback, then manual/operator assets when fidelity is trust-critical
+| `IMAGE_PROVIDER` | Models (`--tier standard` / `premium`) | Key | Notes |
+|---|---|---|---|
+| `openai` (default) | `gpt-image-2.6-flare` / `gpt-image-2.6-sunburst` | `OPENAI_API_KEY` | Local `--ref` images go through `/v1/images/edits`. |
+| `gemini` | `gemini-3.1-flash-image` / `gemini-3-pro-image` | `GEMINI_API_KEY` (or `GOOGLE_AI_API_KEY`) | Built in. Response parsing is defensive; verify on first live use. |
+| `bloom` (opt-in) | Bloom standard (no premium tier) | `BLOOM_API_KEY` | Onboards the brand from `--source-url`; needs public ref URLs. |
+| `command` | whatever your adapter runs | `IMAGE_PROVIDER_COMMAND` | Gets the job JSON path, prints one JSON result. |
+| `mock` | deterministic PNG | none | `--dry-run`; evals and examples. No spend. |
 
-Provider selection is mandatory.
+`IMAGE_PROVIDER=nano-banana` still works as a deprecated alias for `gemini`.
 
-If Bloom is configured or expected for the run, you must check Bloom first.
-Do not silently substitute Cowork-native image generation, generic built-in image tools, or ad hoc image prompting when Bloom is the intended provider.
+Rules:
 
-If Bloom is not configured, blocked, or cannot be reached:
-1. say that explicitly
-2. ask the operator whether to:
-   - provide/configure Bloom
-   - use Nano Banana fallback
-   - supply manual/operator assets
-3. do not silently continue with a weaker provider on a trust-critical run
-
-If Nano Banana is the fallback path, confirm that the operator has provided the required adapter/command or API-backed workflow.
-Do not assume Nano Banana exists just because the name appears in docs.
-
-### Bloom-specific guidance
-
-When Bloom is available:
-- check whether the brand already exists in Bloom
-- if not, onboard the brand from the source URL
-- if Bloom brand context is weak or incomplete, fill it using the repo's extracted brand facts, profile, and palette
-- upload product, packaging, or UI refs before generating exact-product shots
-- use Bloom edits/resizes when the base composition is strong and the change request is narrow
-
-Fallback to Nano Banana when:
-- Bloom is unavailable or not configured
-- Bloom onboarding fails repeatedly
-- Bloom has insufficient credits
-- a required image fails the visual QA rubric after reasonable retries
-
-Before switching to Nano Banana, explicitly note why Bloom was not used:
-- unavailable
-- not configured
-- blocked by runtime
-- QA failure after retries
-- insufficient credits
+- **Live providers spend money on every call.** Tell the operator which provider and tier will run before generating a batch. Default tier is `standard`; use `premium` only when asked or for the hero.
+- The fallback (`IMAGE_FALLBACK_PROVIDER`, default `gemini`) runs only when the primary fails **and** the fallback's key is set. The helper never calls a second paid vendor without its key.
+- If no provider key is set, say so and offer: set a key, use `--dry-run` placeholders, or have the operator supply assets. Do not substitute a runtime's built-in image tool.
+- `exact_product` shots need a real reference image (`--ref`). Without one the helper exits 2. `--allow-no-reference` exists, but then the image is an invented product and must not be presented as the real thing.
 
 ## Provider helper
 
-Use the skill-local image provider entrypoint to run actual image generation with provider fallback:
-
 ```bash
-bash skills/page-visuals/scripts/image-provider.sh \
-  --page-name [page-name] \
-  --shot-id [shot-id] \
-  --prompt "[prompt]" \
-  --preservation-class [exact_product|branded_environment|concept_support]
+python3 skills/page-visuals/scripts/image_provider.py \
+  --page-name <page> \
+  --shot-id hero-1 \
+  --section hero \
+  --preservation-class branded_environment \
+  --aspect-ratio 16:9 \
+  --alt "What the image actually shows" \
+  --prompt "<prompt>" \
+  [--ref path/to/product.png] [--tier premium] [--model <id>] [--dry-run]
 ```
 
-Use `skills/page-visuals/scripts/` as the primary interface for Cowork or any runtime that only uploads the skill folder.
-The repo-root `/scripts` copies are local development conveniences, not a packaging requirement.
+(`image-provider.sh` is a thin wrapper.) The helper writes `visuals/<shot-id>.<ext>` with the extension taken from the image bytes and upserts the shot in `visuals/manifest.json`: `shot_id`, `section`, `preservation_class`, `status`, `local_path` (relative), `alt`, `provider`, `model`, `model_tier`, `quality`, `image_sha256`, `fallback` and notes. `page_name` and `shot_id` must match `^[a-z0-9][a-z0-9._-]{0,80}$`.
+
+Exit codes: 0 recorded, 2 needs a reference image, 10 every provider failed (a `failed` entry is still written), 1 usage.
+
+Operator-supplied images: copy them into `visuals/` and add a manifest entry with `status: operator_supplied`, the right `preservation_class` and honest alt text.
+
+Bloom: when you use it, it checks for an existing Bloom brand, onboards from the source URL if needed, and uploads URL refs before generation. Fill weak Bloom brand context from the repo's profile and palette.
 
 ## Preservation classes
 
@@ -125,36 +99,19 @@ Generate in this order:
 
 If time or budget is limited, drop 4 first.
 
-## Required shot plan output
+## Shot plan
 
-Write `workspace/pages/[page-name]/visuals/index.md` with:
+Before generating, write `<page>/visuals/index.md`:
 
 ```markdown
-# Visual Plan: [page-name]
-Generated:
+# Visual plan: <page>
 
 | Shot | Section | Preservation class | Purpose | Required refs | Status |
 |---|---|---|---|---|---|
-| hero-1 | hero | exact product / branded environment / concept support | | | planned |
+| hero-1 | hero | branded_environment | | | planned |
 ```
 
-When visuals are actually generated, extend the plan with provider metadata where possible:
-
-```markdown
-## Provider runs
-
-| Shot | Provider | Brand context source | Source image IDs / refs | Result |
-|---|---|---|---|---|
-| hero-1 | bloom | repo profile + Bloom onboarding | bloom:img_123, local product ref | approved |
-```
-
-Also write `workspace/pages/[page-name]/visuals/manifest.json` with machine-readable fields for:
-- provider used
-- fallback provider and fallback reason when applicable
-- Bloom brand ID and image IDs when applicable
-- source refs used for the shot
-- local output path
-- status and notes
+The manifest, not this table, is what the builder reads.
 
 ## Prompting rules
 
@@ -220,13 +177,14 @@ If exact product fidelity is failing repeatedly:
 - downgrade to preserved photography or operator-provided asset if available
 - never fake exactness because the model is struggling
 
-If Bloom is the first-pass provider and fails repeatedly:
-- try provider-native edit/resize before full regeneration when the issue is composition or crop rather than core fidelity
-- if Bloom still cannot clear QA, switch to Nano Banana
-- if both providers fail and the shot is trust-critical, require real operator assets
+If a provider keeps failing QA:
+- try a narrower edit (with `--ref` of the best attempt) before full regeneration
+- then try the other built-in provider or `--tier premium`, after telling the operator it costs more
+- if every route fails and the shot is trust-critical, require real operator assets
 
-Do not let Cowork quietly replace Bloom with its own default image behavior.
-If the runtime cannot access Bloom, pause and say so.
+## Concept images on the page
+
+The builder captions `concept_support` images as "Illustration". Their alt text must describe an illustration, never "screenshot of the dashboard" or "real UI" (the proof guard flags that).
 
 ## Eval Reference
 

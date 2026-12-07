@@ -1,0 +1,20 @@
+{
+  "schema": "landing-page-factory/proof-guard@1",
+  "status": "pass",
+  "checked_at": "2026-12-07",
+  "page": "ridge-wallet-preview",
+  "corpus_files": [
+    "a6774cbf.md"
+  ],
+  "corpus_methods": {
+    "a6774cbf.md": "basic"
+  },
+  "counts": {
+    "proof_items": 7,
+    "proof_items_rendered": 6,
+    "numbers_checked": 22,
+    "quotes_checked": 1,
+    "errors": 0
+  },
+  "findings": []
+}

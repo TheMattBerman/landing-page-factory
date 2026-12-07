@@ -1,0 +1,42 @@
+{
+  "page_name": "ridge-wallet-preview",
+  "image_provider_policy": {
+    "primary": "operator_supplied",
+    "fallback": null,
+    "tier": null
+  },
+  "shots": [
+    {
+      "shot_id": "hero-1",
+      "section": "hero",
+      "preservation_class": "concept_support",
+      "status": "operator_supplied",
+      "local_path": "visuals/hero-1.jpg",
+      "alt": "Illustration of a slim brushed-metal card wallet on a dark surface",
+      "provider": null,
+      "model": null,
+      "model_tier": null,
+      "quality": null,
+      "image_sha256": "24491765e3861b7a0d172e8c85e1b94ad70e8626fb675ed3ded701186153c186",
+      "notes": [
+        "Carried over from the v1 example; generator and source unknown. It does not depict the Ridge Wallet, so it is shown as an illustration."
+      ]
+    },
+    {
+      "shot_id": "product-1",
+      "section": "mechanism",
+      "preservation_class": "concept_support",
+      "status": "operator_supplied",
+      "local_path": "visuals/product-1.jpg",
+      "alt": "Illustration of a metal card holder with cards fanned out beside keys and a phone",
+      "provider": null,
+      "model": null,
+      "model_tier": null,
+      "quality": null,
+      "image_sha256": "1c50835429f6865b25d564c1e9bb96bdabf2e8692d5f42055a869c469bcf6a3e",
+      "notes": [
+        "Carried over from the v1 example; generator and source unknown. Not a Ridge product photo."
+      ]
+    }
+  ]
+}

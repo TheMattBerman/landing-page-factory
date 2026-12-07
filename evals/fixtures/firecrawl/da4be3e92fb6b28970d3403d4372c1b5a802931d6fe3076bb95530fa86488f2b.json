@@ -1,0 +1,58 @@
+{
+  "request": {
+    "endpoint": "/v2/scrape",
+    "body": {
+      "url": "https://fixture-saas.test/?utm_campaign=o'brien&ref=\"spring\"",
+      "formats": [
+        "branding",
+        "markdown",
+        "links",
+        "screenshot"
+      ],
+      "onlyMainContent": false,
+      "timeout": 30000
+    },
+    "recorded_at": "2026-12-07T00:00:00Z",
+    "note": "SYNTHETIC fixture for the replay eval (apostrophe and double quote in the URL). Not a recording."
+  },
+  "status": 200,
+  "response": {
+    "success": true,
+    "data": {
+      "markdown": "# Ship reports in minutes, not days\n\nFixture SaaS turns your spreadsheets into client-ready reports.\n\n[Start free trial](https://fixture-saas.test/signup)\n\n- Connects to Google Sheets and Excel\n- Templates for weekly and monthly reports\n- Used by 1,200 agencies\n\n> \"We cut our reporting day down to one hour.\"\n>\n> Priya N., Operations Lead at Northwind Agency\n\n## How it works\n\n1. Connect a spreadsheet.\n2. Pick a template.\n3. Send the report.\n\nPlans start at $29 per month. 14-day free trial, no card required.\n",
+      "links": [
+        "https://fixture-saas.test/signup"
+      ],
+      "branding": {
+        "brandName": "Fixture SaaS",
+        "colorScheme": "light",
+        "colors": {
+          "primary": "#123c69",
+          "accent": "#d1495b",
+          "background": "#ffffff",
+          "textPrimary": "#1a1a1a"
+        },
+        "fonts": [
+          {
+            "family": "IBM Plex Sans",
+            "role": "body"
+          },
+          {
+            "family": "IBM Plex Serif",
+            "role": "heading"
+          }
+        ],
+        "images": {
+          "logo": "https://fixture-saas.test/logo.png",
+          "logoAlt": "Fixture SaaS logo"
+        }
+      },
+      "metadata": {
+        "title": "Fixture SaaS | Reports in minutes",
+        "description": "Turn spreadsheets into client-ready reports.",
+        "sourceURL": "https://fixture-saas.test/?utm_campaign=o'brien&ref=\"spring\"",
+        "statusCode": 200
+      }
+    }
+  }
+}

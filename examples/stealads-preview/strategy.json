@@ -1,111 +1,149 @@
 {
+  "schema": "landing-page-factory/strategy@2",
   "page": "stealads-preview",
   "brand": "StealAds",
+  "brand_slug": "stealads-ai",
   "page_type": "saas_app",
-  "built": "2026-03-30",
-  "confidence": "medium-high",
+  "locale": "en-US",
+  "built": "2026-12-07",
+  "confidence": "medium",
+  "angle": "Start from ads that are already winning in your category",
+  "demo_notice": "Demo page built by Landing Page Factory from a dated manual brief and a dated Firecrawl capture of stealads.ai (brand/capture.json). Testimonials are quoted exactly as published on stealads.ai; the page shows no prices or results.",
   "core": {
-    "product": "AI ad intelligence and creative generation tool",
-    "offer": "Analyze competitor ads psychologically and generate ready-to-run brand creatives",
-    "pricing_range": "$149/mo to $3,000/mo",
-    "audience": ["Heads of Growth", "Creative Strategists", "Founders"],
-    "awareness_stage": "problem-aware to solution-aware",
-    "cta_action": "Get Early Access",
-    "cta_destination": "https://stealads.ai",
-    "conversion_goal": "early access signup / email capture"
+    "product": "StealAds",
+    "audience": [
+      "Founders running their own ads",
+      "Growth and creative leads"
+    ],
+    "awareness_stage": "problem aware",
+    "cta_action": "Get my first ad free",
+    "cta_destination": "https://app.stealads.ai/signup",
+    "conversion_goal": "signup"
   },
   "mechanism": {
-    "buyer_job": "Beat competitors on paid social without burning weeks on manual research",
-    "primary_pain": "Hours lost to inspiration scrolling and copying aesthetics without understanding why ads work",
-    "failed_alternatives": ["Manual swipe files", "Ad libraries", "Expensive creative teams"],
-    "unique_mechanism": "AI psychological deconstruction — breaks down visual and psychological elements driving ad performance, then generates creatives engineered to same psychological triggers",
-    "must_show_visually": "Product UI — ad analysis dashboard with psychological breakdown panels",
-    "must_explain_verbally": "The decode-then-generate loop and why it beats surface-level copying"
+    "unique_mechanism": "Search public Meta ads, find the long-running winners in your category, then adapt an image ad for your brand, with a cost preview before anything is spent."
   },
   "claims": {
     "allowed": [
-      "Your competitors' ads are winning",
-      "Decodes the psychology behind high-performing ads",
-      "Generates ready-to-run creative for your brand",
-      "Exact testimonial quotes with attribution"
+      "Searches public Meta (Facebook and Instagram) ads",
+      "Finds competitor, winning and longest-running ads in a category",
+      "Tracks rivals and saves inspiration",
+      "Adapts an image ad for your brand",
+      "Every ad starts with a cost preview; nothing is spent until you approve"
     ],
     "forbidden": [
-      "Specific conversion lift percentages",
-      "Time-saved statistics",
-      "Named brand clients not in source",
-      "Guarantee language not in source"
-    ],
-    "requires_proof_nearby": [
-      "Chris L. quote requires GM @ Fitness Brand attribution",
-      "All testimonials need name and title"
+      "Get Early Access",
+      "Join Early Access",
+      "Early Access pricing",
+      "Early Access offer",
+      "Early Access price",
+      "Guaranteed results",
+      "Conversion lift",
+      "Time saved"
     ]
   },
   "proof_inventory": [
     {
-      "item": "Christian Wiens testimonial",
+      "id": "quote-christian-wiens",
       "class": "testimonial",
-      "provenance": "observed",
-      "exact_quote": "I've tried this... they're actually really good.",
+      "provenance": "verified_source",
+      "exact_quote": "I've tried this with other people and tools. They're always sh*t. But these are actually really good. I was genuinely surprised.",
       "attribution": "Christian Wiens, Founder",
+      "source_ref": {
+        "url": "https://stealads.ai",
+        "corpus_file": "testimonials.json",
+        "snippet": "I've tried this with other people and tools. They're always sh*t. But these are actually really good. I was genuinely surprised."
+      },
+      "captured_at": "2026-12-07",
       "shippable": true
     },
     {
-      "item": "Chris L. testimonial",
+      "id": "quote-chris-l",
       "class": "testimonial",
-      "provenance": "observed",
-      "exact_quote": "It's better than anything I've seen.",
-      "attribution": "Chris L., GM @ Fitness Brand",
+      "provenance": "verified_source",
+      "exact_quote": "It's better than anything I've seen. It's really f$&!ing good.",
+      "attribution": "Chris L., GM, fitness brand",
+      "source_ref": {
+        "url": "https://stealads.ai",
+        "corpus_file": "testimonials.json",
+        "snippet": "It's better than anything I've seen. It's really f$&!ing good."
+      },
+      "captured_at": "2026-12-07",
       "shippable": true
     },
     {
-      "item": "Tom testimonial",
+      "id": "quote-tom",
       "class": "testimonial",
-      "provenance": "observed",
-      "exact_quote": "This is going to be a hugely popular tool.",
-      "attribution": "Tom, Early Access User",
+      "provenance": "verified_source",
+      "exact_quote": "This is insanity. This is going to be a hugely popular tool.",
+      "attribution": "Tom, Early access user",
+      "source_ref": {
+        "url": "https://stealads.ai",
+        "corpus_file": "testimonials.json",
+        "snippet": "This is insanity. This is going to be a hugely popular tool."
+      },
+      "captured_at": "2026-12-07",
       "shippable": true
     },
     {
-      "item": "Product UI screenshots",
-      "class": "product_proof",
-      "provenance": "concept_support",
-      "shippable": false,
-      "note": "Placeholder — no real assets from brief"
+      "id": "pricing-live",
+      "class": "pricing",
+      "provenance": "verified_source",
+      "text": "Growth $149/mo, Scale $299/mo, Agency $599/mo",
+      "source_ref": {
+        "url": "https://stealads.ai",
+        "corpus_file": "3549745e.md",
+        "snippet": "$149/mo"
+      },
+      "note": "Plan prices live on stealads.ai on 2026-12-07; withheld from the demo because they will drift.",
+      "shippable": false
     }
   ],
   "cta_inventory": [
-    {"text": "Get Early Access", "role": "primary", "above_fold": true},
-    {"text": "See It In Action", "role": "secondary", "above_fold": true},
-    {"text": "Steal an Ad Now", "role": "close", "above_fold": false}
-  ],
-  "preservation": {
-    "language": ["steal the psychology", "ready-to-run creative", "your competitors' ads are winning", "decode"],
-    "trust_cues": ["Named testimonials", "Early Access framing", "Pricing tiers"],
-    "visual": ["Off-black dominant", "Orange #FF5733 accent", "High contrast dark UI"]
-  },
-  "page_routing": {
-    "hero_structure": "Confrontational headline + outcome subhead + dual CTA + product UI visual",
-    "proof_structure": "Testimonial trio + pricing grid",
-    "required_sections": ["hero", "problem", "mechanism", "features", "proof", "pricing", "faq", "cta_close"],
-    "optional_sections": ["comparison_table"]
-  },
-  "visual_requirements": {
-    "preservation_class": "concept_support",
-    "screenshot_handling": "required_mockup",
-    "ui_fidelity_needed": true
-  },
-  "review_flags": [
-    "CTA destination URL unconfirmed",
-    "Product screenshots are concept-support only",
-    "Early Access framing — confirm live vs waitlist",
-    "No stat-based proof available"
+    {
+      "text": "Get my first ad free",
+      "role": "primary",
+      "destination": "https://app.stealads.ai/signup"
+    },
+    {
+      "text": "See how it works",
+      "role": "secondary",
+      "destination": "#how-it-works"
+    }
   ],
   "features": [
-    "Ad Scraping",
-    "Psychological Analysis",
-    "Brand Agent",
-    "Bulk Generation",
-    "Product Sync",
-    "Editing"
+    "Search public Meta ads by advertiser or keyword",
+    "Find the longest-running ads in a category",
+    "Track rivals and save inspiration",
+    "Adapt an image ad for your brand"
+  ],
+  "preservation": {
+    "product_fidelity": "No real product screenshots; both images are illustrations."
+  },
+  "page_routing": {
+    "required_sections": [
+      "problem",
+      "mechanism",
+      "features",
+      "proof",
+      "faq"
+    ]
+  },
+  "visual_requirements": {
+    "real_ui_screenshots": "needed before a real launch"
+  },
+  "review_flags": [
+    {
+      "id": "flag-live-testimonials",
+      "text": "Testimonials are from the 2026-12-07 Firecrawl capture of stealads.ai; re-capture before publishing and drop any that are no longer on the site.",
+      "resolved": false,
+      "resolved_by": null
+    },
+    {
+      "id": "flag-illustrations",
+      "text": "Both images are generated illustrations, not StealAds screenshots.",
+      "resolved": false,
+      "resolved_by": null
+    }
   ]
 }

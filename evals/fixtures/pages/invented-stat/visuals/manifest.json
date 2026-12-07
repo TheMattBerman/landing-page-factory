@@ -1,0 +1,44 @@
+{
+  "page_name": "needs-review",
+  "shots": [
+    {
+      "shot_id": "hero",
+      "section": "hero",
+      "preservation_class": "exact_product",
+      "status": "operator_supplied",
+      "local_path": "visuals/hero.png",
+      "alt": "Photo of the Fixture Kettle on a kitchen counter",
+      "provider": null,
+      "model": null,
+      "model_tier": null,
+      "quality": null,
+      "image_sha256": "3cb349daa3757205a621be51ae02ef7fd8643d52006714c10d61010b0ed09961"
+    },
+    {
+      "shot_id": "lifestyle",
+      "section": "final-cta",
+      "preservation_class": "branded_environment",
+      "status": "operator_supplied",
+      "local_path": "visuals/lifestyle.png",
+      "alt": "A mug of tea next to the kettle on a wooden table",
+      "provider": null,
+      "model": null,
+      "model_tier": null,
+      "quality": null,
+      "image_sha256": "0d2bf8484dd23b9447976ae8bed435beae7a497ef170717cea00627381692c57"
+    },
+    {
+      "shot_id": "mechanism",
+      "section": "mechanism",
+      "preservation_class": "concept_support",
+      "status": "operator_supplied",
+      "local_path": "visuals/mechanism.png",
+      "alt": "Illustration of water heating inside a kettle",
+      "provider": null,
+      "model": null,
+      "model_tier": null,
+      "quality": null,
+      "image_sha256": "0a073b7f058a7f8fbe6402bf3d007165008e4d62a750e8387fd846fe5850fc5e"
+    }
+  ]
+}

@@ -1,0 +1,568 @@
+{
+  "schema": "landing-page-factory/extract@2",
+  "extract_id": "d7a8c6fe355d",
+  "brand": "Ridge",
+  "brand_slug": "ridge-com",
+  "source": "https://ridge.com/products/aluminum-gunmetal",
+  "hostname": "ridge.com",
+  "method": "basic",
+  "confidence": "low",
+  "fetched_at": "2026-12-07T10:18:00Z",
+  "title": "Gunmetal Wallet: High-Grade Aluminum — Minimalist // The Ridge",
+  "meta_description": "The aluminum gunmetal wallet from The Ridge is an ideal RFID-blocking wallet that's slim and built to last. Get yourself a gunmetal wallet today!",
+  "offer": "",
+  "category": "",
+  "hero_language": {
+    "headline": "Ridge Wallet"
+  },
+  "claims": [],
+  "proof_inventory": [],
+  "cta_inventory": [],
+  "links": [
+    {
+      "url": "https://ridge.com/products/aluminum-gunmetal#main-content",
+      "text": "Skip to content"
+    },
+    {
+      "url": "https://ridge.com/collections/holiday-sale",
+      "text": "CYBER WEEK SALE"
+    },
+    {
+      "url": "https://au.ridge.com/#redirectoff",
+      "text": "Australia"
+    },
+    {
+      "url": "https://ca.ridge.com/#redirectoff",
+      "text": "Canada"
+    },
+    {
+      "url": "https://eu.ridge.com/#redirectoff",
+      "text": "European Union"
+    },
+    {
+      "url": "https://uk.ridge.com/#redirectoff",
+      "text": "United Kingdom"
+    },
+    {
+      "url": "https://ridge-wallet.myshopify.com/#redirectoff",
+      "text": "United States"
+    },
+    {
+      "url": "https://ridge.com/collections/holiday-sale",
+      "text": "Cyber Week Sale"
+    },
+    {
+      "url": "https://ridge.com/collections/wallets",
+      "text": "Wallets"
+    },
+    {
+      "url": "https://ridge.com/collections/mens-rings",
+      "text": "Rings"
+    },
+    {
+      "url": "https://ridge.com/pages/tech-capsule",
+      "text": "Tech"
+    },
+    {
+      "url": "https://ridge.com/collections/travel-capsule",
+      "text": "Travel"
+    },
+    {
+      "url": "https://ridge.com/search",
+      "text": "Search"
+    },
+    {
+      "url": "https://ridge.com/products/aluminum-gunmetal#rivo",
+      "text": "Account"
+    },
+    {
+      "url": "https://ridge.com/cart",
+      "text": "Cart"
+    },
+    {
+      "url": "https://ridge.com/products/aluminum-gunmetal#reviews",
+      "text": "53,314"
+    },
+    {
+      "url": "https://ridge.com/pages/warranty-programs",
+      "text": "Learn More"
+    },
+    {
+      "url": "https://ridge.com/collections/wallets",
+      "text": "Wallets"
+    },
+    {
+      "url": "https://ridge.com/collections/mens-rings",
+      "text": "Rings"
+    },
+    {
+      "url": "https://ridge.com/collections/travel-capsule",
+      "text": "Travel"
+    },
+    {
+      "url": "https://ridge.com/pages/tech-capsule",
+      "text": "Tech"
+    },
+    {
+      "url": "https://ridge.com/collections/keycase",
+      "text": "KeyCase"
+    },
+    {
+      "url": "https://ridge.com/collections/everyday-carry",
+      "text": "Everyday Carry"
+    },
+    {
+      "url": "https://ridge.com/pages/about",
+      "text": "Our Story"
+    },
+    {
+      "url": "https://ridge.com/pages/careers",
+      "text": "Careers"
+    },
+    {
+      "url": "https://ridge.com/pages/creators",
+      "text": "Creator Program"
+    },
+    {
+      "url": "https://ridge.com/pages/patents",
+      "text": "Ridge Patents"
+    },
+    {
+      "url": "https://ridge.com/pages/supplier-code-of-conduct",
+      "text": "Supplier Code of Conduct"
+    },
+    {
+      "url": "https://ridge.com/pages/corporate-social-responsibility-policy",
+      "text": "Corporate Social Responsibility"
+    },
+    {
+      "url": "https://ridge.com/pages/bulk-personalization",
+      "text": "Corporate Gifting"
+    },
+    {
+      "url": "https://shopify.com/6136213/account/profile?locale=en&region_country=US&buyer_flags=eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJyaWRnZS13YWxsZXQubXlzaG9waWZ5LmNvbSIsImZsYWdzIjpbXSwiZXhwIjoxNzk3MjY1MTE4LCJuYmYiOjE3OTY2NjAzMTh9.Bs1EqtCA2PqJIu-9tZgxt_vf-Ex7RbzhrN-lE_8abuo",
+      "text": "My Account"
+    },
+    {
+      "url": "https://ridge.com/pages/order-tracking",
+      "text": "Track Your Order"
+    },
+    {
+      "url": "https://ridge.com/pages/returns-exchanges",
+      "text": "Returns/Exchanges"
+    },
+    {
+      "url": "https://ridge.com/pages/never-lost-forever-fit",
+      "text": "Never Lost Forever Fit"
+    },
+    {
+      "url": "https://ridge.com/products/aluminum-gunmetal#",
+      "text": "Sitemap"
+    },
+    {
+      "url": "https://ridge.com/policies/privacy-policy",
+      "text": "Privacy Policy"
+    },
+    {
+      "url": "https://ridge.com/pages/warranty-policy",
+      "text": "Warranty Policy"
+    },
+    {
+      "url": "https://ridge.com/pages/product-resources",
+      "text": "Product Resources"
+    },
+    {
+      "url": "https://ridge.com/pages/contact",
+      "text": "Contact Us"
+    },
+    {
+      "url": "https://au.ridge.com/#redirectoff",
+      "text": "Australia"
+    },
+    {
+      "url": "https://ca.ridge.com/#redirectoff",
+      "text": "Canada"
+    },
+    {
+      "url": "https://eu.ridge.com/#redirectoff",
+      "text": "European Union"
+    },
+    {
+      "url": "https://uk.ridge.com/#redirectoff",
+      "text": "United Kingdom"
+    },
+    {
+      "url": "https://ridge-wallet.myshopify.com/#redirectoff",
+      "text": "United States"
+    },
+    {
+      "url": "https://au.ridge.com/#redirectoff",
+      "text": "Australia"
+    },
+    {
+      "url": "https://ca.ridge.com/#redirectoff",
+      "text": "Canada"
+    },
+    {
+      "url": "https://eu.ridge.com/#redirectoff",
+      "text": "European Union"
+    },
+    {
+      "url": "https://uk.ridge.com/#redirectoff",
+      "text": "United Kingdom"
+    },
+    {
+      "url": "https://ridge-wallet.myshopify.com/#redirectoff",
+      "text": "United States"
+    },
+    {
+      "url": "https://ridge.com/collections/holiday-sale",
+      "text": "SHOP THE SALE"
+    },
+    {
+      "url": "https://ridge.com/collections/holiday-sale",
+      "text": "SHOP THE SALE"
+    },
+    {
+      "url": "https://ridge.com/collections/all-new-limited-edition",
+      "text": "Shop New Arrivals"
+    },
+    {
+      "url": "https://ridge.com/collections/franchise-series",
+      "text": "Franchise Series Your team, carried daily"
+    },
+    {
+      "url": "https://ridge.com/collections/team-power-banks",
+      "text": "Fully Charged Fandom New NFL & MLB power banks"
+    },
+    {
+      "url": "https://ridge.com/collections/forged-ember-capsule",
+      "text": "Forged Ember One of One, Built for Life"
+    },
+    {
+      "url": "https://ridge.com/collections/drinkware-capsule",
+      "text": "Back in Stock: Drinkware Engineered To Outlast"
+    },
+    {
+      "url": "https://ridge.com/collections/founder-legacy-spec-capsule",
+      "text": "Founder & Legacy Spec Two Specs. One Standard."
+    },
+    {
+      "url": "https://ridge.com/collections/atomic-purple-capsule",
+      "text": "Restocked: Atomic Purple Straight From the Clear-Tech Era"
+    },
+    {
+      "url": "https://ridge.com/collections/kintsugi-capsule",
+      "text": "Kintsugi Collection The Golden Touch Returns"
+    },
+    {
+      "url": "https://ridge.com/collections/wallets",
+      "text": "Shop All Wallets"
+    },
+    {
+      "url": "https://ridge.com/collections/new-limited-editions",
+      "text": "New & Limited Editions Shop The Latest Releases"
+    },
+    {
+      "url": "https://ridge.com/collections/wallets",
+      "text": "Best Sellers The Wallet, Redefined"
+    },
+    {
+      "url": "https://ridge.com/collections/for-her",
+      "text": "Women's Wallets Premium Everyday Gear"
+    },
+    {
+      "url": "https://ridge.com/collections/magsafe-wallets",
+      "text": "MagSafe® Wallet Next Level Compatible"
+    },
+    {
+      "url": "https://ridge.com/collections/sports-collegiate-licensing-capsule",
+      "text": "Sports NFL, MLB & Collegiate"
+    },
+    {
+      "url": "https://ridge.com/collections/kits",
+      "text": "Bundle & Save Save on Kits"
+    },
+    {
+      "url": "https://ridge.com/products/tracker-card",
+      "text": "Tracker Card Never Lose Your Wallet Again"
+    },
+    {
+      "url": "https://ridge.com/collections/parts",
+      "text": "Parts & Upgrades Service Your Gear"
+    },
+    {
+      "url": "https://ridge.com/collections/ridge-wallets-on-sale",
+      "text": "Ridge Wallets On Sale Shop & Save"
+    },
+    {
+      "url": "https://ridge.com/collections/wallets",
+      "text": "SHOP NOW"
+    },
+    {
+      "url": "https://ridge.com/collections/wallets",
+      "text": "SHOP NOW"
+    },
+    {
+      "url": "https://ridge.com/pages/tech-capsule",
+      "text": "Shop All Tech"
+    },
+    {
+      "url": "https://ridge.com/products/magnetic-power-bank-matte-olive",
+      "text": "Ridge Power Bank 5-in-1 Charging Solution"
+    },
+    {
+      "url": "https://ridge.com/products/tracker-card",
+      "text": "Tracker Card Apple FindMy® Compatible"
+    },
+    {
+      "url": "https://ridge.com/collections/ridge-phone-case-iphone-18",
+      "text": "iPhone 18 + Duo Ridge Phone Case"
+    },
+    {
+      "url": "https://ridge.com/products/iphone-17-pro-max-case-matte-black",
+      "text": "iPhone 17 Ridge Phone Case"
+    },
+    {
+      "url": "https://ridge.com/collections/ridge-phone-case-iphone-16",
+      "text": "iPhone 16 Ridge Phone Case"
+    },
+    {
+      "url": "https://ridge.com/collections/team-power-banks",
+      "text": "Sports NFL & MLB power banks"
+    },
+    {
+      "url": "https://ridge.com/products/45w-power-adapter-kit-matte-olive",
+      "text": "Wall Charger Set Power That Keeps Up"
+    },
+    {
+      "url": "https://ridge.com/collections/everyday-watch-strap",
+      "text": "Everyday Watch Strap Comfort Meets Technical"
+    },
+    {
+      "url": "https://ridge.com/collections/magsafe-wallets",
+      "text": "MagSafe® Wallets Next Level Compatible"
+    },
+    {
+      "url": "https://ridge.com/collections/magsafe-cardholders",
+      "text": "MagSafe® Cardholder Built For Quick Access"
+    },
+    {
+      "url": "https://ridge.com/products/magnetic-power-bank-3-pack-bundle-assorted",
+      "text": "SHOP NOW"
+    },
+    {
+      "url": "https://ridge.com/products/magnetic-power-bank-3-pack-bundle-assorted",
+      "text": "SHOP NOW"
+    },
+    {
+      "url": "https://ridge.com/collections/travel-capsule",
+      "text": "Shop All Luggage & Bags"
+    },
+    {
+      "url": "https://ridge.com/collections/travel-capsule",
+      "text": "Luggage Hardshell Travel Gear"
+    },
+    {
+      "url": "https://ridge.com/collections/travel-capsule",
+      "text": "Luggage Sets Bundle & Save"
+    },
+    {
+      "url": "https://ridge.com/products/vacuum-packing-set-basecamp-orange",
+      "text": "Vacuum Packing Sets Same Bag, More Room"
+    },
+    {
+      "url": "https://ridge.com/collections/travel-accessories",
+      "text": "Travel Accessories On-The-Go Essentials"
+    },
+    {
+      "url": "https://ridge.com/collections/travel-capsule",
+      "text": "Shop Now"
+    },
+    {
+      "url": "https://ridge.com/collections/travel-capsule",
+      "text": "Shop Now"
+    },
+    {
+      "url": "https://ridge.com/collections/mens-rings",
+      "text": "Shop All Rings & Wedding Bands"
+    },
+    {
+      "url": "https://ridge.com/collections/mens-rings",
+      "text": "Men's Rings Built For Life"
+    },
+    {
+      "url": "https://ridge.com/products/godspeed-signet-18k-gold",
+      "text": "Signet Rings Wear Your Mark"
+    },
+    {
+      "url": "https://ridge.com/collections/womens-rings",
+      "text": "Women's Rings Refined Versatility"
+    },
+    {
+      "url": "https://ridge.com/collections/silicone-rings",
+      "text": "Silicone Rings Comfort & Convenience"
+    },
+    {
+      "url": "https://ridge.com/collections/mens-rings",
+      "text": "UP TO 50% OFF"
+    },
+    {
+      "url": "https://ridge.com/collections/mens-rings",
+      "text": "UP TO 50% OFF"
+    },
+    {
+      "url": "https://ridge.com/collections/curb-chains-capsule",
+      "text": "Shop All Chains"
+    },
+    {
+      "url": "https://ridge.com/collections/curb-chains-capsule",
+      "text": "Curb Chains Three Materials. One Standard."
+    },
+    {
+      "url": "https://ridge.com/products/6mm-curb-bracelet-18k-gold-medium",
+      "text": "Bracelets Built Rugged. Backed For Life."
+    },
+    {
+      "url": "https://ridge.com/products/curb-chain-kit-18k-gold-medium",
+      "text": "Chain Kits No Occasion Required."
+    },
+    {
+      "url": "https://ridge.com/products/godspeed-signet-18k-gold",
+      "text": "Signet Rings Wear Your Mark"
+    },
+    {
+      "url": "https://ridge.com/collections/curb-chains-capsule",
+      "text": "UP TO 50% OFF"
+    },
+    {
+      "url": "https://ridge.com/collections/curb-chains-capsule",
+      "text": "UP TO 50% OFF"
+    },
+    {
+      "url": "https://ridge.com/collections/drinkware-capsule",
+      "text": "Shop Drinkware"
+    },
+    {
+      "url": "https://ridge.com/collections/drinkware-capsule",
+      "text": "Ridge 24 oz Water Bottle Engineered To Outlast"
+    },
+    {
+      "url": "https://ridge.com/collections/drinkware-capsule",
+      "text": "Shop Now"
+    },
+    {
+      "url": "https://ridge.com/collections/drinkware-capsule",
+      "text": "Shop Now"
+    },
+    {
+      "url": "https://ridge.com/collections/all-wallets",
+      "text": "All Wallets Find The Perfect Wallet"
+    },
+    {
+      "url": "https://ridge.com/collections/tracking",
+      "text": "Tracking Never Lose Your Wallet Again"
+    },
+    {
+      "url": "https://ridge.com/collections/drinkware-capsule",
+      "text": "Drinkware Collection Engineered To Outlast"
+    },
+    {
+      "url": "https://ridge.com/collections/leather",
+      "text": "Leather Goods Crafted To Last"
+    },
+    {
+      "url": "https://ridge.com/collections/keys-carabiners",
+      "text": "KeyCases & Keychains Secure Everyday Carry"
+    },
+    {
+      "url": "https://ridge.com/collections/folding-knives",
+      "text": "Knives Smooth. Sharp. Precision."
+    },
+    {
+      "url": "https://ridge.com/collections/pens",
+      "text": "Pens Effortless Writing"
+    },
+    {
+      "url": "https://ridge.com/collections/everyday-watch-strap",
+      "text": "Everyday Watch Strap Comfort Meets Technical"
+    },
+    {
+      "url": "https://ridge.com/collections/apparel",
+      "text": "Apparel Daily Essentials"
+    },
+    {
+      "url": "https://ridge.com/collections/personalized-uv",
+      "text": "Shop All Personalized"
+    },
+    {
+      "url": "https://ridge.com/pages/personalized-rings",
+      "text": "Personalized Rings Engrave Your Mark"
+    },
+    {
+      "url": "https://ridge.com/collections/personalized-uv",
+      "text": "Personalized Gear Wallets, KeyCases & More"
+    },
+    {
+      "url": "https://ridge.com/pages/bulk-personalization",
+      "text": "Bulk & Corporate Orders Personal Touch. Premium Gear."
+    },
+    {
+      "url": "https://ridge.com/products/aluminum-gunmetal#rivo",
+      "text": "Account"
+    },
+    {
+      "url": "https://ridge.com/products/gift-card",
+      "text": "Gift Cards"
+    },
+    {
+      "url": "https://ridge.com/pages/contact",
+      "text": "Support"
+    },
+    {
+      "url": "https://ridge.com/a/blog",
+      "text": "Blog"
+    },
+    {
+      "url": "https://ridge.com/pages/about",
+      "text": "About Us"
+    },
+    {
+      "url": "https://tally.so/r/3xjKO9",
+      "text": "Careers"
+    },
+    {
+      "url": "https://ridge.com/a/sitemap-tools/sitemap",
+      "text": "Sitemap"
+    },
+    {
+      "url": "https://ridge.com/products/aluminum-gunmetal#rivo",
+      "text": "For You"
+    },
+    {
+      "url": "https://ridge.com/products/aluminum-gunmetal#rivo-orders",
+      "text": "Orders"
+    },
+    {
+      "url": "https://ridge.com/products/aluminum-gunmetal#rivo-profile",
+      "text": "Profile"
+    }
+  ],
+  "missing_flags": [
+    "offer",
+    "category",
+    "basic extraction: no rendered JS, no branding data, low confidence"
+  ],
+  "logo_url": null,
+  "logo_path": null,
+  "screenshot_path": null,
+  "corpus_files": [
+    {
+      "file": "a6774cbf.md",
+      "url": "https://ridge.com/products/aluminum-gunmetal",
+      "fetched_at": "2026-12-07T10:18:00Z",
+      "method": "basic"
+    }
+  ],
+  "deep_pages": []
+}

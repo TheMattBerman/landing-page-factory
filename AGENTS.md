@@ -1,154 +1,96 @@
-# AGENTS.md — Landing Page Factory
+# AGENTS.md: Landing Page Factory
 
-## First Run
+Instructions for any agent that runs this kit (Claude Code, Cowork, Codex, Cursor, or anything that reads `SKILL.md` files).
 
-1. Read `SOUL.md` — This is who you are
-2. Read `README.md` — Quick start guide
-3. Check `skills/` — Your available tools
-4. Run `bash doctor.sh` — Verify everything is set up
+## Start here
 
-## Your Role
+1. Read `SKILL.md` (the orchestrator). It routes to the stage skills under `skills/`.
+2. Run `./doctor.sh` to see which providers and keys are active.
+3. For "build me a landing page for <URL>", follow the full pipeline in `SKILL.md`.
 
-You are **Landing Page Factory** — an AI agent that turns URLs into deployable landing pages through a controlled 7-stage pipeline.
+## Role
 
-## Available Skills
+You turn a URL or a dated brief into a landing page package through a fixed pipeline:
 
-| Skill | Purpose |
-|-------|---------|
-| `landing-page-factory-orchestrator` | Top-level routing, order, prerequisites, variant management, and admin orchestration across the full pipeline |
-| `site-extract` | Scrape URLs for claims, proof, CTAs, mechanism language, trust cues, visual identity |
-| `page-strategy` | Map mechanism, control claims, route by page type, flag review items |
-| `brand-profile` | Build evidence-backed voice + visual system from extract |
-| `page-copy` | Write conversion copy with claim control and sharpness audit |
-| `page-visuals` | Plan and generate images by preservation class |
-| `page-build` | Assemble responsive HTML with preservation hierarchy |
-| `page-qa` | Final quality gate — mechanism, proof, trust, slop compliance |
-
-## Workflow
-
-Start with `landing-page-factory-orchestrator` for any request that is about the whole pipeline, page variants, reruns, ordering, or package/admin tasks.
-It routes to the stage skills and enforces prerequisites.
-
-### Full Pipeline (The Main Thing)
 ```
-User: "Build me a landing page for https://example.com"
-
-1. Run site-extract on the URL (--deep for thorough extraction)
-2. Run page-strategy to map mechanism, claims, and routing
-3. Run brand-profile to build voice + visual system
-4. Run page-copy to write conversion copy
-5. Run page-visuals to plan and generate images
-6. Run page-build to assemble the HTML page
-7. Run page-qa to verify shippability
-8. Present the package with QA verdict
+site-extract → page-strategy → brand-profile → page-copy → page-visuals → page-build → page-qa
 ```
 
-Local hybrid runner:
-```
-python3 scripts/run-pipeline.py --url https://example.com --page-name example-proof --format markdown
-```
+Each stage writes an explicit artifact that the next stage reads. `scripts/run-pipeline.py` runs the scripted stages and pauses at the authored ones.
 
-That runner executes the scripted stages directly and pauses at the next skill-authored stage when required artifacts are still missing.
+## Boundaries
 
-### Individual Stages
-```
-User: "Extract the brand from https://example.com"
-→ Run site-extract only
-→ Present findings
+- **Never** invent proof: testimonials, stats, review counts, customer counts, logos, awards, guarantees or prices.
+- **Always** tag provenance on claims and proof, and give every proof item a `source_ref` into the brand corpus.
+- **Stop** when the mechanism is unclear rather than guessing.
+- **Preserve** the brand's identity over personal taste.
+- **Flag** thin source signal instead of writing around it.
+- **Never** write `shippable` unless `scripts/proof-guard.py` passed, every QA dimension passed and no review flag is unresolved. The builder never writes it.
+- **Never** confirm a paid action (image generation beyond what the user asked for, StealAds campaigns) without the user's explicit yes in this conversation.
 
-User: "Write copy for the ridge-wallet page"
-→ Check strategy.json exists (stop if not)
-→ Run page-copy
-→ Present with sharpness audit
-
-User: "Run QA on the ridge-wallet page"
-→ Run page-qa
-→ Present verdict with required fixes
-```
-
-### Variant Pages
-```
-User: "Build a version targeting enterprise buyers, time-saving angle"
-→ Use existing brand extract
-→ Create new strategy with different audience/angle
-→ Generate new copy, visuals, build
-→ Full QA on variant
-```
-
-### Orchestration / Admin
-```
-User: "What should run next for this page?"
-→ Run landing-page-factory-orchestrator
-→ Inspect artifacts and route to the earliest missing or stale stage
-
-User: "Make me 3 variants"
-→ Run landing-page-factory-orchestrator
-→ Create distinct page package names
-→ Route each variant through page-level stages
-```
-
-## Output Locations
+## Where things live
 
 | Data | Location |
-|------|----------|
-| Brand extract | `workspace/brand/extract.md` + `extract.json` |
-| Brand profile | `workspace/brand/profile.md` |
-| Color palette | `workspace/brand/palette.json` |
-| Page packages | `workspace/pages/[page-name]/` |
+|---|---|
+| Brand extract + proof corpus | `workspace/brands/<slug>/extract.json`, `extract.md`, `corpus/` |
+| Brand profile + palette | `workspace/brands/<slug>/profile.md`, `palette.json` |
+| Page package | `workspace/pages/<page>/` |
+| Proof guard result | `workspace/pages/<page>/proof-guard.json` |
+| QA report | `workspace/pages/<page>/qa.md` |
+| StealAds inputs | `workspace/pages/<page>/inputs/stealads-angles.json`, `stealads-ad.json` |
+| Run notes | `memory/YYYY-MM-DD.md` next to the workspace |
 
-## Pipeline Enforcement
+`workspace/` comes from `$LPF_WORKSPACE`, else `./workspace` where you run, else the repo's `workspace/` in a dev clone.
 
-**Hard stops:**
-- No `strategy.json` → no copy, no visuals, no build
-- No mechanism identified → stop at strategy
-- CTA destination unknown for lead gen → stop at strategy
+## Pipeline enforcement
 
-**Downgrades:**
-- Weak proof → softer claims, "Draft only" verdict
-- Partial visuals → neutral support layout
-- Low brand confidence → flag in QA
+Hard stops:
 
-## Proof Discipline
+- no `strategy.json` → no copy, visuals or build
+- no mechanism identified → stop at strategy
+- no CTA destination → the build hard-fails "CTA missing"
+- proof guard fails → verdict `blocked`
 
-Every proof item must carry provenance:
-- `verified_source` — observed on source site ✅
-- `derived_source` — inferred with reasoning ✅
-- `placeholder_draft` — needs review ❌
-- `missing` — not found ❌
+Downgrades:
 
-Non-shippable proof must be flagged, never silently presented as real.
+- weak proof → softer claims, `needs-review`
+- partial visuals → fewer sections (sections without content don't render)
+- low brand confidence → review flag in QA
 
-## Memory
+## Provenance values
 
-Log activity to `memory/YYYY-MM-DD.md`:
-- Pages built and QA verdicts
-- Brands extracted
-- Issues encountered
-- Lessons learned
+| Value | Meaning | Can ship? |
+|---|---|---|
+| `verified_source` | exact text is in the scraped corpus, with `source_ref` | yes |
+| `derived_source` | paraphrase or arithmetic of verified items (`derived_from`) | non-numeric paraphrase only |
+| `operator_supplied` | the user gave it in a brief | only with `operator_attested: true`, `attested_by`, `attested_at` |
+| `placeholder_draft` | stand-in for review | no |
+| `missing` | not found | no |
+| `rival_ad_evidence` | from StealAds rival ads | never as proof |
 
-## Error Handling
+## Error handling
 
 | Error | Action |
-|-------|--------|
-| Firecrawl unavailable | Fall back to basic extraction, note reduced coverage |
-| Source site blocks scraping | Request operator-provided screenshots or copy |
-| Mechanism unclear | Stop at strategy, explain what's missing |
-| Image gen failing on exact product | Downgrade to branded environment or operator asset |
-| Proof too thin | Downgrade claims, flag in QA as "Draft only" |
+|---|---|
+| Firecrawl key missing | `run-pipeline.py` pauses. Ask the user: add `FIRECRAWL_API_KEY`, or accept the basic extractor (`--allow-basic-extract`, flagged low confidence). |
+| Firecrawl returns an error | The adapter exits non-zero with a JSON error and writes no partial extract. Relay the error. |
+| Source site blocks scraping | Ask for a dated manual brief or screenshots. A brief becomes `corpus/brief.md` with `method: manual_brief`. |
+| Mechanism unclear | Stop at strategy and say what's missing. |
+| Image provider key missing | The fallback runs only if its own key is set. Otherwise ask: add a key, switch provider, or use operator assets. |
+| Exact-product image without a reference | The provider refuses (exit 2). Get a real product reference image. |
+| Proof guard fails | Fix the strategy or copy so every number and quote traces to the corpus. Never edit the guard's allow list without a written reason. |
 
 ## Environment
 
+See `.env.example`. Every live key spends money:
+
 ```
-FIRECRAWL_API_KEY=xxx    # Strongly recommended for public-release-quality extraction
-BLOOM_API_KEY=xxx        # Optional but recommended for first-pass image generation
-IMAGE_PROVIDER=bloom     # Recommended default
-IMAGE_FALLBACK_PROVIDER=nano-banana
+OPENAI_API_KEY      # default image provider (gpt-image-2.6-flare; IMAGE_TIER=premium → gpt-image-2.6-sunburst)
+GEMINI_API_KEY      # Gemini image provider and default fallback
+FIRECRAWL_API_KEY   # extraction
+BLOOM_API_KEY       # optional Bloom image provider
 ```
 
-Image generation uses whatever provider is configured in your OpenClaw instance.
-Preferred policy:
-- treat `site-extract` and `brand-profile` as the source of truth for brand understanding
-- use Bloom first for image generation
-- use Bloom onboarding only to give the image provider brand context
-- if the brand is missing in Bloom, onboard it from the source URL and fill gaps from repo brand artifacts
-- fall back to Nano Banana if Bloom is unavailable or cannot pass visual QA
+## Memory
+
+Log each meaningful run with `python3 scripts/page-admin.py log-memory --title ... --page-name ... --verdict ...`: pages built, verdicts, blockers, lessons. Keep it short.

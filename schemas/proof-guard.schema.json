@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "landing-page-factory/proof-guard@1",
+  "title": "Proof guard result (workspace/pages/<page>/proof-guard.json)",
+  "type": "object",
+  "required": [
+    "schema",
+    "status",
+    "checked_at",
+    "corpus_files",
+    "findings"
+  ],
+  "properties": {
+    "schema": {
+      "const": "landing-page-factory/proof-guard@1"
+    },
+    "status": {
+      "enum": [
+        "pass",
+        "fail"
+      ]
+    },
+    "checked_at": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "page": {
+      "type": "string"
+    },
+    "corpus_files": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "rule",
+          "severity",
+          "text",
+          "location"
+        ],
+        "properties": {
+          "rule": {
+            "type": "string"
+          },
+          "severity": {
+            "enum": [
+              "error",
+              "info"
+            ]
+          },
+          "text": {
+            "type": "string"
+          },
+          "location": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

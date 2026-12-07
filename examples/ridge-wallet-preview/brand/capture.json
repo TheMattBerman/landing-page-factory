@@ -1,0 +1,13 @@
+{
+  "schema": "landing-page-factory/capture@1",
+  "url": "https://ridge.com/products/aluminum-gunmetal",
+  "fetched_at": "2026-12-07T10:18:00Z",
+  "method": "curl GET (plain HTTP, no Firecrawl or paid API)",
+  "command": "curl -sS -L --max-time 30 -A 'Mozilla/5.0 (compatible; landing-page-factory-example/2.0)' https://ridge.com/products/aluminum-gunmetal",
+  "http_status": 200,
+  "content_type": "text/html; charset=utf-8",
+  "raw_bytes": 1976798,
+  "raw_sha256": "5006a0eee66262480811f7b3fcec400e3567b8aa5da72f1412409fc55908673a",
+  "raw_html_committed": false,
+  "note": "The raw HTML (about 2 MB of third-party markup and scripts) is not committed. corpus/ holds the text the basic extractor parsed from it; that text is the only source the proof guard accepts for this example. Prices and review totals were live on the capture date (a Cyber Week sale was running) and will drift."
+}

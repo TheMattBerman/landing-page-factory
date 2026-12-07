@@ -1,98 +1,124 @@
 {
-  "brand": "StealAds",
+  "schema": "landing-page-factory/meta@2",
+  "generator": "landing-page-factory/2.0.0",
   "page": "stealads-preview",
+  "brand": "StealAds",
+  "brand_slug": "stealads-ai",
   "page_type": "saas_app",
-  "mechanism_type": "psychological ad deconstruction plus creative generation",
-  "template_route": "screenshot_led_saas",
-  "CTA_destination": "https://stealads.ai",
-  "proof_items": {
-    "summary": {
-      "verified_source": 4,
-      "derived_source": 0,
-      "placeholder_draft": 1,
-      "missing": 0
-    },
-    "items": [
-      {
-        "type": "testimonial",
-        "text": "I've tried this... they're actually really good.",
-        "attribution": "Christian Wiens, Founder",
-        "provenance": "verified_source"
-      },
-      {
-        "type": "testimonial",
-        "text": "It's better than anything I've seen.",
-        "attribution": "Chris L., GM @ Fitness Brand",
-        "provenance": "verified_source"
-      },
-      {
-        "type": "testimonial",
-        "text": "This is going to be a hugely popular tool.",
-        "attribution": "Tom, Early Access User",
-        "provenance": "verified_source"
-      },
-      {
-        "type": "pricing",
-        "text": "Growth $149/mo · Scale $299/mo · Agency $599/mo · Managed $3000/mo",
-        "provenance": "verified_source"
-      },
-      {
-        "type": "product_visual",
-        "text": "Concept UI mockups",
-        "provenance": "placeholder_draft"
-      }
-    ]
+  "locale": "en-US",
+  "angle": "Start from ads that are already winning in your category",
+  "message_match": null,
+  "headline": "Turn your competitors' winning ads into yours.",
+  "subheadline": "StealAds searches public Meta ads, finds the ones that keep running in your category, and adapts an image ad for your brand.",
+  "seo_title": "StealAds demo page | Landing Page Factory",
+  "meta_description": "Demo landing page for StealAds, built from a dated brief and capture: search public Meta ads, find long-running winners, adapt an image ad for your brand.",
+  "cta": {
+    "text": "Get my first ad free",
+    "destination": "https://app.stealads.ai/signup"
   },
-  "risk_reversal_present": false,
-  "compliance_flags": [],
-  "review_flags": [
-    "CTA destination exact signup flow unconfirmed",
-    "UI visuals are concept-support mockups, not verified product screenshots",
-    "Early Access status should be confirmed before ship"
-  ],
-  "preserved_elements": [
-    "Steal the psychology language",
-    "Your competitors' ads are winning headline",
-    "Orange accent #FF5733",
-    "Dark SaaS trust cue",
-    "Pricing ladder",
-    "Named testimonials"
-  ],
-  "deviations_from_source": [
-    "Replaced pure black #000000 with off-black #0a0a0a",
-    "Replaced Montserrat/Open Sans with Satoshi/DM Sans",
-    "Warm bone background used instead of flat #F4F4F4",
-    "Asymmetric bento layout added per anti-slop guidance"
+  "secondary_cta": {
+    "text": "See how it works",
+    "destination": "#how-it-works"
+  },
+  "cta_destination": "https://app.stealads.ai/signup",
+  "sections_present": [
+    "hero",
+    "problem",
+    "mechanism",
+    "features",
+    "proof",
+    "faq",
+    "cta_close"
   ],
   "images_used": [
     {
-      "role": "hero",
-      "path": "/tmp/landing-page-factory/examples/stealads-preview/visuals/hero.jpg",
-      "class": "concept_support"
+      "shot_id": "hero",
+      "section": "hero",
+      "preservation_class": "concept_support",
+      "path": "visuals/hero.jpg",
+      "width": 1376,
+      "height": 768,
+      "illustrative": true,
+      "provider": null,
+      "model": null,
+      "model_tier": null,
+      "fallback_attempted": false
     },
     {
-      "role": "lifestyle",
-      "path": "/tmp/landing-page-factory/examples/stealads-preview/visuals/lifestyle.jpg",
-      "class": "branded_environment"
-    },
-    {
-      "role": "ui_mockup",
-      "path": "/tmp/landing-page-factory/examples/stealads-preview/visuals/ui-mockup.jpg",
-      "class": "concept_support"
+      "shot_id": "lifestyle",
+      "section": "final-cta",
+      "preservation_class": "concept_support",
+      "path": "visuals/lifestyle.jpg",
+      "width": 1200,
+      "height": 896,
+      "illustrative": true,
+      "provider": null,
+      "model": null,
+      "model_tier": null,
+      "fallback_attempted": false
     }
   ],
-  "sections_present": [
-    "floating_nav",
-    "hero",
-    "proof",
-    "problem",
-    "mechanism",
-    "features_bento",
-    "lifestyle_context",
-    "pricing",
-    "objections",
-    "cta_close",
-    "footer"
+  "image_slots": {
+    "hero": "hero",
+    "mechanism": "lifestyle",
+    "lifestyle": null
+  },
+  "visual_manifest_present": true,
+  "proof_items_rendered": [
+    {
+      "id": "quote-christian-wiens",
+      "class": "testimonial",
+      "provenance": "verified_source"
+    },
+    {
+      "id": "quote-chris-l",
+      "class": "testimonial",
+      "provenance": "verified_source"
+    },
+    {
+      "id": "quote-tom",
+      "class": "testimonial",
+      "provenance": "verified_source"
+    }
   ],
-  "build_confidence": "medium-high draft"
+  "proof_items_withheld": [
+    {
+      "id": "pricing-live",
+      "provenance": "verified_source"
+    }
+  ],
+  "review_flags": [
+    {
+      "id": "flag-live-testimonials",
+      "text": "Testimonials are from the 2026-12-07 Firecrawl capture of stealads.ai; re-capture before publishing and drop any that are no longer on the site.",
+      "resolved": false,
+      "resolved_by": null
+    },
+    {
+      "id": "flag-illustrations",
+      "text": "Both images are generated illustrations, not StealAds screenshots.",
+      "resolved": false,
+      "resolved_by": null
+    }
+  ],
+  "palette_applied": {
+    "bg": "#f5f0e8",
+    "ink": "#1a1a1a",
+    "muted": "#575654",
+    "surface": "#ece7e0",
+    "line": "#d2cec7",
+    "accent": "#0a0a0a",
+    "accent_ink": "#ffffff",
+    "link": "#0a0a0a"
+  },
+  "fonts": {
+    "heading": "DM Sans",
+    "body": "DM Sans",
+    "loaded": [
+      "DM Sans"
+    ]
+  },
+  "build_date": "2026-12-07",
+  "proof_guard": "pass",
+  "verdict": "needs-review"
 }

@@ -1,0 +1,38 @@
+{
+  "source": "https://ridge.com/products/aluminum-gunmetal",
+  "extract_id": "d7a8c6fe355d",
+  "method": "basic-html",
+  "confidence": "low",
+  "colorScheme": "unknown",
+  "colors": {
+    "primary": "#070a09"
+  },
+  "observed_colors": [
+    "#070a09",
+    "#ffffff",
+    "#c7c5bb",
+    "#636a51",
+    "#fff",
+    "#000",
+    "#d6d1c4",
+    "#262626"
+  ],
+  "fonts": [
+    {
+      "family": "norwester",
+      "role": "body"
+    },
+    {
+      "family": "area-normal",
+      "role": "heading"
+    },
+    {
+      "family": "GOOD BRUSH",
+      "role": "heading"
+    },
+    {
+      "family": "Area Normal",
+      "role": "heading"
+    }
+  ]
+}

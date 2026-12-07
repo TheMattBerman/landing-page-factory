@@ -1,0 +1,60 @@
+# Families the builder may load from fonts.googleapis.com. Anything else falls
+# back to a system stack plus a review flag (self-host licensed brand fonts).
+Albert Sans
+Archivo
+Barlow
+Bricolage Grotesque
+Cabin
+Cormorant Garamond
+Crimson Pro
+DM Sans
+DM Serif Display
+EB Garamond
+Epilogue
+Figtree
+Fraunces
+Geist
+Hanken Grotesk
+IBM Plex Mono
+IBM Plex Sans
+IBM Plex Serif
+Inter
+Instrument Sans
+Instrument Serif
+JetBrains Mono
+Josefin Sans
+Karla
+Lato
+Lexend
+Libre Baskerville
+Lora
+Manrope
+Merriweather
+Montserrat
+Mulish
+Noto Sans
+Noto Serif
+Nunito
+Onest
+Open Sans
+Oswald
+Outfit
+Playfair Display
+Plus Jakarta Sans
+Poppins
+PT Serif
+Public Sans
+Quicksand
+Raleway
+Red Hat Display
+Roboto
+Rubik
+Schibsted Grotesk
+Sora
+Source Sans 3
+Source Serif 4
+Space Grotesk
+Space Mono
+Syne
+Urbanist
+Work Sans

@@ -1,13 +1,6 @@
 ---
 name: site-extract
-description: "Extract operator-grade source facts from a website or manual brief: claims, proof, CTAs, mechanism language, trust cues, visual patterns, and page structure with provenance. First stage of Page Factory."
-metadata:
-  openclaw:
-    emoji: "🔍"
-    user-invocable: true
-    requires:
-      env:
-        - FIRECRAWL_API_KEY
+description: "First stage of Landing Page Factory. Turns a website URL (Firecrawl v2, or the stdlib basic fetcher as a flagged downgrade) or a dated manual brief into workspace/brands/<slug>/: extract.json, extract.md, palette.json and the proof corpus the proof guard checks every claim against. Use when the user gives a URL or brief to build a landing page from, says 'extract the brand', 'scrape this site', or when a page needs source evidence refreshed."
 ---
 
 # Site Extract
@@ -20,10 +13,8 @@ If you cannot trace a claim, proof point, or trust cue back to the source, label
 
 ## Required inputs
 
-- primary URL
-- optional product URL
-- optional `--deep`
-- optional manual brief snippets if source access is incomplete
+- primary URL, or a manual brief when the site can't be scraped
+- optional `--deep` (Firecrawl maps the site and adds pricing / reviews / FAQ / about / product pages to the corpus)
 
 ## Operator goal
 
@@ -41,10 +32,16 @@ That means extracting:
 
 ## Output files
 
-Write:
-- `workspace/brand/extract.md`
-- `workspace/brand/extract.json`
-- `workspace/brand/palette.json`
+All brand artifacts live in one brand folder, `workspace/brands/<slug>/` (slug = source hostname, dots to dashes):
+
+- `extract.json`: machine record written by the extractor. `offer` and `category` start empty with `missing_flags: ["offer", ...]`; you fill them only from quoted source text.
+- `extract.md`: the extractor writes a baseline; you add the inventories below, quoting the corpus.
+- `palette.json`: colors and fonts as observed.
+- `corpus/<sha8>.md` + `corpus/index.json`: the raw page text, one file per URL, with `{file, url, fetched_at, method}`. **This is the proof corpus.** The proof guard checks every number, quote and proof item on the built page against it. Never edit corpus files by hand.
+
+### Manual brief (no scrape)
+
+When the site can't be scraped, or the user gives facts directly, write them to `workspace/brands/<slug>/corpus/brief.md` with a dated header (who supplied it, when, from what) and add an entry with `"method": "manual_brief"` to `corpus/index.json`. A brief can never produce `verified_source` proof: its facts are `operator_supplied`, and they ship only after the user attests them (`operator_attested: true`, `attested_by`, `attested_at` in the strategy).
 
 ## Hard extraction rules
 
@@ -74,15 +71,15 @@ Confidence: high | medium | low
 ## 2. Exact hero language
 | Element | Exact text | Source URL | Provenance |
 |---|---|---|---|
-| Headline | | | observed |
-| Subheadline | | | observed |
-| Primary CTA | | | observed |
-| Secondary CTA | | | observed |
+| Headline | | | verified_source |
+| Subheadline | | | verified_source |
+| Primary CTA | | | verified_source |
+| Secondary CTA | | | verified_source |
 
 ## 3. Claim inventory
 | Claim | Type | Source URL | Section | Provenance | Proof required? |
 |---|---|---|---|---|---|
-|  | benefit / mechanism / superiority / social proof / guarantee | | | observed / inferred | yes / no |
+|  | benefit / mechanism / superiority / social proof / guarantee | | | verified_source / derived_source | yes / no |
 
 ## 4. Proof inventory
 | Proof item | Class | Exact wording / value | Source URL | Section | Notes |
@@ -152,64 +149,19 @@ Confidence: high | medium | low
 - `missing_flags[]`
 - `confidence`
 
-## Firecrawl integration
-
-Provider selection is mandatory here.
-
-If `FIRECRAWL_API_KEY` is available, you must use Firecrawl for site extraction.
-Do not silently substitute generic browsing, WebFetch, or single-page scraping when Firecrawl is configured or expected.
-
-If Firecrawl is blocked by the runtime, unavailable, or the key is missing:
-1. say that explicitly
-2. ask the operator whether to:
-   - provide/configure Firecrawl
-   - run the local Firecrawl extraction command outside the sandbox
-   - accept downgraded manual/basic extraction
-3. do not silently proceed with downgraded extraction on a public-release-quality run
-
-Only use downgraded extraction without asking when the user has already explicitly approved that downgrade.
-
-When Firecrawl is available, use the v2 API with the `branding` format:
+## Running the extractor
 
 ```bash
-curl -s -X POST "https://api.firecrawl.dev/v2/scrape" \
-  -H "Authorization: Bearer $FIRECRAWL_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "url": "https://example.com",
-    "formats": ["branding", "markdown", "screenshot"],
-    "onlyMainContent": false,
-    "maxAge": 172800000
-  }'
+python3 skills/site-extract/scripts/firecrawl_extract.py --url https://example.com [--deep --max-pages 4]
+python3 skills/site-extract/scripts/basic_extract.py --url https://example.com          # downgrade, low confidence
+python3 skills/site-extract/scripts/basic_extract.py --url https://example.com --html-file saved.html  # saved page
 ```
 
-The `branding` format returns structured brand identity:
-- logo URL
-- color palette (primary, secondary, accent, background, text)
-- font families
-- spacing scale
-- UI component styles
-- color scheme (light/dark)
+Both write to `workspace/brands/<slug>/` unless `--output DIR` is given. On any error they print `{"status": "failed", "error": {...}}`, exit non-zero and write no partial `extract.json`.
 
-The `markdown` format provides page content for claim and proof extraction.
-The `screenshot` format provides a visual reference (URL expires after 24h).
+Firecrawl details: `POST /v2/scrape` with formats `branding`, `markdown`, `links`, `screenshot`. The brand name comes from `branding.brandName`, then `images.logoAlt`, then the page title, then the hostname. The screenshot is downloaded immediately (Firecrawl screenshot URLs expire after 24h). Firecrawl's LLM `json` format is never used for claims or proof: generated text can't be evidence. `--deep` prints a credit estimate, calls `POST /v2/map` once, and scrapes at most `--max-pages` matching pages.
 
-Use `scripts/firecrawl-extract.sh` to run this automatically and save all outputs.
-
-## Deep mode
-
-When `--deep` is used:
-1. scrape homepage
-2. scrape one product / service page
-3. scrape one proof-heavy page if available
-4. scrape pricing, FAQ, or about page if available
-5. merge findings with source URLs attached to every artifact
-
-Default deep priority:
-- product page
-- reviews / testimonials page
-- FAQ / pricing page
-- about page
+Provider policy: if `FIRECRAWL_API_KEY` is set, use Firecrawl. If it isn't, say so and ask whether to add the key, use the basic extractor (a downgrade: no JS rendering, no branding data), or work from a manual brief. Don't silently substitute WebFetch or other browsing for Firecrawl on a serious run. If a sandbox blocks `api.firecrawl.dev`, say so and suggest running the command locally.
 
 ## Fallback behavior
 
@@ -242,6 +194,6 @@ Stop and raise operator if:
 
 ## Hand-off
 
-After extraction, run `/page-strategy`.
+After extraction, run the `page-strategy` skill (`skills/page-strategy/SKILL.md`).
 
 Do not jump straight to copy unless the strategy artifact already exists.
