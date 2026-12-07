@@ -53,7 +53,8 @@ def scan_text(label: str, text: str) -> list[str]:
         else:
             m = ASSIGN_RE.match(line)
             if m:
-                value = m.group("value").strip("'\"")
+                # Code like f(KEY="x")) or KEY: 'x', counts only the quoted value.
+                value = m.group("value").rstrip(");,]}").strip("'\"")
                 if not PLACEHOLDER_RE.match(value) and len(value) >= 8:
                     hits.append(f"{label}:{num}: {m.group('name')} assigned a real-looking value")
     return hits
