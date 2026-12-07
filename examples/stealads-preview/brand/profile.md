@@ -9,4 +9,4 @@ Turn your competitors' winning ads into yours: StealAds searches public Meta ads
 Direct, a little cheeky ("steal"), but plain about cost: every ad starts with a preview and nothing is spent until you approve.
 
 ## Proof status
-Testimonials: the three published on stealads.ai on the capture date, verbatim in `testimonials.json` with source URL and capture date. Two ship on the demo page; the third is withheld (see `../strategy.md`). Plan prices were captured but are withheld. No customer counts or results.
+Testimonials: the three published on stealads.ai on the capture date, verbatim in `testimonials.json` with source URL and capture date. All three ship on the demo page. Plan prices were captured but are withheld. No customer counts or results.

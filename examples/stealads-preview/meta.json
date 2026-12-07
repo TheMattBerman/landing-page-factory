@@ -74,13 +74,14 @@
       "id": "quote-chris-l",
       "class": "testimonial",
       "provenance": "verified_source"
+    },
+    {
+      "id": "quote-tom",
+      "class": "testimonial",
+      "provenance": "verified_source"
     }
   ],
   "proof_items_withheld": [
-    {
-      "id": "quote-tom",
-      "provenance": "verified_source"
-    },
     {
       "id": "pricing-live",
       "provenance": "verified_source"

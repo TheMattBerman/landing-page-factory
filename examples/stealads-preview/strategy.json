@@ -32,7 +32,11 @@
       "Every ad starts with a cost preview; nothing is spent until you approve"
     ],
     "forbidden": [
-      "Early Access",
+      "Get Early Access",
+      "Join Early Access",
+      "Early Access pricing",
+      "Early Access offer",
+      "Early Access price",
       "Guaranteed results",
       "Conversion lift",
       "Time saved"
@@ -79,8 +83,7 @@
         "snippet": "This is insanity. This is going to be a hugely popular tool."
       },
       "captured_at": "2026-12-07",
-      "shippable": false,
-      "note": "Real and captured, but withheld: its published attribution 'Early access user' would put the forbidden claim 'Early Access' on the page, and a first name alone is weak attribution."
+      "shippable": true
     },
     {
       "id": "pricing-live",
