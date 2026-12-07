@@ -1,0 +1,71 @@
+{
+  "schema": "landing-page-factory/strategy@2",
+  "page": "stealads-preview",
+  "brand": "StealAds",
+  "brand_slug": "stealads-ai",
+  "page_type": "saas_app",
+  "locale": "en-US",
+  "built": "2026-12-07",
+  "confidence": "low",
+  "angle": "Start from ads that are already winning in your category",
+  "demo_notice": "Demo page built by Landing Page Factory from a dated manual brief. It carries no testimonials, prices or results because the brief can't verify any.",
+  "core": {
+    "product": "StealAds",
+    "audience": ["Founders running their own ads", "Growth and creative leads"],
+    "awareness_stage": "problem aware",
+    "cta_action": "Get my first ad free",
+    "cta_destination": "https://app.stealads.ai/signup",
+    "conversion_goal": "signup"
+  },
+  "mechanism": {
+    "unique_mechanism": "Search public Meta ads, find the long-running winners in your category, then adapt an image ad for your brand, with a cost preview before anything is spent."
+  },
+  "claims": {
+    "allowed": [
+      "Searches public Meta (Facebook and Instagram) ads",
+      "Finds competitor, winning and longest-running ads in a category",
+      "Tracks rivals and saves inspiration",
+      "Adapts an image ad for your brand",
+      "Every ad starts with a cost preview; nothing is spent until you approve"
+    ],
+    "forbidden": [
+      "Early Access",
+      "Guaranteed results",
+      "Conversion lift",
+      "Time saved"
+    ]
+  },
+  "proof_inventory": [
+    {
+      "id": "testimonials-pending",
+      "class": "testimonial",
+      "provenance": "missing",
+      "text": "No sourced testimonials yet; add them to brand/testimonials.json with a source URL and capture date",
+      "shippable": false
+    },
+    {
+      "id": "pricing-unverified",
+      "class": "pricing",
+      "provenance": "missing",
+      "text": "Plan prices are not in the brief",
+      "shippable": false
+    }
+  ],
+  "cta_inventory": [
+    {"text": "Get my first ad free", "role": "primary", "destination": "https://app.stealads.ai/signup"},
+    {"text": "See how it works", "role": "secondary", "destination": "#how-it-works"}
+  ],
+  "features": [
+    "Search public Meta ads by advertiser or keyword",
+    "Find the longest-running ads in a category",
+    "Track rivals and save inspiration",
+    "Adapt an image ad for your brand"
+  ],
+  "preservation": {"product_fidelity": "No real product screenshots; both images are illustrations."},
+  "page_routing": {"required_sections": ["problem", "mechanism", "features", "faq"]},
+  "visual_requirements": {"real_ui_screenshots": "needed before a real launch"},
+  "review_flags": [
+    {"id": "flag-no-proof", "text": "No verifiable proof: the only source is a manual brief. Add sourced testimonials via brand/testimonials.json or scrape the live site before launch.", "resolved": false, "resolved_by": null},
+    {"id": "flag-illustrations", "text": "Both images are generated illustrations, not StealAds screenshots.", "resolved": false, "resolved_by": null}
+  ]
+}

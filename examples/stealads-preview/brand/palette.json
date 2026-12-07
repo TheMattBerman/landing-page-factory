@@ -1,0 +1,24 @@
+{
+  "source": "https://stealads.ai",
+  "extract_id": null,
+  "method": "manual_brief",
+  "colorScheme": "light",
+  "colors": {
+    "primary": "#0a0a0a",
+    "accent": "#FF5733",
+    "background": "#f5f0e8",
+    "textPrimary": "#1a1a1a",
+    "secondary": "#ece4d8"
+  },
+  "fonts": [
+    {
+      "family": "DM Sans",
+      "role": "body"
+    },
+    {
+      "family": "DM Sans",
+      "role": "heading"
+    }
+  ],
+  "note": "Accent carried over from the v1 example's palette; the rest are hand-picked neutrals. Not extracted from the live site."
+}

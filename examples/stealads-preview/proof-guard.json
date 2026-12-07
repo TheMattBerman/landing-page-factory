@@ -1,0 +1,20 @@
+{
+  "schema": "landing-page-factory/proof-guard@1",
+  "status": "pass",
+  "checked_at": "2026-12-07",
+  "page": "stealads-preview",
+  "corpus_files": [
+    "brief.md"
+  ],
+  "corpus_methods": {
+    "brief.md": "manual_brief"
+  },
+  "counts": {
+    "proof_items": 2,
+    "proof_items_rendered": 0,
+    "numbers_checked": 0,
+    "quotes_checked": 0,
+    "errors": 0
+  },
+  "findings": []
+}

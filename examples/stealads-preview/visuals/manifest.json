@@ -1,0 +1,42 @@
+{
+  "page_name": "stealads-preview",
+  "image_provider_policy": {
+    "primary": "operator_supplied",
+    "fallback": null,
+    "tier": null
+  },
+  "shots": [
+    {
+      "shot_id": "hero",
+      "section": "hero",
+      "preservation_class": "concept_support",
+      "status": "operator_supplied",
+      "local_path": "visuals/hero.jpg",
+      "alt": "Illustration of a dark analytics interface with orange highlights, not the actual StealAds product",
+      "provider": null,
+      "model": null,
+      "model_tier": null,
+      "quality": null,
+      "image_sha256": "d53c11bfcfd8de0eca8fd1e313433a67c7eee4779108e8e7da5928b3b76c1cc2",
+      "notes": [
+        "Carried over from the v1 example, which recorded it as a generated concept image (model not recorded)."
+      ]
+    },
+    {
+      "shot_id": "lifestyle",
+      "section": "final-cta",
+      "preservation_class": "concept_support",
+      "status": "operator_supplied",
+      "local_path": "visuals/lifestyle.jpg",
+      "alt": "Illustration of a marketer at a desk reviewing ad creatives on a laptop",
+      "provider": null,
+      "model": null,
+      "model_tier": null,
+      "quality": null,
+      "image_sha256": "6e7b9456820700b3d24ecceca9867004a8b6e8fccf8bf7974545ce5c9f1777c7",
+      "notes": [
+        "Carried over from the v1 example, which recorded it as a generated concept image (model not recorded)."
+      ]
+    }
+  ]
+}

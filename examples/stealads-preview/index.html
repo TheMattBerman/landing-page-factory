@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>StealAds demo page | Landing Page Factory</title>
+<meta name="description" content="Demo landing page for StealAds, built from a dated brief: search public Meta ads, find long-running winners, adapt an image ad for your brand." />
+<meta property="og:title" content="Turn your competitors&#x27; winning ads into yours." />
+<meta property="og:description" content="Demo landing page for StealAds, built from a dated brief: search public Meta ads, find long-running winners, adapt an image ad for your brand." />
+<meta property="og:type" content="website" />
+<meta name="generator" content="landing-page-factory/2.0.0" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&amp;display=swap" />
+<style>:root{--bg:#f5f0e8;--ink:#1a1a1a;--muted:#575654;--surface:#ece7e0;--line:#d2cec7;--accent:#0a0a0a;--accent-ink:#ffffff;--link:#0a0a0a;--font-heading:"DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;--font-body:"DM Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif}*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);line-height:1.55;font-size:1.0625rem}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--link);text-underline-offset:.18em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.skip-link{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--bg);padding:.6rem 1rem;z-index:10}
+.skip-link:focus{left:1rem;top:1rem}
+.container{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+.demo-notice{margin:0;padding:.55rem 1rem;text-align:center;font-size:.875rem;background:var(--surface);color:var(--ink);border-bottom:1px solid var(--line)}
+.site-header{border-bottom:1px solid var(--line);background:var(--bg)}
+.site-header .container{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.9rem;flex-wrap:wrap}
+.brand{font-family:var(--font-heading);font-weight:700;font-size:1.125rem;color:var(--ink);text-decoration:none}
+.site-nav{display:flex;gap:1.1rem;flex-wrap:wrap}
+.site-nav a{color:var(--muted);text-decoration:none;font-size:.95rem}
+.site-nav a:hover{color:var(--ink);text-decoration:underline}
+h1,h2,h3{font-family:var(--font-heading);line-height:1.1;letter-spacing:-.02em;margin:0 0 .6em}
+h1{font-size:clamp(2.3rem,5.5vw,4.2rem);max-width:16ch}
+h2{font-size:clamp(1.7rem,3.4vw,2.6rem)}
+section{padding-block:clamp(3rem,7vw,5.5rem)}
+section:nth-of-type(even){background:var(--surface)}
+.hero .container{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+.hero .sub{font-size:1.2rem;color:var(--muted);max-width:54ch}
+.trust{color:var(--muted);font-size:.95rem;margin-top:1rem}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
+.button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.7rem 1.35rem;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--accent)}
+.button.primary{background:var(--accent);color:var(--accent-ink)}
+.button.secondary{background:transparent;color:var(--ink);border-color:var(--line)}
+.media{margin:0}
+.media img{border-radius:18px;width:100%;object-fit:cover}
+.media.framed{padding:.6rem;border:1px solid var(--line);border-radius:24px;background:var(--surface)}
+.media-note{font-size:.8rem;color:var(--muted);margin-top:.5rem}
+.section-head{max-width:62ch;margin-bottom:1.75rem}
+.section-head p{color:var(--muted)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+.ticks{padding-left:1.2rem;display:grid;gap:.5rem;max-width:62ch}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:.9rem;counter-reset:none}
+.step{display:grid;grid-template-columns:auto 1fr;gap:.9rem;align-items:start;padding:1rem;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.step-num{display:grid;place-items:center;width:2rem;height:2rem;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-weight:700}
+.feature-grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.feature-grid li{padding:1.1rem 1.2rem;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.proof-stats{list-style:none;padding:0;margin:0 0 1.5rem;display:flex;flex-wrap:wrap;gap:.75rem}
+.proof-stats li{padding:.7rem 1rem;border:1px solid var(--line);border-radius:999px;font-weight:600}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.quote{margin:0;padding:1.4rem;border:1px solid var(--line);border-radius:16px;background:var(--bg)}
+.quote blockquote{margin:0 0 .8rem;font-size:1.15rem}
+.quote figcaption{color:var(--muted);font-size:.95rem}
+.prices{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.price{padding:1.3rem;border:1px solid var(--line);border-radius:16px;font-weight:600}
+.faq{display:grid;gap:.75rem;max-width:72ch}
+.faq details{border:1px solid var(--line);border-radius:12px;padding:1rem 1.2rem;background:var(--bg)}
+.faq summary{cursor:pointer;font-weight:700}
+.site-footer{border-top:1px solid var(--line);padding-block:2rem;color:var(--muted);font-size:.9rem}
+.site-footer p{margin:.25rem 0}
+@media (max-width:860px){.hero .container,.split{grid-template-columns:1fr}h1{max-width:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<p class="demo-notice" role="note">Demo page built by Landing Page Factory from a dated manual brief. It carries no testimonials, prices or results because the brief can&#x27;t verify any.</p>
+<header class="site-header"><div class="container"><a class="brand" href="#top">StealAds</a><nav class="site-nav" aria-label="Page sections"><a href="#problem">Problem</a><a href="#how-it-works">How it works</a><a href="#features">Features</a><a href="#faq">FAQ</a></nav><a class="button primary" href="https://app.stealads.ai/signup">Get my first ad free</a></div></header>
+<main id="main">
+<section class="hero" id="top"><div class="container"><div><h1>Turn your competitors&#x27; winning ads into yours.</h1><p class="sub">StealAds searches public Meta ads, finds the ones that keep running in your category, and adapts an image ad for your brand.</p><div class="actions"><a class="button primary" href="https://app.stealads.ai/signup">Get my first ad free</a><a class="button secondary" href="#how-it-works">See how it works</a></div><p class="trust">Every ad starts with a cost preview. Nothing is spent until you approve.</p></div><figure class="media framed"><img src="visuals/hero.jpg" alt="Illustration of a dark analytics interface with orange highlights, not the actual StealAds product" width="1376" height="768" data-preservation-class="concept_support" data-illustrative="true" loading="eager" fetchpriority="high" /><figcaption class="media-note">Illustration</figcaption></figure></div></section>
+<section id="problem" aria-labelledby="problem-title"><div class="container"><div class="section-head"><h2 id="problem-title">Guessing is the expensive part</h2><p>Most ad ideas start from a blank page or a swipe file of screenshots, with no sense of which ads kept running and which were switched off.</p></div><ul class="ticks"><li>Blank-page briefs</li><li>Swipe files with no context</li><li>Copying the look of an ad without knowing whether it worked</li></ul></div></section>
+<section id="how-it-works" aria-labelledby="how-it-works-title"><div class="container"><div class="split"><div><div class="section-head"><h2 id="how-it-works-title">How it works</h2><p>Start from what is already running, then make it yours.</p></div><ol class="steps"><li class="step"><span class="step-num">1</span><span>Search public Meta ads by advertiser or keyword.</span></li><li class="step"><span class="step-num">2</span><span>Find the longest-running ads in your category.</span></li><li class="step"><span class="step-num">3</span><span>Pick one and adapt it as an image ad for your brand, after a cost preview.</span></li></ol></div><figure class="media"><img src="visuals/lifestyle.jpg" alt="Illustration of a marketer at a desk reviewing ad creatives on a laptop" width="1200" height="896" data-preservation-class="concept_support" data-illustrative="true" loading="lazy" decoding="async" /><figcaption class="media-note">Illustration</figcaption></figure></div></div></section>
+<section id="features" aria-labelledby="features-title"><div class="container"><div class="section-head"><h2 id="features-title">What it does</h2></div><ul class="feature-grid"><li>Search public Meta ads by advertiser or keyword</li><li>Find the longest-running ads in a category</li><li>Track rivals and save inspiration</li><li>Adapt an image ad for your brand</li></ul></div></section>
+<section id="faq" aria-labelledby="faq-title"><div class="container"><div class="section-head"><h2 id="faq-title">Questions</h2></div><div class="faq"><details><summary>Does it run my ad account?</summary><p>No. StealAds works from public Meta ads and makes ads for you to run; it doesn&#x27;t manage your own ad account.</p></details><details><summary>When am I charged?</summary><p>Every ad starts with a cost preview, and nothing is spent until you approve it.</p></details><details><summary>Which ads can it search?</summary><p>Public Meta ads, across Facebook and Instagram.</p></details></div></div></section>
+<section id="get-started" aria-labelledby="get-started-title"><div class="container"><div class="close"><div class="section-head"><h2 id="get-started-title">Start from a winner</h2><p>See what is working in your category, then make your version.</p><p>Cost preview before anything is spent.</p></div><div class="actions"><a class="button primary" href="https://app.stealads.ai/signup">Get my first ad free</a><a class="button secondary" href="#how-it-works">See how it works</a></div></div></div></section>
+</main>
+<footer class="site-footer"><div class="container"><p>© StealAds</p><p>Demo page built by Landing Page Factory from a dated manual brief. It carries no testimonials, prices or results because the brief can&#x27;t verify any.</p></div></footer>
+</body>
+</html>

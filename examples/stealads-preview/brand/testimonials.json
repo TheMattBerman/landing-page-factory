@@ -1,0 +1,5 @@
+{
+  "schema": "landing-page-factory/testimonials@1",
+  "note": "Drop-in slot for real StealAds testimonials. Each entry needs the exact quote, the attribution as published, an https source_url where the quote is published, and the captured_at date. The proof guard adds complete entries to the corpus as testimonials.json; incomplete ones are ignored with a warning. Then add a proof_inventory item: class testimonial, provenance verified_source, exact_quote, attribution, source_ref {url, corpus_file: \"testimonials.json\", snippet}, shippable true, and rebuild with scripts/build-examples.py.",
+  "testimonials": []
+}
