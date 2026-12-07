@@ -24,6 +24,12 @@ Rules (finding ids in parentheses):
 5. Internal strings (internal_string): review flag, placeholder, TODO, lorem,
    "Use the named proof", "Add branded-environment", {{, }}, [proof:.
 6. Forbidden claims from strategy.claims.forbidden (forbidden_claim).
+8. Sourced testimonials. brand/testimonials.json may list real testimonials
+   that live outside the scraped pages: {"testimonials": [{"quote",
+   "attribution", "source_url" (https), "captured_at" (YYYY-MM-DD)}]}. Complete
+   entries join the corpus as "testimonials.json" (method sourced_testimonial),
+   so a verified_source testimonial can cite them; incomplete entries are
+   ignored and reported (testimonial_source_incomplete).
 7. Visual honesty. concept_support images need data-illustrative="true" and no
    alt text that asserts real UI (concept_not_marked, concept_alt_claims_real_ui).
 """
@@ -145,6 +151,7 @@ class Corpus:
         self.files: dict[str, str] = {}
         self.methods: dict[str, str] = {}
         self.brand_dir = brand_dir
+        self.testimonial_problems: list[str] = []
         if not brand_dir:
             return
         cdir = brand_dir / "corpus"
@@ -163,6 +170,34 @@ class Corpus:
                     method = entry.get("method") or ("manual_brief" if path.name == "brief.md" else "unknown")
                     self.files[path.name] = normalize(path.read_text(encoding="utf-8"))
                     self.methods[path.name] = method
+        self._load_testimonials(brand_dir / "testimonials.json")
+
+    TESTIMONIALS = "testimonials.json"
+
+    def _load_testimonials(self, path: Path) -> None:
+        """Sourced testimonials file: each complete entry becomes corpus text."""
+        if not path.is_file():
+            return
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            self.testimonial_problems.append("testimonials.json is not valid JSON")
+            return
+        lines = []
+        for i, t in enumerate((data or {}).get("testimonials") or []):
+            t = t if isinstance(t, dict) else {}
+            missing = [k for k in ("quote", "attribution", "source_url", "captured_at") if not str(t.get(k) or "").strip()]
+            if not missing and not str(t["source_url"]).startswith("https://"):
+                missing.append("https source_url")
+            if not missing and not re.fullmatch(r"\d{4}-\d{2}-\d{2}.*", str(t["captured_at"])):
+                missing.append("captured_at date")
+            if missing:
+                self.testimonial_problems.append(f"entry {i}: missing {', '.join(missing)}")
+                continue
+            lines.append(f"\"{t['quote']}\" {t['attribution']} ({t['source_url']}, captured {t['captured_at']})")
+        if lines:
+            self.files[self.TESTIMONIALS] = normalize("\n\n".join(lines))
+            self.methods[self.TESTIMONIALS] = "sourced_testimonial"
 
     @property
     def names(self) -> list[str]:
@@ -289,7 +324,11 @@ def check(page_dir: Path, brand_dir: Path | None = None, checked_at: str | None 
     strategy = load_strategy(page_dir)
     brand_dir = find_brand_dir(page_dir, strategy, Path(brand_dir) if brand_dir else None)
     corpus = Corpus(brand_dir)
-    findings: list[dict] = []
+    findings: list[dict] = [
+        _finding("testimonial_source_incomplete", f"brand/testimonials.json {p}; entry ignored",
+                 "brand/testimonials.json", "warning")
+        for p in corpus.testimonial_problems
+    ]
     html_path = page_dir / "index.html"
     raw_html = html_path.read_text(encoding="utf-8") if html_path.exists() else ""
     page = PageText()
