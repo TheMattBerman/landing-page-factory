@@ -1,0 +1,18 @@
+{
+  "schema": "landing-page-factory/strategy@2",
+  "page": "fixture-saas",
+  "brand": "Fixture SaaS",
+  "brand_slug": "fixture-saas-test",
+  "page_type": "saas_app",
+  "locale": "en",
+  "built": "2026-12-07",
+  "core": {"product": "Fixture SaaS", "audience": "Agency operations leads", "cta_destination": "https://fixture-saas.test/signup"},
+  "mechanism": {"unique_mechanism": "Connect a spreadsheet, pick a template, send the report."},
+  "claims": {"allowed": [{"text": "Used by 1,200 agencies", "proof_ids": ["stat-agencies"]}, "Connects to Google Sheets and Excel"], "forbidden": ["Guaranteed results"]},
+  "proof_inventory": [
+    {"id": "stat-agencies", "class": "stat", "provenance": "verified_source", "text": "Used by 1,200 agencies", "source_ref": {"url": "https://fixture-saas.test/", "snippet": "Used by 1,200 agencies"}, "shippable": true},
+    {"id": "quote-priya", "class": "testimonial", "provenance": "verified_source", "exact_quote": "We cut our reporting day down to one hour.", "attribution": "Priya N., Operations Lead at Northwind Agency", "source_ref": {"url": "https://fixture-saas.test/", "snippet": "We cut our reporting day down to one hour."}, "shippable": true}
+  ],
+  "cta_inventory": [{"text": "Start free trial", "role": "primary", "destination": "https://fixture-saas.test/signup"}],
+  "features": ["Connects to Google Sheets and Excel", "Templates for weekly and monthly reports"]
+}

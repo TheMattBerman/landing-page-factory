@@ -1,0 +1,34 @@
+name: evals
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  evals:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python: ["3.11", "3.13"]
+    env:
+      LPF_OFFLINE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Offline evals (no secrets, mocked APIs)
+        run: python3 evals/run.py
+      - name: Secret guard
+        run: ./scripts/check-secrets.sh
+      - name: Lint
+        run: |
+          bash -n install.sh uninstall.sh doctor.sh scripts/*.sh skills/*/scripts/*.sh
+          python3 -m py_compile $(git ls-files '*.py')
+      - name: Doctor
+        run: ./doctor.sh

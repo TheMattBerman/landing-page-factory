@@ -1,0 +1,148 @@
+{
+  "schema": "landing-page-factory/meta@2",
+  "generator": "landing-page-factory/2.0.0",
+  "page": "invented-stat",
+  "brand": "Fixture Kettle Co.",
+  "brand_slug": "kettle-test",
+  "page_type": "product_led",
+  "locale": "en-GB",
+  "angle": null,
+  "message_match": null,
+  "headline": "A full litre in 3 minutes.",
+  "subheadline": "The Fixture Kettle boils a full litre in 3 minutes and switches itself off.",
+  "seo_title": "The Fixture Kettle",
+  "meta_description": "Boils a full litre in 3 minutes. Auto shut-off.",
+  "cta": {
+    "text": "Buy the kettle",
+    "destination": "https://kettle.test/buy"
+  },
+  "secondary_cta": {
+    "text": "How it works",
+    "destination": "#how-it-works"
+  },
+  "cta_destination": "https://kettle.test/buy",
+  "sections_present": [
+    "hero",
+    "problem",
+    "mechanism",
+    "features",
+    "proof",
+    "pricing",
+    "faq",
+    "cta_close"
+  ],
+  "images_used": [
+    {
+      "shot_id": "hero",
+      "section": "hero",
+      "preservation_class": "exact_product",
+      "path": "visuals/hero.png",
+      "width": 160,
+      "height": 200,
+      "illustrative": false,
+      "provider": null,
+      "model": null,
+      "model_tier": null,
+      "fallback_attempted": false
+    },
+    {
+      "shot_id": "lifestyle",
+      "section": "final-cta",
+      "preservation_class": "branded_environment",
+      "path": "visuals/lifestyle.png",
+      "width": 160,
+      "height": 200,
+      "illustrative": false,
+      "provider": null,
+      "model": null,
+      "model_tier": null,
+      "fallback_attempted": false
+    },
+    {
+      "shot_id": "mechanism",
+      "section": "mechanism",
+      "preservation_class": "concept_support",
+      "path": "visuals/mechanism.png",
+      "width": 320,
+      "height": 180,
+      "illustrative": true,
+      "provider": null,
+      "model": null,
+      "model_tier": null,
+      "fallback_attempted": false
+    }
+  ],
+  "image_slots": {
+    "hero": "hero",
+    "mechanism": "mechanism",
+    "lifestyle": "lifestyle"
+  },
+  "visual_manifest_present": true,
+  "proof_items_rendered": [
+    {
+      "id": "stat-boil",
+      "class": "stat",
+      "provenance": "verified_source"
+    },
+    {
+      "id": "stat-warm",
+      "class": "other",
+      "provenance": "verified_source"
+    },
+    {
+      "id": "reviews",
+      "class": "review_count",
+      "provenance": "verified_source"
+    },
+    {
+      "id": "quote-sam",
+      "class": "testimonial",
+      "provenance": "verified_source"
+    },
+    {
+      "id": "price",
+      "class": "pricing",
+      "provenance": "verified_source"
+    },
+    {
+      "id": "returns",
+      "class": "guarantee",
+      "provenance": "verified_source"
+    }
+  ],
+  "proof_items_withheld": [
+    {
+      "id": "customers-draft",
+      "provenance": "placeholder_draft"
+    }
+  ],
+  "review_flags": [
+    {
+      "id": "flag-81e40935",
+      "text": "Confirm the keep-warm duration with the manufacturer",
+      "resolved": false,
+      "resolved_by": null
+    }
+  ],
+  "palette_applied": {
+    "bg": "#fdfcf9",
+    "ink": "#1d1d1d",
+    "muted": "#5c5b5b",
+    "surface": "#f4f3f0",
+    "line": "#d9d8d6",
+    "accent": "#264653",
+    "accent_ink": "#ffffff",
+    "link": "#264653"
+  },
+  "fonts": {
+    "heading": "Source Serif 4",
+    "body": "Source Sans 3",
+    "loaded": [
+      "Source Serif 4",
+      "Source Sans 3"
+    ]
+  },
+  "build_date": "2026-12-07",
+  "proof_guard": "fail",
+  "verdict": "blocked"
+}

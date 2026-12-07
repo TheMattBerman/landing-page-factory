@@ -72,11 +72,11 @@ echo
 echo "Keys (each one can spend money on that account)"
 key_set() { lpf_env_value "$1" >/dev/null 2>&1; }
 if key_set FIRECRAWL_API_KEY; then ok "FIRECRAWL_API_KEY set: live extraction spends Firecrawl credits"; else warn "FIRECRAWL_API_KEY not set: extraction pauses unless --allow-basic-extract"; fi
-IMAGE_KEYS=0
+KEYS_FOUND=0
 for k in OPENAI_API_KEY GEMINI_API_KEY GOOGLE_AI_API_KEY BLOOM_API_KEY; do
-  if key_set "$k"; then ok "$k set: image generation spends money"; IMAGE_KEYS=$((IMAGE_KEYS + 1)); fi
+  if key_set "$k"; then ok "$k set: image generation spends money"; KEYS_FOUND=$((KEYS_FOUND + 1)); fi
 done
-if [ "$IMAGE_KEYS" -eq 0 ]; then
+if [ "$KEYS_FOUND" -eq 0 ]; then
   warn "no image provider key set: use operator assets or --dry-run placeholders"
 fi
 

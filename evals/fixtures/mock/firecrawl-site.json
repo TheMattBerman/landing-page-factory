@@ -1,0 +1,19 @@
+{
+  "note": "Synthetic site served by the eval mock server for https://fixture-saas.test. Not a recording.",
+  "branding": {
+    "brandName": "Fixture SaaS",
+    "colorScheme": "light",
+    "colors": {"primary": "#123c69", "accent": "#d1495b", "background": "#ffffff", "textPrimary": "#1a1a1a"},
+    "fonts": [{"family": "IBM Plex Sans", "role": "body"}, {"family": "IBM Plex Serif", "role": "heading"}],
+    "images": {"logo": "https://fixture-saas.test/logo.png", "logoAlt": "Fixture SaaS logo"}
+  },
+  "pages": {
+    "/": "# Ship reports in minutes, not days\n\nFixture SaaS turns your spreadsheets into client-ready reports.\n\n[Start free trial](https://fixture-saas.test/signup)\n\n- Connects to Google Sheets and Excel\n- Templates for weekly and monthly reports\n- Used by 1,200 agencies\n\n> \"We cut our reporting day down to one hour.\"\n>\n> Priya N., Operations Lead at Northwind Agency\n\n## How it works\n\n1. Connect a spreadsheet.\n2. Pick a template.\n3. Send the report.\n\nPlans start at $29 per month. 14-day free trial, no card required.\n",
+    "/pricing": "# Pricing\n\nStarter: $29 per month. Team: $99 per month.\n",
+    "/customers": "# Customers\n\nNorthwind Agency and 1,200 other agencies use Fixture SaaS.\n",
+    "/about": "# About\n\nFixture SaaS is a fictional company used in tests.\n",
+    "/blog/hello": "# Hello\n\nA blog post.\n",
+    "/careers": "# Careers\n\nNo open roles.\n"
+  },
+  "map": ["https://fixture-saas.test/", "https://fixture-saas.test/pricing", "https://fixture-saas.test/customers", "https://fixture-saas.test/about", "https://fixture-saas.test/blog/hello", "https://fixture-saas.test/careers"]
+}

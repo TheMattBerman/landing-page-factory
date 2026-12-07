@@ -1,0 +1,27 @@
+{
+  "schema": "landing-page-factory/proof-guard@1",
+  "status": "fail",
+  "checked_at": "2026-12-07",
+  "page": "invented-stat",
+  "corpus_files": [
+    "kettle01.md"
+  ],
+  "corpus_methods": {
+    "kettle01.md": "firecrawl"
+  },
+  "counts": {
+    "proof_items": 7,
+    "proof_items_rendered": 6,
+    "numbers_checked": 17,
+    "quotes_checked": 1,
+    "errors": 1
+  },
+  "findings": [
+    {
+      "rule": "number_untraced",
+      "severity": "error",
+      "text": "50,000+ (not in any rendered proof item or allowed claim)",
+      "location": "page text"
+    }
+  ]
+}

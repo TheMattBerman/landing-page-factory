@@ -55,7 +55,7 @@ cd landing-page-factory
 
 Requirements: Python 3.10+ (stdlib only; Pillow is optional, for shrinking StealAds uploads). No `jq` or `rg` needed.
 
-**Claude Cowork:** upload the whole repo, or at least the `skills/` tree. References are bundled per skill (`skills/page-build/references/`, `skills/page-qa/references/`); there is no top-level `references/` folder.
+**Claude Cowork:** upload the whole repo, or at least the `skills/` tree. References are bundled per skill (`skills/page-build/references/`, `skills/page-qa/references/`); there is no top-level references folder.
 
 Copy `.env.example` to `.env` and set only what you use. Every `*_API_KEY` there enables a paid API.
 

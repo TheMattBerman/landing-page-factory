@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The Fixture Kettle</title>
+<meta name="description" content="Boils a full litre in 3 minutes. Auto shut-off." />
+<meta property="og:title" content="A full litre in 3 minutes." />
+<meta property="og:description" content="Boils a full litre in 3 minutes. Auto shut-off." />
+<meta property="og:type" content="website" />
+<meta name="generator" content="landing-page-factory/2.0.0" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600;700&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap" />
+<style>:root{--bg:#fdfcf9;--ink:#1d1d1d;--muted:#5c5b5b;--surface:#f4f3f0;--line:#d9d8d6;--accent:#264653;--accent-ink:#ffffff;--link:#264653;--font-heading:"Source Serif 4", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;--font-body:"Source Sans 3", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif}*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);line-height:1.55;font-size:1.0625rem}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--link);text-underline-offset:.18em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.skip-link{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--bg);padding:.6rem 1rem;z-index:10}
+.skip-link:focus{left:1rem;top:1rem}
+.container{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+.demo-notice{margin:0;padding:.55rem 1rem;text-align:center;font-size:.875rem;background:var(--surface);color:var(--ink);border-bottom:1px solid var(--line)}
+.site-header{border-bottom:1px solid var(--line);background:var(--bg)}
+.site-header .container{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.9rem;flex-wrap:wrap}
+.brand{font-family:var(--font-heading);font-weight:700;font-size:1.125rem;color:var(--ink);text-decoration:none}
+.site-nav{display:flex;gap:1.1rem;flex-wrap:wrap}
+.site-nav a{color:var(--muted);text-decoration:none;font-size:.95rem}
+.site-nav a:hover{color:var(--ink);text-decoration:underline}
+h1,h2,h3{font-family:var(--font-heading);line-height:1.1;letter-spacing:-.02em;margin:0 0 .6em}
+h1{font-size:clamp(2.3rem,5.5vw,4.2rem);max-width:16ch}
+h2{font-size:clamp(1.7rem,3.4vw,2.6rem)}
+section{padding-block:clamp(3rem,7vw,5.5rem)}
+section:nth-of-type(even){background:var(--surface)}
+.hero .container{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+.hero .sub{font-size:1.2rem;color:var(--muted);max-width:54ch}
+.trust{color:var(--muted);font-size:.95rem;margin-top:1rem}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
+.button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.7rem 1.35rem;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--accent)}
+.button.primary{background:var(--accent);color:var(--accent-ink)}
+.button.secondary{background:transparent;color:var(--ink);border-color:var(--line)}
+.media{margin:0}
+.media img{border-radius:18px;width:100%;object-fit:cover}
+.media.framed{padding:.6rem;border:1px solid var(--line);border-radius:24px;background:var(--surface)}
+.media-note{font-size:.8rem;color:var(--muted);margin-top:.5rem}
+.section-head{max-width:62ch;margin-bottom:1.75rem}
+.section-head p{color:var(--muted)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+.ticks{padding-left:1.2rem;display:grid;gap:.5rem;max-width:62ch}
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:.9rem;counter-reset:none}
+.step{display:grid;grid-template-columns:auto 1fr;gap:.9rem;align-items:start;padding:1rem;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.step-num{display:grid;place-items:center;width:2rem;height:2rem;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-weight:700}
+.feature-grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.feature-grid li{padding:1.1rem 1.2rem;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.proof-stats{list-style:none;padding:0;margin:0 0 1.5rem;display:flex;flex-wrap:wrap;gap:.75rem}
+.proof-stats li{padding:.7rem 1rem;border:1px solid var(--line);border-radius:999px;font-weight:600}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.quote{margin:0;padding:1.4rem;border:1px solid var(--line);border-radius:16px;background:var(--bg)}
+.quote blockquote{margin:0 0 .8rem;font-size:1.15rem}
+.quote figcaption{color:var(--muted);font-size:.95rem}
+.prices{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.price{padding:1.3rem;border:1px solid var(--line);border-radius:16px;font-weight:600}
+.faq{display:grid;gap:.75rem;max-width:72ch}
+.faq details{border:1px solid var(--line);border-radius:12px;padding:1rem 1.2rem;background:var(--bg)}
+.faq summary{cursor:pointer;font-weight:700}
+.site-footer{border-top:1px solid var(--line);padding-block:2rem;color:var(--muted);font-size:.9rem}
+.site-footer p{margin:.25rem 0}
+@media (max-width:860px){.hero .container,.split{grid-template-columns:1fr}h1{max-width:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header"><div class="container"><a class="brand" href="#top">Fixture Kettle Co.</a><nav class="site-nav" aria-label="Page sections"><a href="#problem">Problem</a><a href="#how-it-works">How it works</a><a href="#features">Features</a><a href="#proof">Proof</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav><a class="button primary" href="https://kettle.test/buy">Buy the kettle</a></div></header>
+<main id="main">
+<section class="hero" id="top"><div class="container"><div><h1>A full litre in 3 minutes.</h1><p class="sub">The Fixture Kettle boils a full litre in 3 minutes and switches itself off.</p><div class="actions"><a class="button primary" href="https://kettle.test/buy">Buy the kettle</a><a class="button secondary" href="#how-it-works">How it works</a></div><p class="trust">Rated 4.8 stars from 1,200 reviews</p></div><figure class="media"><img src="visuals/hero.png" alt="Photo of the Fixture Kettle on a kitchen counter" width="160" height="200" data-preservation-class="exact_product" loading="eager" fetchpriority="high" /></figure></div></section>
+<section id="problem" aria-labelledby="problem-title"><div class="container"><div class="section-head"><h2 id="problem-title">Waiting on the kettle</h2><p>Most kettles make you wait and watch.</p></div><ul class="ticks"><li>They take too long</li><li>They forget to switch off</li></ul></div></section>
+<section id="how-it-works" aria-labelledby="how-it-works-title"><div class="container"><div class="split"><div><div class="section-head"><h2 id="how-it-works-title">How it works</h2><p>A concealed element heats the water directly.</p></div><ol class="steps"><li class="step"><span class="step-num">1</span><span>Fill it.</span></li><li class="step"><span class="step-num">2</span><span>Press the switch.</span></li><li class="step"><span class="step-num">3</span><span>Pour.</span></li></ol></div><figure class="media"><img src="visuals/mechanism.png" alt="Illustration of water heating inside a kettle" width="320" height="180" data-preservation-class="concept_support" data-illustrative="true" loading="lazy" decoding="async" /><figcaption class="media-note">Illustration</figcaption></figure></div></div></section>
+<section id="features" aria-labelledby="features-title"><div class="container"><div class="section-head"><h2 id="features-title">What you get</h2></div><ul class="feature-grid"><li>Auto shut-off</li><li>Keep-warm for 30 minutes</li><li>Stainless steel body</li></ul></div></section>
+<section id="proof" aria-labelledby="proof-title"><div class="container"><div class="section-head"><h2 id="proof-title">What buyers say</h2></div><ul class="proof-stats"><li>Boils a full litre in 3 minutes</li><li>Keep-warm for 30 minutes</li><li>Rated 4.8 stars from 1,200 reviews</li><li>Free returns within 30 days</li></ul><div class="quotes"><figure class="quote"><blockquote><p>This kettle changed my mornings completely.</p></blockquote><figcaption>Sam Kerr, verified buyer</figcaption></figure></div></div></section>
+<section id="pricing" aria-labelledby="pricing-title"><div class="container"><div class="section-head"><h2 id="pricing-title">Price</h2></div><ul class="prices"><li class="price">The Fixture Kettle: $49</li></ul></div></section>
+<section id="faq" aria-labelledby="faq-title"><div class="container"><div class="section-head"><h2 id="faq-title">Questions</h2></div><div class="faq"><details><summary>Can I return it?</summary><p>Free returns within 30 days.</p></details></div></div></section>
+<section id="get-started" aria-labelledby="get-started-title"><div class="container"><div class="split close"><div><div class="section-head"><h2 id="get-started-title">Make the next cup faster</h2><p>Free returns within 30 days.</p></div><div class="actions"><a class="button primary" href="https://kettle.test/buy">Buy the kettle</a><a class="button secondary" href="#how-it-works">How it works</a></div></div><figure class="media"><img src="visuals/lifestyle.png" alt="A mug of tea next to the kettle on a wooden table" width="160" height="200" data-preservation-class="branded_environment" loading="lazy" decoding="async" /></figure></div></div></section>
+</main>
+<footer class="site-footer"><div class="container"><p>© Fixture Kettle Co.</p></div></footer>
+</body>
+</html>
